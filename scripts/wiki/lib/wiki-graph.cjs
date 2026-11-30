@@ -2,7 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { walk, slash, digest, ensureInside, remoteSlug } = require("./common.cjs");
+const { walk, slash, digest, ensureInside, remoteSlug, git } = require("./common.cjs");
 const { splitFrontmatter, list, titleFromBody } = require("./frontmatter.cjs");
 const { githubRefs, withoutFencedCode } = require("./github-refs.cjs");
 
@@ -61,6 +61,23 @@ function frontmatterTarget(root, wikiRoot, type, value) {
   return path.join(root, wikiRoot, directory, value.endsWith(".md") ? value : `${value}.md`);
 }
 
+function graphRepository(root) {
+  // Preserve configured checkout identity, including forks and non-GitHub remotes.
+  if (git(["remote"], root)) return remoteSlug(root);
+
+  // The disposable editor has no remotes. Only use its committed manifest.
+  const manifest = git(["show", "HEAD:package.json"], root);
+  if (!manifest) return "";
+  try {
+    const url = JSON.parse(manifest)?.repository?.url;
+    if (typeof url !== "string") return "";
+    const match = url.match(/^(?:git\+)?https:\/\/github\.com\/([a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9._-]*?)(?:\.git)?$/i);
+    return match ? match[1].toLowerCase() : "";
+  } catch {
+    return "";
+  }
+}
+
 function collect(root, { wikiRoot = "wiki" } = {}) {
   const wikiRootRelative = normalizeWikiRoot(wikiRoot);
   const absoluteWikiRoot = path.join(root, wikiRootRelative);
@@ -73,7 +90,7 @@ function collect(root, { wikiRoot = "wiki" } = {}) {
   const connectionsId = `${wikiRootRelative}/connections.md`;
   const files = walk(absoluteWikiRoot, (file) => file.endsWith(".md") && slash(path.relative(root, file)) !== connectionsId);
   const idFor = new Map(files.map((file) => [path.resolve(file), slash(path.relative(root, file))]));
-  const repository = remoteSlug(root);
+  const repository = graphRepository(root);
   const textFor = new Map();
   const nodes = files.map((file, index) => {
     const text = fs.readFileSync(file, "utf8");
