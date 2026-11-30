@@ -1,16 +1,16 @@
 # Graph Report - cms-field-vocabulary  (2026-11-30)
 
 ## Corpus Check
-- 53 files · ~27,704 words
+- 53 files · ~27,775 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 566 nodes · 1353 edges · 21 communities (20 shown, 1 thin omitted)
+- 567 nodes · 1357 edges · 19 communities (18 shown, 1 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 144 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b5b1bf72`
+- Built from commit: `6b8d2a45`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,17 +32,15 @@
 - serve-graph.cjs
 - validate_pr_body.cjs
 - semantic-release-notes.cjs
-- plans.cjs
+- check-release-commit.cjs
 - readJson
-- ref_node_fs
-- registry-readiness.cjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `repoRoot()` - 26 edges
 2. `reconcile()` - 23 edges
-3. `collect()` - 19 edges
-4. `slash()` - 18 edges
-5. `git()` - 17 edges
+3. `git()` - 19 edges
+4. `collect()` - 19 edges
+5. `slash()` - 18 edges
 6. `discover()` - 15 edges
 7. `walk()` - 14 edges
 8. `validateArchiveInput()` - 13 edges
@@ -64,35 +62,35 @@
 ## Import Cycles
 - 2-file cycle: `src/catalog.ts -> src/data.ts -> src/catalog.ts`
 
-## Communities (21 total, 1 thin omitted)
+## Communities (19 total, 1 thin omitted)
 
 ### Community 0 - "index.ts"
 Cohesion: 0.05
 Nodes (83): catalog, compactOperation(), fields, findFieldFact(), getCanonicalField(), getCanonicalProfile(), getFieldFact(), getProfile() (+75 more)
 
 ### Community 1 - "common.cjs"
-Cohesion: 0.07
-Nodes (62): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+54 more)
+Cohesion: 0.06
+Nodes (71): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+63 more)
 
 ### Community 2 - "on-merge-sync.cjs"
 Cohesion: 0.07
-Nodes (30): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits(), changedPaths(), { execFileSync }, files (+22 more)
+Nodes (29): changedPaths(), { execFileSync }, files, isMapInput(), mapOnly(), { execFileSync }, git(), publish() (+21 more)
 
 ### Community 3 - "audit-plan-candidates.cjs"
-Cohesion: 0.11
-Nodes (35): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+27 more)
+Cohesion: 0.10
+Nodes (43): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+35 more)
 
 ### Community 4 - "catalog.mjs"
-Cohesion: 0.10
-Nodes (46): fs, main(), path, { spawnSync }, atomicWrite(), fieldSpan(), frontmatterProblems(), keyPattern() (+38 more)
+Cohesion: 0.09
+Nodes (48): fs, main(), path, { spawnSync }, slugify(), fieldSpan(), frontmatterProblems(), keyPattern() (+40 more)
 
 ### Community 5 - "viewer.js"
-Cohesion: 0.22
-Nodes (16): canonicalSuffix(), claimText(), compileCatalog(), compileSourceProfile(), defaultRendering(), escapeCell(), EVIDENCE_BACKED_CLAIMS, evidenceText() (+8 more)
+Cohesion: 0.12
+Nodes (25): catalogJson, catalogManifest, check, expected, extra, files, managed, canonicalSuffix() (+17 more)
 
 ### Community 6 - "routing.cjs"
-Cohesion: 0.17
-Nodes (22): adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY, formatGithubRef(), fs, githubRefText() (+14 more)
+Cohesion: 0.14
+Nodes (27): main(), parseArgs(), usage(), adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY (+19 more)
 
 ### Community 7 - "validate.mjs"
 Cohesion: 0.08
@@ -131,20 +129,12 @@ Cohesion: 0.36
 Nodes (8): fs, main(), readableText(), REQUIRED_CHECKS, REQUIRED_SECTIONS, sections(), validatePullRequestBody(), withoutComments()
 
 ### Community 16 - "semantic-release-notes.cjs"
-Cohesion: 0.53
-Nodes (4): argument(), main(), renderScanSummary(), shortList()
+Cohesion: 0.48
+Nodes (5): readJson(), argument(), main(), renderScanSummary(), shortList()
 
-### Community 17 - "plans.cjs"
-Cohesion: 0.14
-Nodes (23): fs, main(), parse(), path, remoteSlug(), walk(), association(), auditedDigests() (+15 more)
-
-### Community 19 - "ref_node_fs"
-Cohesion: 0.12
-Nodes (11): catalogJson, catalogManifest, check, expected, extra, files, managed, fs (+3 more)
-
-### Community 20 - "registry-readiness.cjs"
-Cohesion: 0.67
-Nodes (3): fs, main(), waitForRegistry()
+### Community 17 - "check-release-commit.cjs"
+Cohesion: 0.47
+Nodes (5): git(), readReleaseCommits(), { spawnSync }, validateReleaseCommit(), validateReleaseCommits()
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -152,17 +142,17 @@ Nodes (3): fs, main(), waitForRegistry()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `repoRoot()` connect `common.cjs` to `audit-plan-candidates.cjs`, `catalog.mjs`, `archive-plan.cjs`, `serve-graph.cjs`, `plans.cjs`?**
+- **Why does `repoRoot()` connect `common.cjs` to `audit-plan-candidates.cjs`, `catalog.mjs`, `routing.cjs`, `archive-plan.cjs`, `serve-graph.cjs`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `index.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.0547022932884494 - nodes in this community are weakly interconnected._
-- **Why does `git()` connect `audit-plan-candidates.cjs` to `common.cjs`, `plans.cjs`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `git()` connect `audit-plan-candidates.cjs` to `common.cjs`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `common.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06873706004140787 - nodes in this community are weakly interconnected._
-- **Why does `slash()` connect `common.cjs` to `plans.cjs`, `audit-plan-candidates.cjs`, `catalog.mjs`?**
+  _Cohesion score 0.06234567901234568 - nodes in this community are weakly interconnected._
+- **Why does `slash()` connect `common.cjs` to `catalog.mjs`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `on-merge-sync.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07171717171717172 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0673758865248227 - nodes in this community are weakly interconnected._
 - **Should `audit-plan-candidates.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09696969696969697 - nodes in this community are weakly interconnected._
