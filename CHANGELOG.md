@@ -1,3 +1,25 @@
+# Release 1.8.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **contributing:** scope out-of-profile checks (`fb9a97c`)
+
 # Release 1.8.0
 
 ## Summary
