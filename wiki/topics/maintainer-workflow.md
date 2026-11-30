@@ -57,3 +57,8 @@ Tracked by [cms-field-vocabulary issue 86](https://github.com/JFusco/cms-field-v
 Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Native hooks provide local previews. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
+
+## Out-of-scope profile checks
+
+When a change leaves another profile untouched, check that with the diff against the current base. Permanent negative assertions are reserved for documented vocabulary constraints, so a claim later accepted on main is not rejected. See
+[Check out-of-scope profiles against the base diff](../journal/2026-11-30-scope-out-of-scope-profile-checks.md).
