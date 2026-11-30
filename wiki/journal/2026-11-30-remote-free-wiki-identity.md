@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-11-30-derive-remote-free-wiki-identity-from-committed-package-metadata-ce625ed7ec.md]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/222'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/222'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/222']
 ---
 
 # Resolve local wiki references in a remote-free clone
