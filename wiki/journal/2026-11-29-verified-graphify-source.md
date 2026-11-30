@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-11-29-record-the-verified-graphify-source-revision-167e57d57b.md]
-issues: ['https://github.com/JFusco/cms-field-vocabulary/issues/203']
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/203']
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/203'
 ---
 
 # Record the verified Graphify revision
