@@ -1,28 +1,24 @@
 ---
 name: graphify
-description: Use the shared Graphify code map to trace current source relationships in maintained src/ and scripts/ code. Verify exact behavior in source and history in the context wiki.
+description: Trace relationships in the maintained CMS field vocabulary code map.
 ---
 
-# Graphify code map
+# CMS field vocabulary code map
 
-Use Graphify 0.9.36 from the repository root. The shared map is in
-`graphify-out/`; `.graphifyignore` limits it to maintained src/ and scripts/ code. The map does
-not replace wiki history.
+Use Graphify 0.9.105 from the repository root. The mapped directories are src/, scripts/.
+Open `graphify-out/graph.html` to browse the map or use `graphify query`,
+`graphify explain` and `graphify path`. Verify exact behavior in source.
 
-- For broad current-code questions, run `graphify query "<question>"`.
-  Use `graphify explain "<symbol>"`, `graphify path "<from>" "<to>"`, or
-  `graphify affected "<symbol>"` for focused relationships and impact.
-- Follow returned file and line references into source. Confirm `INFERRED`
-  and `AMBIGUOUS` relationships there. For an exact file or command question,
-  inspect source directly; use wiki navigation for rationale and history.
-- After eligible code changes, pulls, or merges, run
-  `PYTHONHASHSEED=0 graphify update .`. Native post-commit and post-checkout
-  hooks refresh the map in the background; review output before staging.
-- To rebuild without model calls, run
-  `PYTHONHASHSEED=0 GRAPHIFY_MAX_WORKERS=1 graphify extract . --code-only --force`
-  and then `PYTHONHASHSEED=0 graphify update .`.
-- On a fresh clone, install dependencies and run `graphify hook install`.
-  Verify with `graphify hook status`. The Git hooks and local merge driver
-  are native Graphify integrations; no agent tool hooks are installed.
-- Keep `graphify-out/memory/` empty. Optional query outcomes belong in
-  ignored `graphify-out/local-memory/` via `--memory-dir`.
+Install dependencies using the repository instructions, then run
+`graphify hook install` and check `graphify hook status` from the primary checkout.
+Native hooks refresh local previews and skip linked worktrees. Keep the existing
+repository hooks active. Keep query memories, caches and the manifest local.
+
+GitHub checks freshness after merges to main. The Graphify refresh workflow
+publishes only the six shared map artifacts through a checked pull request.
+For a local code-only rebuild, run:
+
+```sh
+PYTHONHASHSEED=0 GRAPHIFY_MAX_WORKERS=1 graphify extract . --code-only --force
+PYTHONHASHSEED=0 graphify update .
+```
