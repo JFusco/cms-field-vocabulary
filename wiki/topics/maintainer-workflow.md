@@ -58,6 +58,8 @@ Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after me
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
+Disposable Office editor clones can skip the local Graphify preview while running the CMS validation hooks. The checked publisher supplies the shared map. [Disposable editor clone policy](../journal/2026-11-30-disposable-graph-preview.md)
+
 ## Out-of-scope profile checks
 
 When a change leaves another profile untouched, check that with the diff against the current base. Permanent negative assertions are reserved for documented vocabulary constraints, so a claim later accepted on main is not rejected. See
