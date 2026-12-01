@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-12-01-track-the-release-dispatch-test-executables-097cdb7096.md]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/229'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/229'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/229']
 ---
 
 # Track the release dispatch test commands
