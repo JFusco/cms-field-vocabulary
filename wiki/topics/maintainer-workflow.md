@@ -64,3 +64,5 @@ In a remote-free clone, the wiki graph uses the committed CMS package repository
 
 When a change leaves another profile untouched, check that with the diff against the current base. Permanent negative assertions are reserved for documented vocabulary constraints, so a claim later accepted on main is not rejected. See
 [Check out-of-scope profiles against the base diff](../journal/2026-11-30-scope-out-of-scope-profile-checks.md).
+
+Run the full release-policy file from a checkout named `cms-field-vocabulary` to exercise the five release-note headings. The replay case uses tracked executables and keeps its receipts in a private temporary home. [Release dispatch fixtures](../journal/2026-12-01-release-dispatch-fixtures.md)
