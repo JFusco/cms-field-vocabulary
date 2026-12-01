@@ -169,10 +169,12 @@ test('notification CLI failure and notification-only replay never invoke publica
       fs.accessSync(executable, fs.constants.X_OK);
     }
     const sentinel = path.join(temp, 'publication-attempt');
+    const gitEnv = { PATH: process.env.PATH, HOME: temp, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull };
+    const expectedRevision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, env: gitEnv, encoding: 'utf8' }).trim();
     for (const status of [1, 0]) {
       const receipt = path.join(temp, `receipt-${status}.jsonl`);
       const result = require('node:child_process').spawnSync(process.execPath, ['scripts/notify-pin-courier.cjs'], {
-        cwd: ROOT, encoding: 'utf8', env: { PATH: `${tools}${path.delimiter}${process.env.PATH}`, HOME: temp,
+        cwd: ROOT, encoding: 'utf8', env: { ...gitEnv, PATH: `${tools}${path.delimiter}${gitEnv.PATH}`,
           GH_TOKEN: 'fixture-only', GITHUB_REPOSITORY: 'JFusco/example', FAKE_GH_EXIT: String(status), FAKE_RECEIPT: receipt, FAKE_PUBLICATION: sentinel },
       });
       assert.equal(result.status === 0, status === 0);
@@ -181,7 +183,7 @@ test('notification CLI failure and notification-only replay never invoke publica
       const [observed] = calls;
       assert.deepEqual(observed.args, ['api', '--method', 'POST', 'repos/JFusco/renovate-config/dispatches', '--input', '-']);
       assert.equal(observed.body.event_type, 'package-released');
-      assert.match(observed.body.client_payload.revision, /^[a-f0-9]{40}$/);
+      assert.equal(observed.body.client_payload.revision, expectedRevision);
       assert.equal(observed.body.client_payload.version, require(path.join(ROOT, 'package.json')).version);
       assert.equal(fs.existsSync(sentinel), false);
     }
