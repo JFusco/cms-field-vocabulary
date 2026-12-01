@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-12-01-isolate-git-configuration-in-the-release-notification-fixture-25dee81341.md]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/233'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/233'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/233']
 ---
 
 # Isolate Git configuration for notification replay
