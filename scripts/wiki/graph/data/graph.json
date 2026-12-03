@@ -1793,8 +1793,15 @@
       "label": "Restore SitecoreAI and Optimizely CMS 12 source routes",
       "type": "journal",
       "aliases": [],
-      "githubRefs": [],
-      "bytes": 2193,
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 241,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/241"
+        }
+      ],
+      "bytes": 2330,
       "degree": 2,
       "x": -0.433884,
       "y": -0.900969,
