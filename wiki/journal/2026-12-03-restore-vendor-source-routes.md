@@ -1,6 +1,8 @@
 ---
 date: 2026-12-03
 topics: [official-source-freshness]
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/241'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/241']
 ---
 
 # Restore SitecoreAI and Optimizely CMS 12 source routes
