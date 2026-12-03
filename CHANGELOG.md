@@ -1,3 +1,25 @@
+# Release 1.9.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **sources:** restore vendor release evidence routes (#242) (`2542b5e`)
+
+## Other changes
+
+- None.
+
 # Release 1.9.0
 
 ## Summary
