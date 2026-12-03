@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+require('node:fs').writeFileSync(process.env.FAKE_PUBLICATION, 'attempted');
+process.exit(97);
