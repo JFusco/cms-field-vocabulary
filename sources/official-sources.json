@@ -515,15 +515,23 @@
       "id": "sitecore-ai.droplist-case-insensitive",
       "vendor": "Sitecore",
       "title": "SitecoreAI base image 1.10.13 Droplist fix",
-      "url": "https://developers.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
-      "allowedHosts": ["developers.sitecore.com"],
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
+      "allowedHosts": ["doc.sitecore.com"],
       "profiles": ["sitecore-ai.authoring.current"],
       "role": "editor",
       "completeness": "supplemental",
       "version": { "mode": "rolling-saas" },
       "locator": "Resolved issues > Droplist selected value comparison",
       "extract": { "kind": "heading", "tokens": ["Droplist", "case insensitive"] },
-      "reviewOwner": "sitecore-ai"
+      "reviewOwner": "sitecore-ai",
+      "replacementHistory": [
+        {
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "reason": "Sitecore moved the changelog to doc.sitecore.com. The base image 1.10.13 article retains the Droplist comparison fix under Resolved issues.",
+          "replacedUrl": "https://developers.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
+          "replacementUrl": "https://doc.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13"
+        }
+      ]
     },
     {
       "id": "sitecore-ai.field-types",
@@ -984,7 +992,7 @@
       "id": "optimizely-paas.release-notes-index",
       "vendor": "Optimizely",
       "title": "Release notes - CMS 12",
-      "url": "https://docs.optimizely.com/cms-12/release-notes",
+      "url": "https://docs.optimizely.com/cms-12/release-notes/2026-optimizely-cms-12-release-notes",
       "allowedHosts": ["docs.optimizely.com"],
       "profiles": ["optimizely-paas.cms12-property-data-type", "optimizely-paas.cms12-model"],
       "role": "release-index",
@@ -999,6 +1007,12 @@
           "reason": "The combined PaaS support-center section redirects off the official host allowlist and no longer lists release articles; CMS 12 and CMS 13 release notes are now separate official docs pages, so this index covers CMS 12 and optimizely-paas.cms13-release-notes-index covers CMS 13.",
           "replacedUrl": "https://support.optimizely.com/hc/en-us/sections/23974970699533-Release-notes",
           "replacementUrl": "https://docs.optimizely.com/cms-12/release-notes"
+        },
+        {
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "reason": "The CMS 12 release-notes landing page now serves the version support policy. Dated 2026 releases are on the official annual CMS 12 page.",
+          "replacedUrl": "https://docs.optimizely.com/cms-12/release-notes",
+          "replacementUrl": "https://docs.optimizely.com/cms-12/release-notes/2026-optimizely-cms-12-release-notes"
         }
       ]
     },
@@ -1020,15 +1034,23 @@
       "id": "sitecore-ai.changelog-index",
       "vendor": "Sitecore",
       "title": "SitecoreAI changelog RSS",
-      "url": "https://developers.sitecore.com/changelog/sitecoreai/rss.xml",
-      "allowedHosts": ["developers.sitecore.com"],
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/rss.xml",
+      "allowedHosts": ["doc.sitecore.com"],
       "profiles": ["sitecore-ai.authoring.current", "sitecore-ai.content-sdk2"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
       "locator": "RSS item links",
       "extract": { "kind": "document", "identityPattern": "<link>([^<]+)</link>", "identityFlags": "gi", "identityCapture": 1 },
-      "reviewOwner": "sitecore-ai"
+      "reviewOwner": "sitecore-ai",
+      "replacementHistory": [
+        {
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "reason": "Sitecore moved its changelog and RSS feed to doc.sitecore.com. The new feed lists SitecoreAI release articles.",
+          "replacedUrl": "https://developers.sitecore.com/changelog/sitecoreai/rss.xml",
+          "replacementUrl": "https://doc.sitecore.com/changelog/sitecoreai/rss.xml"
+        }
+      ]
     },
     {
       "id": "sitecore-xp.downloads-index",

@@ -17,6 +17,8 @@ Freshness automation detects changes in official vendor documentation while pres
 - The scanner uploads a readable source-by-source summary with changed release identities, affected profiles, and observation fingerprints. Ordinary drift does not create a generic issue; scanner failures and checkout mutations do.
 - A Monday Codex task reviews the weekly full scan and intervening daily observations against official sources and may prepare a focused draft pull request linked to an actionable issue. Source observations are accepted and the draft reviewed before merge by the Office's independent readiness review, to which Joe delegated maintainer acceptance on 2026-11-19 ([journal](../journal/2026-11-19-office-review-accepts-source-observations.md)). The [acceptance runbook](../../OPERATING.md#accept-a-source-lock-observation) requires the review to accept each observation explicitly by naming its proposed fingerprint and recording inspection at the registered official-source locator; passing checks or pull-request readiness are not acceptance, and a maintainer hold stays effective ([record](../journal/2026-11-23-require-explicit-observation-acceptance.md)). The scanner cannot add, rename, or remove field types and cannot publish a release.
 
+The [December 3 route review](../journal/2026-12-03-restore-vendor-source-routes.md) records the canonical SitecoreAI changelog host and the annual Optimizely CMS 12 release-note page.
+
 ## Decisions
 
 - Rolling SaaS documentation uses observation dates and fingerprints; pinned products and SDKs retain exact versions or commits.

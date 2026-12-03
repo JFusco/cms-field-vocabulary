@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-18T20:28:22.217Z",
+  "reviewedAt": "2026-12-03T16:27:47.143Z",
   "schemaVersion": 2,
   "sources": [
     {
@@ -1686,21 +1686,28 @@
           "case insensitive"
         ]
       },
-      "fragmentSha256": "c3cd9072d55122d09fa42d1b45e57ff8d29dea2b68b1f59fcb9f3157147338c4",
+      "fragmentSha256": "3dd8d2fb78219a09f90a3a31735daa2a014842ad2150316cb1d4dc8d3be63f5a",
       "identities": [],
       "locator": "Resolved issues > Droplist selected value comparison",
-      "normalizedSha256": "6e43438cdd468441b8fc420afe673e48534a59f5bf7bc21a25828917194b7604",
-      "observedAt": "2026-10-05T19:10:04.697Z",
+      "normalizedSha256": "e53ac20bd7ebaa2a0cf1457b031df92c07cf38f7a09cb0f772baef25c45e14bf",
+      "observedAt": "2026-12-03T16:27:45.982Z",
       "observedTokens": null,
       "observedTokenSetSha256": null,
-      "rawSha256": "84db1aa0e40a843b6f3fddce644227a6b0ee04a98648ec41196ba1d4e4cf5f4f",
-      "replacementHistory": [],
+      "rawSha256": "4781cfa16528a999d802944023060fc2cf258d76565ff2894ef56d69104b606b",
+      "replacementHistory": [
+        {
+          "reason": "Sitecore moved the changelog to doc.sitecore.com. The base image 1.10.13 article retains the Droplist comparison fix under Resolved issues.",
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "replacedUrl": "https://developers.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
+          "replacementUrl": "https://doc.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13"
+        }
+      ],
       "requiredTokens": [
         "Droplist",
         "case insensitive"
       ],
       "requiredTokenSetSha256": "8f68b30dbd01c29ab199d4a6b5200d87e627daac11811ed3bd6bf2e3973f5cb7",
-      "reviewedAt": "2026-10-05T19:10:04.697Z",
+      "reviewedAt": "2026-12-03T16:27:45.982Z",
       "reviewer": "sitecore-ai",
       "reviewStatus": "reviewed",
       "sourceId": "sitecore-ai.droplist-case-insensitive",
@@ -1709,7 +1716,7 @@
         "mode": "rolling-saas"
       },
       "title": "SitecoreAI base image 1.10.13 Droplist fix",
-      "url": "https://developers.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
       "vendor": "Sitecore"
     },
     {
@@ -3808,7 +3815,7 @@
         "identityPattern": "<h[23]\\b[^>]*\\bid=[\"']((?:january|february|march|april|may|june|july|august|september|october|november|december)-[a-z0-9-]+)[\"']",
         "kind": "list"
       },
-      "fragmentSha256": "bac88f723394fb1f7a66c238b926825b7d41a356ed6e33a3d2814a48d5d2d6e8",
+      "fragmentSha256": "16448c71652dd1456b86b965445ba775c799020b51465402b2d61a7a2e9d83c1",
       "identities": [
         "april-10220",
         "april-10cms-major-version-policy",
@@ -3848,6 +3855,9 @@
         "may-5optimizelycmsforms-151",
         "may-8106",
         "may-8206",
+        "november-13190",
+        "november-20",
+        "november-3224",
         "october-1180",
         "october-1312350",
         "october-19208",
@@ -3864,22 +3874,28 @@
         "september-812242"
       ],
       "locator": "CMS 12 dated release-note entry headings",
-      "normalizedSha256": "03776faa51989e7b74f6f110b45d86a1087136654e5772db8975db6480433278",
-      "observedAt": "2026-10-31T18:09:03.867Z",
+      "normalizedSha256": "a3a64899872730952cfac744350e6e47dbfbeef1c06e93de4f05bd9cfd13c35b",
+      "observedAt": "2026-12-03T16:27:46.007Z",
       "observedTokens": null,
       "observedTokenSetSha256": null,
-      "rawSha256": "a400a84ad653ceefefeab4305488f40028932e46e29386d023ae822900560a5a",
+      "rawSha256": "c10973f885c6e73f4db3a5afd6c91bc2f4b83f4b7d638e0d16693865cd0c58f0",
       "replacementHistory": [
         {
           "reason": "The combined PaaS support-center section redirects off the official host allowlist and no longer lists release articles; CMS 12 and CMS 13 release notes are now separate official docs pages, so this index covers CMS 12 and optimizely-paas.cms13-release-notes-index covers CMS 13.",
           "recordedAt": "2026-10-29T12:45:00Z",
           "replacedUrl": "https://support.optimizely.com/hc/en-us/sections/23974970699533-Release-notes",
           "replacementUrl": "https://docs.optimizely.com/cms-12/release-notes"
+        },
+        {
+          "reason": "The CMS 12 release-notes landing page now serves the version support policy. Dated 2026 releases are on the official annual CMS 12 page.",
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "replacedUrl": "https://docs.optimizely.com/cms-12/release-notes",
+          "replacementUrl": "https://docs.optimizely.com/cms-12/release-notes/2026-optimizely-cms-12-release-notes"
         }
       ],
       "requiredTokens": [],
       "requiredTokenSetSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "reviewedAt": "2026-10-31T18:09:03.867Z",
+      "reviewedAt": "2026-12-03T16:27:46.007Z",
       "reviewer": "optimizely-paas",
       "reviewStatus": "reviewed",
       "sourceId": "optimizely-paas.release-notes-index",
@@ -3888,7 +3904,7 @@
         "mode": "release-index"
       },
       "title": "Release notes - CMS 12",
-      "url": "https://docs.optimizely.com/cms-12/release-notes",
+      "url": "https://docs.optimizely.com/cms-12/release-notes/2026-optimizely-cms-12-release-notes",
       "vendor": "Optimizely"
     },
     {
@@ -4020,30 +4036,37 @@
         "identityPattern": "<link>([^<]+)</link>",
         "kind": "document"
       },
-      "fragmentSha256": "c53a7b1e0a538e0e99371db11ee41f66964928c4178e8c9f6fbf06ad12f59069",
+      "fragmentSha256": "0d0d161898eac40b77dd9ee6f36152d3258542eefc3e238a4b36b9508b9d29bb",
       "identities": [
-        "https://developers.sitecore.com/changelog",
-        "https://developers.sitecore.com/changelog/content-hub/04092026/ground-ai-tools-in-your-brand-truth-with-sitecoreai-dam-and-scrunch-knowledge-studio",
-        "https://developers.sitecore.com/changelog/sitecoreai/01092026/act-on-your-brand's-ai-visibility-changes-with-sitecoreai-signals",
-        "https://developers.sitecore.com/changelog/sitecoreai/02092026/effective-september-22nd%2c-2026%2c-explorer-will-be-officially-deprecated-and-page-builder-content-mode-will-be-the-supported-experience-in-sitecoreai",
-        "https://developers.sitecore.com/changelog/sitecoreai/03092026/page-builder-improvements-and-resolved-issues",
-        "https://developers.sitecore.com/changelog/sitecoreai/04092026/ai-translation-improvements-and-resolved-issue",
-        "https://developers.sitecore.com/changelog/sitecoreai/08092026/welcome-to-a-more-connected-sitecore-experience",
-        "https://developers.sitecore.com/changelog/sitecoreai/10092026/content-sdk-2.4-released-with-support-for-llms.txt%2c-automatic-page-metadata-generation%2c-typeahead-suggestions%2c-and-more",
-        "https://developers.sitecore.com/changelog/sitecoreai/10092026/content-sdk-for-angular-1.0-released%2c-moving-from-beta-to-general-availability",
-        "https://developers.sitecore.com/changelog/sitecoreai/10092026/page-builder-resolved-issues",
-        "https://developers.sitecore.com/changelog/sitecoreai/15092026/sitecoreai-base-image-release-1.9.20"
+        "https://doc.sitecore.com/changelog/sitecoreai",
+        "https://doc.sitecore.com/changelog/sitecoreai/02122026/expand-beyond-the-website-with-new-properties-in-sitecoreai",
+        "https://doc.sitecore.com/changelog/sitecoreai/02122026/sitecoreai-base-image-release-1.13.3%0a",
+        "https://doc.sitecore.com/changelog/sitecoreai/02122026/sitecoreai-sites-api-adds-channel-copying%2c-thumbnails%2c-and-favorites",
+        "https://doc.sitecore.com/changelog/sitecoreai/03122026/index-external-content-with-api-crawler-sources",
+        "https://doc.sitecore.com/changelog/sitecoreai/17112026/early-access-dam-apis-for-sitecoreai-dam-and-content-hub",
+        "https://doc.sitecore.com/changelog/sitecoreai/19112026/%0asitecoreai-base-image-release-1.12.21-(hotfix)%0a",
+        "https://doc.sitecore.com/changelog/sitecoreai/19112026/meet-atoms-and-themes%3a-a-new-way-for-marketers-to-build-and-style-components",
+        "https://doc.sitecore.com/changelog/sitecoreai/20112026/pathway-1.5-release-updates",
+        "https://doc.sitecore.com/changelog/sitecoreai/20112026/removal-of-the-pipelineargs-serialization-feature-flag",
+        "https://doc.sitecore.com/changelog/sitecoreai/23112026/sitecoreai-base-image-1.12.21-hotfix-%e2%80%93-november-23%2c-2026"
       ],
       "locator": "RSS item links",
-      "normalizedSha256": "403365f6fc8e009f14e34a6b19f1e5327a44147db5184a21a24a5d21836b8c63",
-      "observedAt": "2026-09-16T13:55:51.624Z",
+      "normalizedSha256": "01a12a7463e23ff343c877472b3fc4140e09ee6c1b5fb595605e50ab110a5823",
+      "observedAt": "2026-12-03T16:27:46.007Z",
       "observedTokens": null,
       "observedTokenSetSha256": null,
-      "rawSha256": "c8d4301b6be68de8ad4c7e3a1a3d24764514f0ff47d7adc223d3583a7862622b",
-      "replacementHistory": [],
+      "rawSha256": "99b9f18609201ee406b8e9e6fad5af57e9e33caf874e6739f7ff67c0530a475f",
+      "replacementHistory": [
+        {
+          "reason": "Sitecore moved its changelog and RSS feed to doc.sitecore.com. The new feed lists SitecoreAI release articles.",
+          "recordedAt": "2026-12-03T16:27:44Z",
+          "replacedUrl": "https://developers.sitecore.com/changelog/sitecoreai/rss.xml",
+          "replacementUrl": "https://doc.sitecore.com/changelog/sitecoreai/rss.xml"
+        }
+      ],
       "requiredTokens": [],
       "requiredTokenSetSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "reviewedAt": "2026-09-16T13:55:51.624Z",
+      "reviewedAt": "2026-12-03T16:27:46.007Z",
       "reviewer": "sitecore-ai",
       "reviewStatus": "reviewed",
       "sourceId": "sitecore-ai.changelog-index",
@@ -4052,7 +4075,7 @@
         "mode": "release-index"
       },
       "title": "SitecoreAI changelog RSS",
-      "url": "https://developers.sitecore.com/changelog/sitecoreai/rss.xml",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/rss.xml",
       "vendor": "Sitecore"
     },
     {
