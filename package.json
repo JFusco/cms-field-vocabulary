@@ -1,6 +1,6 @@
 {
   "name": "cms-field-vocabulary",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Official-source-backed CMS field vocabularies and deterministic coding-agent contracts",
   "type": "module",
   "private": false,
@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/JFusco/cms-field-vocabulary/issues"
   },
-  "packageManager": "pnpm@11.28.12",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
     "node": ">=24.14.0"
   },
@@ -123,7 +123,7 @@
     "eslint": "10.15.0",
     "globals": "17.14.0",
     "husky": "9.1.7",
-    "lint-staged": "17.6.1",
+    "lint-staged": "17.6.2",
     "semantic-release": "25.0.9",
     "tsup": "9.0.0",
     "typescript": "5.9.3"

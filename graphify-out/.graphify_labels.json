@@ -16,9 +16,5 @@
   "14": "serve-graph.cjs",
   "15": "validate_pr_body.cjs",
   "16": "semantic-release-notes.cjs",
-  "17": "verify-packed-consumer.mjs",
-  "18": "readJson",
-  "19": "routing.js",
-  "20": "validate-staged-json.mjs",
-  "21": "is-pin-courier-pr.cjs"
+  "18": "readJson"
 }

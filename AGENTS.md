@@ -9,13 +9,7 @@ and other enforced rules. Avoid vague or ticket-only subjects.
 
 ## Graphify repository workflow
 
-Use the repository-local [Graphify skill](.agents/skills/graphify/SKILL.md)
-for the shared code map of maintained src/ and scripts/ code. Exact behavior comes from source;
-history and decisions come from the Markdown-only context wiki. Use Graphify
-0.9.36. After cloning, install dependencies and run `graphify hook install`
-for native Git refresh hooks and the local merge driver. Keep
-`graphify-out/memory/` empty and review background graph changes before
-staging. Do not install Graphify agent tool hooks.
+Use the [Graphify skill](.agents/skills/graphify/SKILL.md) for maintained code in src/, scripts/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
 
 ## Git delivery flow
 

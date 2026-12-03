@@ -162,18 +162,19 @@ test("release markers do not weaken the existing breaking-body preflight guard",
 test('notification CLI failure and notification-only replay never invoke publication', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'release-dispatch-'));
   try {
-    const cli = path.join(temp, 'gh');
-    fs.writeFileSync(cli, `#!/usr/bin/env node
-const fs = require('node:fs');
-fs.appendFileSync(process.env.FAKE_RECEIPT, JSON.stringify({args:process.argv.slice(2),body:JSON.parse(fs.readFileSync(0,'utf8'))}) + '\\n');
-process.exit(Number(process.env.FAKE_GH_EXIT));
-`, { mode: 0o700 });
+    const tools = path.join(__dirname, 'fixtures', 'release-dispatch');
+    for (const tool of ['gh', 'npm', 'pnpm']) {
+      const executable = path.join(tools, tool);
+      assert.ok(fs.lstatSync(executable).isFile(), `Expected a regular fixture file for ${tool}`);
+      fs.accessSync(executable, fs.constants.X_OK);
+    }
     const sentinel = path.join(temp, 'publication-attempt');
-    for (const tool of ['npm', 'pnpm']) fs.writeFileSync(path.join(temp, tool), `#!/usr/bin/env node\nrequire('node:fs').writeFileSync(process.env.FAKE_PUBLICATION, 'attempted');\nprocess.exit(97);\n`, { mode: 0o700 });
+    const gitEnv = { PATH: process.env.PATH, HOME: temp, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull };
+    const expectedRevision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, env: gitEnv, encoding: 'utf8' }).trim();
     for (const status of [1, 0]) {
       const receipt = path.join(temp, `receipt-${status}.jsonl`);
       const result = require('node:child_process').spawnSync(process.execPath, ['scripts/notify-pin-courier.cjs'], {
-        cwd: ROOT, encoding: 'utf8', env: { PATH: `${temp}${path.delimiter}${process.env.PATH}`, HOME: temp,
+        cwd: ROOT, encoding: 'utf8', env: { ...gitEnv, PATH: `${tools}${path.delimiter}${gitEnv.PATH}`,
           GH_TOKEN: 'fixture-only', GITHUB_REPOSITORY: 'JFusco/example', FAKE_GH_EXIT: String(status), FAKE_RECEIPT: receipt, FAKE_PUBLICATION: sentinel },
       });
       assert.equal(result.status === 0, status === 0);
@@ -182,7 +183,7 @@ process.exit(Number(process.env.FAKE_GH_EXIT));
       const [observed] = calls;
       assert.deepEqual(observed.args, ['api', '--method', 'POST', 'repos/JFusco/renovate-config/dispatches', '--input', '-']);
       assert.equal(observed.body.event_type, 'package-released');
-      assert.match(observed.body.client_payload.revision, /^[a-f0-9]{40}$/);
+      assert.equal(observed.body.client_payload.revision, expectedRevision);
       assert.equal(observed.body.client_payload.version, require(path.join(ROOT, 'package.json')).version);
       assert.equal(fs.existsSync(sentinel), false);
     }
