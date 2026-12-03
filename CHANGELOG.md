@@ -1,3 +1,25 @@
+# Release 1.8.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **operating:** require explicit source acceptance (#192) (`0ff7ef1`)
+
 # Release 1.8.1
 
 ## Summary
