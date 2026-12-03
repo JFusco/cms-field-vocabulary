@@ -1516,9 +1516,15 @@
           "kind": "issue",
           "number": 195,
           "url": "https://github.com/jfusco/cms-field-vocabulary/issues/195"
+        },
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 197,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/197"
         }
       ],
-      "bytes": 2257,
+      "bytes": 2307,
       "degree": 3,
       "x": -0.911228,
       "y": -0.411901,
