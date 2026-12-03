@@ -1,3 +1,25 @@
+# Release 1.9.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **optimizely:** qualify CMS 13 XHTML editor media (#196) (`7a073ea`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.8.2
 
 ## Summary
