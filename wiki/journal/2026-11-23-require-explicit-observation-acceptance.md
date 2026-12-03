@@ -3,7 +3,11 @@ date: 2026-11-23
 topics: [official-source-freshness, maintainer-workflow]
 plans: []
 issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/189'
-issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/189', 'https://github.com/jfusco/cms-field-vocabulary/issues/179']
+issues:
+  [
+    'https://github.com/jfusco/cms-field-vocabulary/issues/189',
+    'https://github.com/jfusco/cms-field-vocabulary/issues/179',
+  ]
 ---
 # Require explicit observation acceptance
 
