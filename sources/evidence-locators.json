@@ -212,6 +212,10 @@
       "locators": [{ "locator": "List field type table" }]
     },
     {
+      "sourceId": "sitecore-ai.multiroot-treelist-root-filtering",
+      "locators": [{ "locator": "Resolved issues > Multiroot Treelist root nodes" }]
+    },
+    {
       "sourceId": "sitecore-ai.rendering-field-types",
       "locators": [
         { "locator": "Checkbox" },

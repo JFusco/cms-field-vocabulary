@@ -534,6 +534,20 @@
       ]
     },
     {
+      "id": "sitecore-ai.multiroot-treelist-root-filtering",
+      "vendor": "Sitecore",
+      "title": "SitecoreAI base image 1.13.3 Multiroot Treelist fix",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/02122026/sitecoreai-base-image-release-1.13.3",
+      "allowedHosts": ["doc.sitecore.com"],
+      "profiles": ["sitecore-ai.authoring.current"],
+      "role": "editor",
+      "completeness": "supplemental",
+      "version": { "mode": "rolling-saas" },
+      "locator": "Resolved issues > Multiroot Treelist root nodes",
+      "extract": { "kind": "list", "tokens": ["Multiroot Treelist", "pipe-separated", "root nodes", "Content Editor"] },
+      "reviewOwner": "sitecore-ai"
+    },
+    {
       "id": "sitecore-ai.field-types",
       "vendor": "Sitecore",
       "title": "SitecoreAI data template field types",

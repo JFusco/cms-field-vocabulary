@@ -258,7 +258,7 @@ function escapeCell(value) {
 export function profileMarkdown(profile) {
   const rows = profile.fields.map((field) => {
     const authorities = [...new Set(field.renderingOperations.map((operation) => operation.authority))].sort().join(', ') || 'undocumented';
-    return `| \`${escapeCell(field.nativeToken)}\` | ${escapeCell(claimText(field.claims.valueShape))} | ${escapeCell(claimText(field.claims.typicalUse))} | ${escapeCell(renderingText(field))} | ${escapeCell(authorities)} | ${escapeCell(evidenceText(field))} |`;
+    return `| \`${escapeCell(field.nativeToken)}\` | ${escapeCell(claimText(field.claims.valueShape))} | ${escapeCell(claimText(field.claims.typicalUse))} | ${escapeCell(claimText(field.claims.editorBehavior))} | ${escapeCell(renderingText(field))} | ${escapeCell(authorities)} | ${escapeCell(evidenceText(field))} |`;
   });
   return [
     `# ${profile.product}: ${profile.id}`,
@@ -270,8 +270,8 @@ export function profileMarkdown(profile) {
     `- Version: ${profile.version.label}`,
     `- Extensibility: ${profile.extensibility}`,
     '',
-    '| Native type | What it holds | Typical use | Rendering implication | Authority | Evidence |',
-    '| --- | --- | --- | --- | --- | --- |',
+    '| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...rows,
     '',
   ].join('\n');

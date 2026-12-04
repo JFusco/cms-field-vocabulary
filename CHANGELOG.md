@@ -1,3 +1,25 @@
+# Release 1.11.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** document Multiroot Treelist roots (`8dcfb83`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into Multiroot PR (`c2dbdf4`)
+
 # Release 1.10.0
 
 ## Summary
