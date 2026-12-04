@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-03T16:27:47.143Z",
+  "reviewedAt": "2026-12-04T17:04:43.612Z",
   "schemaVersion": 2,
   "sources": [
     {
@@ -1717,6 +1717,57 @@
       },
       "title": "SitecoreAI base image 1.10.13 Droplist fix",
       "url": "https://doc.sitecore.com/changelog/sitecoreai/29092026/sitecoreai-base-image-release-1.10.13",
+      "vendor": "Sitecore"
+    },
+    {
+      "applicability": [
+        {
+          "product": "SitecoreAI",
+          "profileId": "sitecore-ai.authoring.current",
+          "surface": "authoring",
+          "transport": "Data template field type names and authoring editors",
+          "version": {
+            "label": "SitecoreAI observed 2026-09-01",
+            "mode": "rolling"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "list",
+        "tokens": [
+          "Multiroot Treelist",
+          "pipe-separated",
+          "root nodes",
+          "Content Editor"
+        ]
+      },
+      "fragmentSha256": "747d13ad7989496df5e9b06fa1944a33f1273a4cfaf8cde345743ee8a45a2577",
+      "identities": [],
+      "locator": "Resolved issues > Multiroot Treelist root nodes",
+      "normalizedSha256": "a563c3aaa583c294ee1361b4c29fd92a16ddc74507d371786245de65a2248cc8",
+      "observedAt": "2026-12-04T17:04:42.894Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "0c8246910dc4de4aa343d83bc3332354fdd4a41b0b1795121dbc57b85567f3a9",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "Content Editor",
+        "Multiroot Treelist",
+        "pipe-separated",
+        "root nodes"
+      ],
+      "requiredTokenSetSha256": "4bf55e55710332ce48a27087f5d9b691b20da179f582391f3b8ffb43ee7430ec",
+      "reviewedAt": "2026-12-04T17:04:42.894Z",
+      "reviewer": "sitecore-ai",
+      "reviewStatus": "reviewed",
+      "sourceId": "sitecore-ai.multiroot-treelist-root-filtering",
+      "sourceRole": "editor",
+      "sourceVersion": {
+        "mode": "rolling-saas"
+      },
+      "title": "SitecoreAI base image 1.13.3 Multiroot Treelist fix",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/02122026/sitecoreai-base-image-release-1.13.3",
       "vendor": "Sitecore"
     },
     {

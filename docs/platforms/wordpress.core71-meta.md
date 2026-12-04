@@ -7,11 +7,11 @@
 - Version: 7.1
 - Extensibility: open
 
-| Native type | What it holds | Typical use | Rendering implication | Authority | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| `array` | {"kind":"array","nullable":true,"itemKind":"schema-defined"} | Lists of metadata values with an item schema. | iterate; read $; forbid flatten-list | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
-| `boolean` | {"kind":"boolean","nullable":true} | True/false metadata. | branch; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
-| `integer` | {"kind":"integer","nullable":true} | Whole-number metadata. | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
-| `number` | {"kind":"number","nullable":true} | Numeric metadata. | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
-| `object` | {"kind":"object","nullable":true} | Structured metadata with a property schema. | pass-through; read $; forbid flatten-structured-value | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
-| `string` | {"kind":"string","nullable":true} | Text metadata. | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| `array` | {"kind":"array","nullable":true,"itemKind":"schema-defined"} | Lists of metadata values with an item schema. | Undocumented | iterate; read $; forbid flatten-list | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| `boolean` | {"kind":"boolean","nullable":true} | True/false metadata. | Undocumented | branch; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| `integer` | {"kind":"integer","nullable":true} | Whole-number metadata. | Undocumented | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| `number` | {"kind":"number","nullable":true} | Numeric metadata. | Undocumented | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| `object` | {"kind":"object","nullable":true} | Structured metadata with a property schema. | Undocumented | pass-through; read $; forbid flatten-structured-value | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |
+| `string` | {"kind":"string","nullable":true} | Text metadata. | Undocumented | direct; read $ | contract-derived | wordpress.register-meta — Parameters > args > type > valid values<br>wordpress.register-meta-core-7.1.0 — register_meta() docblock > args > type > Valid values |

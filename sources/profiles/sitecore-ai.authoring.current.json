@@ -18,6 +18,7 @@
   "sourceIds": [
     "sitecore-ai.field-types",
     "sitecore-ai.droplist-case-insensitive",
+    "sitecore-ai.multiroot-treelist-root-filtering",
     "sitecore-ai.simple-field-types",
     "sitecore-ai.link-field-types",
     "sitecore-ai.list-field-types",
@@ -380,7 +381,20 @@
     "Grouped droplink",
     "Grouped droplist",
     "Name value list",
-    "Multiroot Treelist",
+    {
+      "nativeToken": "Multiroot Treelist",
+      "valueShape": null,
+      "editorBehavior": "From SitecoreAI base image 1.13.3, pipe-separated (|) query or path sources show only the matching items as root nodes in Content Editor instead of the whole content tree.",
+      "renderingOperations": [],
+      "claimEvidence": {
+        "editorBehavior": [
+          {
+            "sourceId": "sitecore-ai.multiroot-treelist-root-filtering",
+            "locator": "Resolved issues > Multiroot Treelist root nodes"
+          }
+        ]
+      }
+    },
     "Taglist",
     "Icon",
     "IFrame",

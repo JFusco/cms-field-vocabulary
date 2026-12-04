@@ -11,7 +11,7 @@ The catalog is an official-source-backed record of CMS field identities and sema
 - Each native type has a stable profile-scoped canonical ID and preserves the exact spelling and case of a designated official source.
 - Documented claims carry official evidence. Unknown value shapes and uses remain explicitly undocumented rather than inferred.
 - Extensible platforms are labeled open; a documented built-in list is never represented as a closed instance inventory when custom field types are supported.
-- Generated platform tables remain maintainer documentation. Consumers receive structured selected contracts rather than copied vocabulary prose.
+- Generated platform tables remain maintainer documentation. Consumers receive structured selected contracts rather than copied vocabulary prose. The tables render documented editor-behavior claims in their own column ([record](../journal/2026-12-04-document-multiroot-treelist-roots.md)).
 
 ## Decisions
 

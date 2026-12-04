@@ -15473,12 +15473,21 @@
               "value": null
             },
             "editorBehavior": {
-              "evidence": [],
-              "status": "undocumented",
-              "value": null
+              "evidence": [
+                {
+                  "locator": "Resolved issues > Multiroot Treelist root nodes",
+                  "sourceId": "sitecore-ai.multiroot-treelist-root-filtering"
+                }
+              ],
+              "status": "documented",
+              "value": "From SitecoreAI base image 1.13.3, pipe-separated (|) query or path sources show only the matching items as root nodes in Content Editor instead of the whole content tree."
             },
             "nativeType": {
               "evidence": [
+                {
+                  "locator": "Resolved issues > Multiroot Treelist root nodes",
+                  "sourceId": "sitecore-ai.multiroot-treelist-root-filtering"
+                },
                 {
                   "locator": "Simple, Link, and List field type sections",
                   "sourceId": "sitecore-ai.simple-field-types"
@@ -16315,6 +16324,7 @@
         "sitecore-ai.field-types",
         "sitecore-ai.link-field-types",
         "sitecore-ai.list-field-types",
+        "sitecore-ai.multiroot-treelist-root-filtering",
         "sitecore-ai.simple-field-types",
         "sitecore-ai.system-field-types"
       ],
@@ -24943,5 +24953,5 @@
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:251a4f83c6f5fb04b366ed5bca46e61ef5df2e1a1f6c585a32cb6f09536b9258"
+  "sourceLockDigest": "sha256:7ab48a8efe4b437f5c4bba5ee7b921a8d8ba380279ae1d2b7a8a50f59b3c85bb"
 }

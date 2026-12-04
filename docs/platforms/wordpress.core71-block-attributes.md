@@ -7,12 +7,12 @@
 - Version: WordPress Core 7.1
 - Extensibility: closed-at-profile
 
-| Native type | What it holds | Typical use | Rendering implication | Authority | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| `array` | {"kind":"array","nullable":false,"itemKind":"schema-defined"} | List-shaped block state. | iterate; read $; forbid flatten-list | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `boolean` | {"kind":"boolean","nullable":false} | True/false block state. | branch; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `integer` | {"kind":"integer","nullable":false} | Whole-number block state. | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `null` | {"kind":"unknown","nullable":true} | An explicitly null block attribute. | pass-through; read $; forbid assume-undocumented-shape | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `number` | {"kind":"integer","nullable":false} | Integer-equivalent numeric block state. | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `object` | {"kind":"object","nullable":false} | Structured block state. | pass-through; read $; forbid flatten-structured-value | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
-| `string` | {"kind":"string","nullable":false} | Text or HTML-backed block state according to source. | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| `array` | {"kind":"array","nullable":false,"itemKind":"schema-defined"} | List-shaped block state. | Undocumented | iterate; read $; forbid flatten-list | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `boolean` | {"kind":"boolean","nullable":false} | True/false block state. | Undocumented | branch; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `integer` | {"kind":"integer","nullable":false} | Whole-number block state. | Undocumented | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `null` | {"kind":"unknown","nullable":true} | An explicitly null block attribute. | Undocumented | pass-through; read $; forbid assume-undocumented-shape | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `number` | {"kind":"integer","nullable":false} | Integer-equivalent numeric block state. | Undocumented | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `object` | {"kind":"object","nullable":false} | Structured block state. | Undocumented | pass-through; read $; forbid flatten-structured-value | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
+| `string` | {"kind":"string","nullable":false} | Text or HTML-backed block state according to source. | Undocumented | direct; read $ | contract-derived | wordpress.block-attributes — Attributes > Type validation<br>wordpress.block-attributes-gutenberg-943e0d8 — Type validation |
