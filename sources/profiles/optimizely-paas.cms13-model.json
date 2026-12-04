@@ -378,7 +378,7 @@
         "itemKind": "content"
       },
       "typicalUse": "Display content from other content items.",
-      "editorBehavior": "Content area editor.",
+      "editorBehavior": "Content area editor. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [
@@ -416,6 +416,14 @@
           {
             "sourceId": "optimizely-paas.cms13-builtins",
             "locator": "Common property types; Work with other content; ContentReference<T> property type"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-property-attributes",
+            "locator": "Available attributes"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664"
           }
         ]
       }
@@ -427,7 +435,7 @@
         "nullable": true
       },
       "typicalUse": "Reference one CMS content item.",
-      "editorBehavior": "Content picker; UI hints can constrain the selectable media kind.",
+      "editorBehavior": "Content picker; UI hints can constrain the selectable media kind. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [
@@ -466,6 +474,14 @@
           {
             "sourceId": "optimizely-paas.cms13-builtins",
             "locator": "Common property types; Work with other content; ContentReference<T> property type"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-property-attributes",
+            "locator": "Available attributes"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664"
           }
         ]
       }
@@ -478,7 +494,7 @@
         "nullable": true
       },
       "typicalUse": "Reference one content item of a specified type.",
-      "editorBehavior": "Content picker constrained by the generic content type and optional AllowedTypes attribute.",
+      "editorBehavior": "Content picker constrained by the generic content type and optional AllowedTypes attribute. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [
@@ -517,6 +533,14 @@
           {
             "sourceId": "optimizely-paas.cms13-builtins",
             "locator": "Common property types; Work with other content; ContentReference<T> property type"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-builtins",
+            "locator": "ContentReference<T> property type"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664"
           }
         ]
       }
@@ -640,7 +664,7 @@
         "itemKind": "content-reference"
       },
       "typicalUse": "Multiple internal pages, media files, or other content types.",
-      "editorBehavior": "Content picker with drag-and-drop support.",
+      "editorBehavior": "Content picker with drag-and-drop support. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [
@@ -679,6 +703,14 @@
           {
             "sourceId": "optimizely-paas.cms13-builtins",
             "locator": "Common property types; Work with other content; ContentReference<T> property type"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-property-attributes",
+            "locator": "Available attributes"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664"
           }
         ]
       }
