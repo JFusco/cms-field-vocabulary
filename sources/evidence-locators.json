@@ -347,7 +347,8 @@
       "sourceId": "optimizely-paas.cms13-release-notes-index",
       "locators": [
         { "locator": "CMS 13 dated release-note entry headings" },
-        { "locator": "CMS Core > November 18—13.7.0 > Enhancements" }
+        { "locator": "CMS Core > November 18—13.7.0 > Enhancements" },
+        { "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664" }
       ]
     },
     {
