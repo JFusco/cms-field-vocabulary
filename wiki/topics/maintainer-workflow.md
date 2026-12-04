@@ -68,3 +68,5 @@ When a change leaves another profile untouched, check that with the diff against
 Run the full release-policy file from a checkout named `cms-field-vocabulary` to exercise the five release-note headings. The replay case uses tracked executables and keeps its receipts in a private temporary home. [Release dispatch fixtures](../journal/2026-12-01-release-dispatch-fixtures.md)
 
 The notification child uses a private home and explicit Git configuration so it can read the local revision under isolation. [Notification fixture Git settings](../journal/2026-12-01-isolate-notification-fixture-git.md)
+
+Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)
