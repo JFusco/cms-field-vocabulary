@@ -103,6 +103,8 @@
       "sourceId": "optimizely-paas.cms13-content-property",
       "locators": [
         { "locator": "Configure Content property > Content Type" },
+        { "locator": "Configure Content property > Allowed Content Types" },
+        { "locator": "Configure Content property > Restricted Content Types" },
         { "locator": "Content Type > Content Area" },
         { "locator": "Content Type > Content Area Item" },
         { "locator": "Content Type > Content Reference" },

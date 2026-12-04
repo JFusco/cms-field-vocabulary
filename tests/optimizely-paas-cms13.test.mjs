@@ -113,6 +113,52 @@ test('CMS 13 admin XHTML editor claim is qualified to CMS Core 13.7.0', async ()
   assert.equal(xhtml.claims.deliveryShape.status, 'undocumented');
 });
 
+test('CMS 13 admin Content Reference inherited-type checks are qualified to CMS Core 13.7.1', async () => {
+  const compiled = await compileCatalog();
+  const admin = compiled.profiles.find((candidate) => candidate.id === 'optimizely-paas.cms13-admin');
+  assert.ok(admin);
+  const release = {
+    sourceId: 'optimizely-paas.cms13-release-notes-index',
+    locator: 'CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664',
+  };
+  const reference = field(admin, 'Content Reference');
+  const editor = reference.claims.editorBehavior;
+  assert.equal(editor.status, 'documented');
+  assert.match(editor.value, /^Content selector\. A typed Reference Type limits the picker to matching content types; a global contract also offers connected types that implement that contract\. /);
+  assert.match(
+    editor.value,
+    /From EPiServer\.CMS\.Core 13\.7\.1, content picker, save and drag-and-drop checks recognize content whose type inherits from a concrete allowed content type/,
+  );
+  assert.match(editor.value, /Restricted Content Types still apply/);
+  assert.match(editor.value, /inherited type that a restricted property disallows fails validation on its next save/);
+  assert.match(editor.value, /Content Reference is the only Content Type option available for elements\.$/);
+  assert.deepEqual(editor.evidence, [
+    { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Select global contracts for typed content reference properties' },
+    { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Content Type > Note following Content Reference' },
+    { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Allowed Content Types' },
+    { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Restricted Content Types' },
+    release,
+  ]);
+  assert.deepEqual(reference.claims.valueShape.value, { kind: 'reference', nullable: true });
+  assert.equal(
+    reference.claims.deliveryShape.value,
+    'Optimizely Graph returns the full typed object for a specific Reference Type, but only contentLink when Reference Type is Any with allowed content types.',
+  );
+  assert.equal(reference.claims.storageShape.status, 'undocumented');
+
+  for (const token of ['Content Area', 'Content Area Item', 'Block']) {
+    const excluded = field(admin, token);
+    assert.doesNotMatch(excluded.claims.editorBehavior.value, /13\.7\.1|inherits/, token);
+    for (const claim of Object.values(excluded.claims)) {
+      assert.equal(
+        (claim.evidence ?? []).some(({ locator }) => locator === release.locator),
+        false,
+        token,
+      );
+    }
+  }
+});
+
 const INHERITED_TYPE_RELEASE = {
   sourceId: 'optimizely-paas.cms13-release-notes-index',
   locator: 'CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664',

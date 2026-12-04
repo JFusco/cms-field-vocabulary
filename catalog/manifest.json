@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:bfb37f9c8d7cf2d807a336f8abb1bd379b1a7372f1a013d2d97850a1e57f5c82",
+  "catalogDigest": "sha256:6f2a44c98ec3850eb7e43e13c20d2e8e3d022977e58f9da79640544ef88976ef",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -22,7 +22,7 @@
       "id": "optimizely-paas.cms12-property-data-type"
     },
     {
-      "digest": "sha256:c8845088c8842dec01caf8698d190f78fb62d3f2f1f165d67d9e108be482e892",
+      "digest": "sha256:be12fe638dfd27c4c649f3e9f019e35ed0e72901b649fb3fc780e8cb3698282d",
       "fieldCount": 22,
       "id": "optimizely-paas.cms13-admin"
     },
