@@ -5185,10 +5185,22 @@
                 {
                   "locator": "Content Type > Note following Content Reference",
                   "sourceId": "optimizely-paas.cms13-content-property"
+                },
+                {
+                  "locator": "Configure Content property > Allowed Content Types",
+                  "sourceId": "optimizely-paas.cms13-content-property"
+                },
+                {
+                  "locator": "Configure Content property > Restricted Content Types",
+                  "sourceId": "optimizely-paas.cms13-content-property"
+                },
+                {
+                  "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "Content selector. A typed Reference Type limits the picker to matching content types; a global contract also offers connected types that implement that contract. Content Reference is the only Content Type option available for elements."
+              "value": "Content selector. A typed Reference Type limits the picker to matching content types; a global contract also offers connected types that implement that contract. From EPiServer.CMS.Core 13.7.1, content picker, save and drag-and-drop checks recognize content whose type inherits from a concrete allowed content type; Restricted Content Types still apply, and content referencing an inherited type that a restricted property disallows fails validation on its next save. Content Reference is the only Content Type option available for elements."
             },
             "nativeType": {
               "evidence": [
