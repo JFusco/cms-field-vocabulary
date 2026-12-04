@@ -66,7 +66,7 @@ jobs:
           node scripts/wiki/check.cjs
       - name: Enable pnpm via Corepack
         if: steps.scope.outputs.full == 'true'
-        run: corepack enable && corepack prepare pnpm@11.1.1 --activate
+        run: corepack enable && corepack install
       - name: Get pnpm store path
         if: steps.scope.outputs.full == 'true'
         id: pnpm-cache
@@ -85,3 +85,6 @@ jobs:
       - name: Run complete non-fixing quality gate
         if: steps.scope.outputs.full == 'true'
         run: pnpm run verify:ci
+      - name: Verify packed consumer offline
+        if: steps.scope.outputs.full == 'true'
+        run: pnpm run test:packed

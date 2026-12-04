@@ -20,7 +20,10 @@ function run(command, args, cwd, options = {}) {
   delete env.NPM_CONFIG_WORKSPACE_DIR;
   delete env.npm_config_workspace_dir;
   if (isolatedNpmCache) env.npm_config_cache = isolatedNpmCache;
-  if (options.offline) env.npm_config_offline = 'true';
+  if (options.offline) {
+    env.npm_config_offline = 'true';
+    env.COREPACK_ENABLE_NETWORK = '0';
+  }
   return execFileSync(command, args, {
     cwd,
     encoding: 'utf8',
@@ -130,13 +133,12 @@ try {
       `${JSON.stringify({
         name: `cms-field-vocabulary-packed-${profile}`,
         private: true,
-        packageManager,
         dependencies: { [PACKAGE_NAME]: `file:${tarball}` },
       }, null, 2)}\n`,
     );
     run(
-      'pnpm',
-      ['install', '--offline', '--ignore-scripts', '--no-frozen-lockfile'],
+      'corepack',
+      [packageManager, 'install', '--offline', '--ignore-scripts', '--no-frozen-lockfile'],
       profileRoot,
       { offline: true },
     );
