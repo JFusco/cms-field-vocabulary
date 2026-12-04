@@ -7,44 +7,44 @@
 - Version: XP 10.4
 - Extensibility: open
 
-| Native type | What it holds | Typical use | Rendering implication | Authority | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| `Attachment` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Checkbox` | Undocumented | True/false authored choices. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Checklist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Custom` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Date` | Undocumented | Date values. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Datetime` | Undocumented | Date and time values. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Droplink` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
-| `Droplist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Droptree` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
-| `File` | Undocumented | Files selected from the media library. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `File Drop Area` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `General link` | Undocumented | Internal, external, email, anchor, or media links. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.link-field-types — Link field type table |
-| `General link with search` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
-| `Grouped Droplink` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Grouped Droplist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Icon` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
-| `IFrame` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
-| `Image` | Undocumented | Images selected from the media library. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Integer` | Undocumented | Whole numbers. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Internal Link` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Layout` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Multi-Line Text` | Undocumented | Multi-line plain text. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Multilist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Multilist with Search` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Name Value List` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Number` | Undocumented | Numeric values. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Password` | Undocumented | Masked authoring input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Query Datasource` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Rich Text` | Undocumented | Formatted HTML content. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Rules` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Security` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Single-Line Text` | Undocumented | Single-line plain text. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Template Field Source` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Thumbnail` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
-| `Treelist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `TreelistEx` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Treelist with Search` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
-| `Tristate` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
-| `Version link` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
+| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Attachment` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Checkbox` | Undocumented | True/false authored choices. | Checkbox control. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Checklist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Custom` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Date` | Undocumented | Date values. | Date input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Datetime` | Undocumented | Date and time values. | Date-time input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Droplink` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
+| `Droplist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Droptree` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
+| `File` | Undocumented | Files selected from the media library. | File selector. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `File Drop Area` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `General link` | Undocumented | Internal, external, email, anchor, or media links. | General link editor. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.link-field-types — Link field type table |
+| `General link with search` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |
+| `Grouped Droplink` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Grouped Droplist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Icon` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
+| `IFrame` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
+| `Image` | Undocumented | Images selected from the media library. | Image selector. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Integer` | Undocumented | Whole numbers. | Integer input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Internal Link` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Layout` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Multi-Line Text` | Undocumented | Multi-line plain text. | Multi-line text input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Multilist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Multilist with Search` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Name Value List` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Number` | Undocumented | Numeric values. | Number input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Password` | Undocumented | Masked authoring input. | Masks the value in the authoring UI. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Query Datasource` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Rich Text` | Undocumented | Formatted HTML content. | Rich-text editor. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Rules` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Security` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Single-Line Text` | Undocumented | Single-line plain text. | Single-line text input. | Undocumented | undocumented | sitecore-xp104.field-types — Data template field types and linked category pages<br>sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Template Field Source` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Thumbnail` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.system-field-types — System field type table |
+| `Treelist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `TreelistEx` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Treelist with Search` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.simple-field-types — Simple and List field type sections |
+| `Tristate` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.developer-field-types — Developer field type table |
+| `Version link` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-xp104.link-field-types — Link field type table |

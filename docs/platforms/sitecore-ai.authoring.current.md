@@ -7,43 +7,43 @@
 - Version: SitecoreAI observed 2026-09-01
 - Extensibility: open
 
-| Native type | What it holds | Typical use | Rendering implication | Authority | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| `Attachment` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Checkbox` | Undocumented | True/false authored choices. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Checklist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Date` | Undocumented | Date values. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Datetime` | Undocumented | Date and time values. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Droplink` | Undocumented | Select one Sitecore item. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Droplist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.droplist-case-insensitive — Resolved issues > Droplist selected value comparison<br>sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Droptree` | Undocumented | Select one Sitecore item from a tree. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
-| `File` | Undocumented | Files selected from the media library. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `File Drop Area` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `General link` | Undocumented | Internal, external, email, anchor, or media links. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
-| `General link with search` | Undocumented | Links selected through a search-enabled editor. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
-| `Grouped droplink` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
-| `Grouped droplist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
-| `Icon` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
-| `IFrame` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
-| `Image` | Undocumented | Images selected from the media library. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Integer` | Undocumented | Whole numbers. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Internal Link` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Layout` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Multi-Line Text` | Undocumented | Multi-line plain text. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Multilist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Multilist with search` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
-| `Multiroot Treelist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Name value list` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
-| `Number` | Undocumented | Numeric values. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Query Datasource` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Rich Text` | Undocumented | Authored formatted HTML content. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Rules` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Security` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Single-Line Text` | Undocumented | Single-line plain text. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Taglist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Template Field Source` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Thumbnail` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
-| `Treelist` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `TreelistEx` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
-| `Tristate` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
-| `Version link` | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.link-field-types — Link field type table |
+| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Attachment` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Checkbox` | Undocumented | True/false authored choices. | Checkbox control. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Checklist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Date` | Undocumented | Date values. | Date input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Datetime` | Undocumented | Date and time values. | Date-time input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Droplink` | Undocumented | Select one Sitecore item. | Single-item drop-link selector. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Droplist` | Undocumented | Undocumented | Selected-value comparison is case insensitive, so the selected item displays correctly in the UI. | Undocumented | undocumented | sitecore-ai.droplist-case-insensitive — Resolved issues > Droplist selected value comparison<br>sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Droptree` | Undocumented | Select one Sitecore item from a tree. | Tree-based single-item selector. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
+| `File` | Undocumented | Files selected from the media library. | File selector. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `File Drop Area` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `General link` | Undocumented | Internal, external, email, anchor, or media links. | General link editor. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
+| `General link with search` | Undocumented | Links selected through a search-enabled editor. | General link selector with search. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.link-field-types — Link field type table |
+| `Grouped droplink` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
+| `Grouped droplist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
+| `Icon` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
+| `IFrame` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
+| `Image` | Undocumented | Images selected from the media library. | Image selector with image metadata. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Integer` | Undocumented | Whole numbers. | Integer input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Internal Link` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Layout` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Multi-Line Text` | Undocumented | Multi-line plain text. | Multi-line text input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Multilist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Multilist with search` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
+| `Multiroot Treelist` | Undocumented | Undocumented | From SitecoreAI base image 1.13.3, pipe-separated (\|) query or path sources show only the matching items as root nodes in Content Editor instead of the whole content tree. | Undocumented | undocumented | sitecore-ai.multiroot-treelist-root-filtering — Resolved issues > Multiroot Treelist root nodes<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Name value list` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table |
+| `Number` | Undocumented | Numeric values. | Number input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Query Datasource` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Rich Text` | Undocumented | Authored formatted HTML content. | Rich-text editor. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Rules` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Security` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Single-Line Text` | Undocumented | Single-line plain text. | Single-line text input. | Undocumented | undocumented | sitecore-ai.field-types — Data template field types and linked category pages<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Taglist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Template Field Source` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Thumbnail` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.system-field-types — System field type table |
+| `Treelist` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.list-field-types — List field type table<br>sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `TreelistEx` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.simple-field-types — Simple, Link, and List field type sections |
+| `Tristate` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.developer-field-types — Developer field type table |
+| `Version link` | Undocumented | Undocumented | Undocumented | Undocumented | undocumented | sitecore-ai.link-field-types — Link field type table |
