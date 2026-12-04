@@ -1,3 +1,26 @@
+# Release 1.12.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **optimizely:** qualify CMS 13 reference subtypes (`8f10ab9`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- Merge origin/main into codex/246-document-cms-13-admin-inherited-type-che (`a0d1d44`)
+- **merge:** integrate main into CMS 13 admin PR (`d861b91`)
+
 # Release 1.11.0
 
 ## Summary
