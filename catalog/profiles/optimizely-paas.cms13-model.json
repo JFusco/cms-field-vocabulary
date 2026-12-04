@@ -197,10 +197,18 @@
             {
               "locator": "Common property types; Work with other content; ContentReference<T> property type",
               "sourceId": "optimizely-paas.cms13-builtins"
+            },
+            {
+              "locator": "Available attributes",
+              "sourceId": "optimizely-paas.cms13-property-attributes"
+            },
+            {
+              "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
+              "sourceId": "optimizely-paas.cms13-release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Content area editor."
+          "value": "Content area editor. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
         },
         "nativeType": {
           "evidence": [
@@ -291,10 +299,18 @@
             {
               "locator": "Common property types; Work with other content; ContentReference<T> property type",
               "sourceId": "optimizely-paas.cms13-builtins"
+            },
+            {
+              "locator": "Available attributes",
+              "sourceId": "optimizely-paas.cms13-property-attributes"
+            },
+            {
+              "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
+              "sourceId": "optimizely-paas.cms13-release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Content picker; UI hints can constrain the selectable media kind."
+          "value": "Content picker; UI hints can constrain the selectable media kind. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
         },
         "nativeType": {
           "evidence": [
@@ -381,10 +397,18 @@
             {
               "locator": "Common property types; Work with other content; ContentReference<T> property type",
               "sourceId": "optimizely-paas.cms13-builtins"
+            },
+            {
+              "locator": "ContentReference<T> property type",
+              "sourceId": "optimizely-paas.cms13-builtins"
+            },
+            {
+              "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
+              "sourceId": "optimizely-paas.cms13-release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Content picker constrained by the generic content type and optional AllowedTypes attribute."
+          "value": "Content picker constrained by the generic content type and optional AllowedTypes attribute. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
         },
         "nativeType": {
           "evidence": [
@@ -471,10 +495,18 @@
             {
               "locator": "Common property types; Work with other content; ContentReference<T> property type",
               "sourceId": "optimizely-paas.cms13-builtins"
+            },
+            {
+              "locator": "Available attributes",
+              "sourceId": "optimizely-paas.cms13-property-attributes"
+            },
+            {
+              "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
+              "sourceId": "optimizely-paas.cms13-release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Content picker with drag-and-drop support."
+          "value": "Content picker with drag-and-drop support. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
         },
         "nativeType": {
           "evidence": [

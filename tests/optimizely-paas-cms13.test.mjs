@@ -158,3 +158,71 @@ test('CMS 13 admin Content Reference inherited-type checks are qualified to CMS 
     }
   }
 });
+
+const INHERITED_TYPE_RELEASE = {
+  sourceId: 'optimizely-paas.cms13-release-notes-index',
+  locator: 'CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664',
+};
+const BUILTINS_TABLE = {
+  sourceId: 'optimizely-paas.cms13-builtins',
+  locator: 'Common property types; Work with other content; ContentReference<T> property type',
+};
+const ALLOWED_TYPES_ATTRIBUTE = { sourceId: 'optimizely-paas.cms13-property-attributes', locator: 'Available attributes' };
+const GENERIC_REFERENCE = { sourceId: 'optimizely-paas.cms13-builtins', locator: 'ContentReference<T> property type' };
+
+test('CMS 13 model AllowedTypes editor claims are qualified to CMS Core 13.7.1', async () => {
+  const candidate = await profile();
+  const expected = {
+    ContentArea: ['Content area editor.', ALLOWED_TYPES_ATTRIBUTE],
+    ContentReference: ['Content picker; UI hints can constrain the selectable media kind.', ALLOWED_TYPES_ATTRIBUTE],
+    'ContentReference<T>': [
+      'Content picker constrained by the generic content type and optional AllowedTypes attribute.',
+      GENERIC_REFERENCE,
+    ],
+    ContentReferenceList: ['Content picker with drag-and-drop support.', ALLOWED_TYPES_ATTRIBUTE],
+  };
+  for (const [token, [prefix, mapping]] of Object.entries(expected)) {
+    const candidateField = field(candidate, token);
+    const editor = candidateField.claims.editorBehavior;
+    assert.equal(editor.status, 'documented', token);
+    assert.ok(editor.value.startsWith(`${prefix} From EPiServer.CMS.Core 13.7.1, `), token);
+    assert.match(
+      editor.value,
+      /content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type/,
+      token,
+    );
+    assert.match(
+      editor.value,
+      /if a restricted property references content of an inherited type, that content fails validation the next time it is saved\.$/,
+      token,
+    );
+    assert.deepEqual(editor.evidence, [BUILTINS_TABLE, mapping, INHERITED_TYPE_RELEASE], token);
+    assert.deepEqual(candidateField.renderingOperations[0].constraintKeys, ['AllowedTypes'], token);
+    assert.equal(candidateField.claims.storageShape.status, 'undocumented', token);
+    assert.equal(candidateField.claims.deliveryShape.status, 'undocumented', token);
+  }
+});
+
+test('CMS 13 model inherited-type qualification excludes fields without AllowedTypes', async () => {
+  const candidate = await profile();
+  const qualified = new Set(['ContentArea', 'ContentReference', 'ContentReference<T>', 'ContentReferenceList']);
+  for (const candidateField of candidate.fields) {
+    if (qualified.has(candidateField.nativeToken)) continue;
+    for (const [claimName, claim] of Object.entries(candidateField.claims)) {
+      const label = `${candidateField.nativeToken}.${claimName}`;
+      if (typeof claim.value === 'string') assert.doesNotMatch(claim.value, /13\.7\.1|inherits from a concrete allowed/, label);
+      assert.equal(
+        claim.evidence.some(({ locator }) => locator === INHERITED_TYPE_RELEASE.locator),
+        false,
+        label,
+      );
+    }
+  }
+  for (const token of ['LinkItem', 'LinkItemCollection', 'Url']) {
+    assert.equal(
+      field(candidate, token).renderingOperations.some(({ constraintKeys }) => constraintKeys?.includes('AllowedTypes')),
+      false,
+      token,
+    );
+  }
+});
