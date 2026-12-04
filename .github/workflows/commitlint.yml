@@ -29,7 +29,7 @@ jobs:
           node-version: "24.14.0"
 
       - name: Enable pnpm via Corepack
-        run: corepack enable && corepack prepare pnpm@11.1.1 --activate
+        run: corepack enable && corepack install
 
       - name: Identify trusted Pin Courier PR
         id: pin_courier

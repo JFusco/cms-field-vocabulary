@@ -70,3 +70,5 @@ Run the full release-policy file from a checkout named `cms-field-vocabulary` to
 The notification child uses a private home and explicit Git configuration so it can read the local revision under isolation. [Notification fixture Git settings](../journal/2026-12-01-isolate-notification-fixture-git.md)
 
 Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)
+
+PR Quality and Release both verify the packaged fixture offline with the repository Corepack pin. [Offline packed consumer](../journal/2026-12-03-offline-packed-consumer.md)
