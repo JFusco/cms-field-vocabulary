@@ -1,3 +1,25 @@
+# Release 1.12.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** remove minimatch override (`cb0568d`)
+
 # Release 1.12.0
 
 ## Summary
