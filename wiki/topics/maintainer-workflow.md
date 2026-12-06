@@ -35,10 +35,13 @@ wiki integrity, and comparing the result with the pre-repair candidate. See
 
 ## Dependency overrides
 
-pnpm 11 reads overrides from `pnpm-workspace.yaml`. `minimatch` is overridden to
-`>=11.0.1` because eslint 10.14.0 still requires the vulnerable version 10.
-Remove the override once eslint depends on a fixed `minimatch`. See
+pnpm 11 and later read overrides from `pnpm-workspace.yaml`. The workspace
+carries no overrides. A `minimatch` override once forced version 11 while
+eslint 10.14.0 required the vulnerable version 10. See
 [Override minimatch for the eslint advisory](../journal/2026-11-19-override-minimatch-for-eslint-advisory.md).
+eslint 10.15.0 and `@eslint/config-array` 0.23.6 require `^11.0.5`, so the
+override was removed and `minimatch` resolves 11.0.10. See
+[Remove the minimatch override](../journal/2026-12-05-remove-minimatch-override.md).
 
 ## Code map
 
