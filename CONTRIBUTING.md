@@ -132,6 +132,8 @@ An unreachable source does not authorize changing or deleting claims. Enumeratio
 7. Add tests for compilation, selection, routing, and expected failure behavior.
 8. Run the complete verification commands above.
 
+Catalog parity (`catalog:check`) only proves that the committed pages match the renderer. It does not prove that a page shows a claim. `tests/platform-docs.test.mjs` checks every row against the compiled catalog. Every claim kind must either have a column in the `profileMarkdown` table or be listed as catalog-only. Each rendered cell must hold the claim's full text, with `|` escaped. When you add a claim that readers need, follow it through `profileMarkdown`. In the profile's focused test, check its version-qualified text in the generated platform row.
+
 When a change must leave another profile untouched, verify that with the diff against the current base, not with a new test that the other profile lacks the claim. Another pull request may legitimately add that claim to main; a permanent negative assertion would then reject valid work. Keep negative assertions for documented vocabulary constraints, such as an excluded or obsolete token, a case-sensitive spelling, or a separate surface. Focused tests for the changed profile still enforce its evidence, version qualifications and value shape.
 
 Do not broaden an existing pinned profile to absorb a new major product version. Add a versioned profile and migrate consumer routing explicitly.
