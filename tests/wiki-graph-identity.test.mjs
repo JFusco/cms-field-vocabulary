@@ -59,6 +59,26 @@ test('configured checkout identity takes precedence over package metadata', t =>
   assert.deepEqual(urls(), [explicit]);
 });
 
+test('an outer Git environment does not leak into the fixture generator', t => {
+  // Simulate a hook that exports the calling checkout's Git directory.
+  const outer = fixture(t);
+  outer.commitManifest('{}');
+  outer.git('remote', 'add', 'origin', 'https://github.com/outer/checkout.git');
+  const outerRoot = outer.git('rev-parse', '--show-toplevel').toString().trim();
+  const saved = { GIT_DIR: process.env.GIT_DIR, GIT_WORK_TREE: process.env.GIT_WORK_TREE };
+  t.after(() => {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  process.env.GIT_DIR = join(outerRoot, '.git');
+  process.env.GIT_WORK_TREE = outerRoot;
+  const { commitManifest, urls } = fixture(t);
+  commitManifest(publishedManifest);
+  assert.deepEqual(urls(), ['https://github.com/jfusco/cms-field-vocabulary/issues/7', explicit]);
+});
+
 test('absent or invalid committed metadata preserves only explicit references', t => {
   const { commitManifest, urls } = fixture(t);
   assert.deepEqual(urls(), [explicit]);

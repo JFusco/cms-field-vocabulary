@@ -61,7 +61,7 @@ Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after me
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
-In a remote-free clone, the wiki graph uses the committed CMS package repository URL for shorthand GitHub references. [Repository identity decision](../journal/2026-11-30-remote-free-wiki-identity.md)
+In a remote-free clone, the wiki graph uses the committed CMS package repository URL for shorthand GitHub references. [Repository identity decision](../journal/2026-11-30-remote-free-wiki-identity.md) Wiki generator regressions run the generator with the fixture's isolated Git environment, and a test with an outer `GIT_DIR` enforces it. [Fixture Git isolation](../journal/2026-12-08-enforce-wiki-fixture-git-isolation.md)
 
 ## Out-of-scope profile checks
 
