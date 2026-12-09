@@ -1,3 +1,25 @@
+# Release 1.12.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **catalog:** assert claims in platform doc rows (`16b541c`)
+
 # Release 1.12.1
 
 ## Summary
