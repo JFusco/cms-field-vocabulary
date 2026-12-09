@@ -136,6 +136,8 @@ Catalog parity (`catalog:check`) only proves that the committed pages match the 
 
 When a change must leave another profile untouched, verify that with the diff against the current base, not with a new test that the other profile lacks the claim. Another pull request may legitimately add that claim to main; a permanent negative assertion would then reject valid work. Keep negative assertions for documented vocabulary constraints, such as an excluded or obsolete token, a case-sensitive spelling, or a separate surface. Focused tests for the changed profile still enforce its evidence, version qualifications and value shape.
 
+When a release note qualifies only some fields in a profile, cite on each qualified claim both the release locator and the official mapping that ties the release behavior to that field type. In the profile's focused test, pair assertions for each qualified field's version qualification and complete `claimEvidence` with exclusion assertions for the nearby field types in the same generated profile that the mapping leaves out: the excluded fields must carry neither the qualification nor the release citation. These exclusions document the release's applicability boundary in the changed profile, so they are not the cross-profile negative assertions described above. `tests/optimizely-paas-cms13.test.mjs` shows the pattern. The evidence contract test separately rejects any release-index citation without a field mapping or its cited version, and any `From <package> <version>` qualification without its release citation.
+
 Do not broaden an existing pinned profile to absorb a new major product version. Add a versioned profile and migrate consumer routing explicitly.
 
 ## Consumer integration rule

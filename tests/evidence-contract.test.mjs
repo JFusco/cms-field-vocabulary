@@ -211,3 +211,84 @@ test('selected-contract schema accepts compact output and rejects provenance fie
   leaked.contracts[0].operations[0].evidence = [{ sourceId: 'source', locator: 'locator' }];
   assert.equal(validate(leaked), false);
 });
+
+const RELEASE_QUALIFICATION = /\bFrom [A-Za-z][\w.]* (\d+\.\d+\.\d+)\b/g;
+
+function releaseQualificationViolations(profiles, releaseSourceIds) {
+  const violations = [];
+  for (const profile of profiles) {
+    for (const field of profile.fields) {
+      for (const [claimName, claim] of Object.entries(field.claims)) {
+        const label = `${profile.id}.${field.nativeToken}.${claimName}`;
+        const evidence = claim.evidence ?? [];
+        const releases = evidence.filter(({ sourceId }) => releaseSourceIds.has(sourceId));
+        const text = typeof claim.value === 'string' ? claim.value : '';
+        if (releases.length > 0 && releases.length === evidence.length) {
+          violations.push(`${label}: release citation lacks a field mapping`);
+        }
+        for (const { locator } of releases) {
+          const version = locator.match(/\d+\.\d+\.\d+/)?.[0];
+          if (version && !text.includes(version)) violations.push(`${label}: cites ${version} release without its qualification`);
+        }
+        for (const [, version] of text.matchAll(RELEASE_QUALIFICATION)) {
+          if (!releases.some(({ locator }) => locator.includes(version))) {
+            violations.push(`${label}: ${version} qualification lacks its release citation`);
+          }
+        }
+      }
+    }
+  }
+  return violations;
+}
+
+async function releaseFixture() {
+  const [compiled, sourceManifest] = await Promise.all([compileCatalog(), readJson('sources/official-sources.json')]);
+  const releaseSourceIds = new Set(
+    sourceManifest.sources.filter(({ role }) => role === 'release-index').map(({ id }) => id),
+  );
+  assert.ok(releaseSourceIds.has('optimizely-paas.cms13-release-notes-index'));
+  return { profiles: compiled.profiles, releaseSourceIds };
+}
+
+test('release-note qualifications pair with field mappings and stay on cited fields', async () => {
+  const { profiles, releaseSourceIds } = await releaseFixture();
+  assert.deepEqual(releaseQualificationViolations(profiles, releaseSourceIds), []);
+});
+
+test('release-note qualification guard rejects propagation to uncited fields', async () => {
+  const { profiles, releaseSourceIds } = await releaseFixture();
+  const original = profiles.find(({ id }) => id === 'optimizely-paas.cms13-model');
+  const mutate = (change) => {
+    const profile = structuredClone(original);
+    const byToken = (token) => profile.fields.find(({ nativeToken }) => nativeToken === token).claims.editorBehavior;
+    change(byToken);
+    return releaseQualificationViolations([profile], releaseSourceIds);
+  };
+  const qualified = original.fields.find(({ nativeToken }) => nativeToken === 'ContentArea').claims.editorBehavior;
+  const release = qualified.evidence.find(({ sourceId }) => releaseSourceIds.has(sourceId));
+
+  assert.deepEqual(
+    mutate((byToken) => {
+      byToken('LinkItem').value = qualified.value;
+    }),
+    ['optimizely-paas.cms13-model.LinkItem.editorBehavior: 13.7.1 qualification lacks its release citation'],
+  );
+  assert.deepEqual(
+    mutate((byToken) => {
+      byToken('Url').evidence = [...byToken('Url').evidence, release];
+    }),
+    ['optimizely-paas.cms13-model.Url.editorBehavior: cites 13.7.1 release without its qualification'],
+  );
+  assert.deepEqual(
+    mutate((byToken) => {
+      byToken('ContentArea').evidence = [release];
+    }),
+    ['optimizely-paas.cms13-model.ContentArea.editorBehavior: release citation lacks a field mapping'],
+  );
+  assert.deepEqual(
+    mutate((byToken) => {
+      byToken('ContentReference').value = 'Content picker; UI hints can constrain the selectable media kind.';
+    }),
+    ['optimizely-paas.cms13-model.ContentReference.editorBehavior: cites 13.7.1 release without its qualification'],
+  );
+});

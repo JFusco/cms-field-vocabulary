@@ -68,6 +68,8 @@ In a remote-free clone, the wiki graph uses the committed CMS package repository
 When a change leaves another profile untouched, check that with the diff against the current base. Permanent negative assertions are reserved for documented vocabulary constraints, so a claim later accepted on main is not rejected. See
 [Check out-of-scope profiles against the base diff](../journal/2026-11-30-scope-out-of-scope-profile-checks.md).
 
+When a release note qualifies only some fields in a profile, focused tests pair the qualified claims and their mappings with same-profile exclusions, and the evidence contract test rejects a qualification or release citation that is not paired. [Partial release-note qualifications](../journal/2026-12-08-pair-partial-release-qualification-checks.md)
+
 Run the full release-policy file from a checkout named `cms-field-vocabulary` to exercise the five release-note headings. The replay case uses tracked executables and keeps its receipts in a private temporary home. [Release dispatch fixtures](../journal/2026-12-01-release-dispatch-fixtures.md)
 
 The notification child uses a private home and explicit Git configuration so it can read the local revision under isolation. [Notification fixture Git settings](../journal/2026-12-01-isolate-notification-fixture-git.md)
