@@ -1,3 +1,26 @@
+# Release 1.12.3
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** merge main into issue 266 branch (`5eb267c`)
+- **wiki:** enforce fixture Git isolation (`0425efe`)
+
 # Release 1.12.2
 
 ## Summary
