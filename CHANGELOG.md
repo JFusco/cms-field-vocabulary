@@ -1,3 +1,26 @@
+# Release 1.12.4
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **evidence:** pair release-note qualifications (`9590437`)
+- **merge:** merge main into issue 268 branch (`dce391a`)
+
 # Release 1.12.3
 
 ## Summary
