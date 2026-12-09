@@ -43,6 +43,16 @@ eslint 10.15.0 and `@eslint/config-array` 0.23.6 require `^11.0.5`, so the
 override was removed and `minimatch` resolves 11.0.10. See
 [Remove the minimatch override](../journal/2026-12-05-remove-minimatch-override.md).
 
+Each override's journal entry records the condition for removing it. When a
+dependency alert involves a package an override already controls, check that
+condition before choosing a fix. Compare it with every parent that requires the
+package in `pnpm-lock.yaml`. If all of them now accept a fixed version, remove
+the override rather than adding a pin or upgrading unrelated parents. Accept the
+fix when `pnpm why <package>` shows no affected version, the lockfile diff holds
+only the intended dependency changes, and the release checks in `AGENTS.md`
+pass. See
+[Recheck override removal conditions](../journal/2026-12-09-recheck-override-removal-conditions.md).
+
 ## Code map
 
 Graphify 0.9.36 maps src/ and maintained scripts. The code map was introduced from local AST extraction without model calls. A repository-local
