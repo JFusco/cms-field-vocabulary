@@ -136,6 +136,8 @@ Release preflight rejects `BREAKING CHANGE:` bodies because aggregated release b
 
 The literal commit marker `[skip release]` skips only the release job on a push; other quality and wiki workflows still run. Reserve it for a verified non-package follow-up such as recording durable wiki evidence for a release that has already completed. Do not use it to bypass publication for a contract or package change.
 
+Release suppression reads the complete landed message, so a marker in a squash body suppresses the whole squashed change. This repository's default squash body lists every source commit message, so a marker from a branch commit carries over even after the pull-request title and description are corrected. Before approving a squash merge that changes shipped package content, including documentation, inspect the final squash subject and body for `[skip release]` and remove any inherited marker. After merging, read back the landed commit message to confirm the marker is absent. Hold the merge if the merge path cannot guarantee the reviewed message.
+
 ## Trusted publication boundary
 
 `.github/workflows/release.yml` is the only publisher. On an authorized `main` push or dispatch it:
