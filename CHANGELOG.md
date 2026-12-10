@@ -1,3 +1,26 @@
+# Release 1.12.7
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** merge main into issue 277 branch (`c6c751b`)
+- **wiki:** keep both sides in wiki output repairs (`97d474e`)
+
 # Release 1.12.6
 
 ## Summary
