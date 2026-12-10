@@ -28,10 +28,15 @@ repository. See
 
 ## Generated wiki conflicts
 
-A base-update conflict limited to the generated wiki graph and connection
-summary is repaired by regenerating both from the merged Markdown, checking
-wiki integrity, and comparing the result with the pre-repair candidate. See
-[Regenerate conflicted wiki outputs](../journal/2026-11-23-regenerate-conflicted-wiki-outputs.md).
+A base-update conflict in the generated wiki graph and connection summary is
+repaired by keeping both sides' intended Markdown changes, regenerating both
+outputs from the merged Markdown, and comparing the result with the
+pre-repair candidate. Wiki integrity and the applicable delivery checks must
+pass on the integrated commit. [Wiki mechanics](../MECHANICS.md) holds the
+procedure. See
+[Regenerate conflicted wiki outputs](../journal/2026-11-23-regenerate-conflicted-wiki-outputs.md)
+and
+[Keep both sides when regenerating wiki outputs](../journal/2026-12-10-keep-both-sides-regenerating-wiki-outputs.md).
 
 ## Dependency overrides
 
