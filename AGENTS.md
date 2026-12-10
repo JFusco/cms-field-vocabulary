@@ -98,3 +98,8 @@ existing board pickup path; do not add Dependabot to automatic adoption. Office
 retains verified bot-commit qualification, current-head review/checks, holds,
 expected-SHA merging, durable effects and read-back. Use Office holds during
 recovery; never add another automatic merge path. Branch protection is deferred.
+
+Renovate's Dependency Dashboard issue tracks updates; it is never a delivery
+target. At intake, deliver an approved dependency PR or a separate issue scoped
+to one concrete upgrade, and name that upgrade and its approval. Close only the
+target; no closing reference may name the dashboard.
