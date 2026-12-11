@@ -3,7 +3,11 @@ date: 2026-12-10
 topics: [maintainer-workflow]
 plans: []
 issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/265'
-issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/265', 'https://github.com/jfusco/cms-field-vocabulary/issues/150']
+issues:
+  [
+    'https://github.com/jfusco/cms-field-vocabulary/issues/265',
+    'https://github.com/jfusco/cms-field-vocabulary/issues/150',
+  ]
 ---
 # Keep the Dependency Dashboard as a tracking issue
 
