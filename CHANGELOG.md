@@ -1,3 +1,25 @@
+# Release 1.12.8
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **agents:** keep dependency dashboard as tracker (`6f38588`)
+
 # Release 1.12.7
 
 ## Summary
