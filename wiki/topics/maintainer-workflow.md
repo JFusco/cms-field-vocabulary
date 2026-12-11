@@ -58,6 +58,15 @@ only the intended dependency changes, and the release checks in `AGENTS.md`
 pass. See
 [Recheck override removal conditions](../journal/2026-12-09-recheck-override-removal-conditions.md).
 
+## Dependency Dashboard intake
+
+Renovate's Dependency Dashboard issue is a tracking issue, not a delivery
+target. Dependency work starts from an approved dependency pull request or a
+separate issue scoped to one concrete upgrade. The target names that upgrade
+and its approval, and its closing reference never names the dashboard.
+`AGENTS.md` holds the rule. See
+[Keep the Dependency Dashboard as a tracking issue](../journal/2026-12-10-keep-dependency-dashboard-tracking.md).
+
 ## Code map
 
 Graphify 0.9.36 maps src/ and maintained scripts. The code map was introduced from local AST extraction without model calls. A repository-local
