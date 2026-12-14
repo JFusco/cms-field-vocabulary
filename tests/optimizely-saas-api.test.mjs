@@ -13,6 +13,10 @@ const RICH_TEXT_CONFIGURATIONS = 'November 18 > Create your own rich-text editor
 const FORMAT = { sourceId: 'optimizely-saas.content-types', locator: 'Properties > format' };
 const NESTING_LIMITS = { sourceId: 'optimizely-saas.content-types', locator: 'Nesting limits' };
 const STRING_FIX = { sourceId: RELEASE_NOTES, locator: 'November 18 > Bug fixes' };
+const TEXT_AREA = { sourceId: RELEASE_NOTES, locator: 'December 9 > Edit plain text in a multi-line text field' };
+const LIST_INDEXING_FIX = { sourceId: RELEASE_NOTES, locator: 'December 9 > Bug fixes > CMS-53303' };
+const LINK_FRAGMENT_FIX = { sourceId: RELEASE_NOTES, locator: 'December 9 > Bug fixes > CMS-58884' };
+const LINK_FRAGMENT_RULE = /CMS REST API v1 keeps a URL fragment, such as #section, on an internal cms:\/\/content\/CONTENT_KEY link when content is created or updated, and a merge patch that changes a different property no longer removes a stored fragment\.$/;
 const SAVE_RULE = /whole item is checked on every save.*unrelated edit.*400 Bad Request with the path of the field/;
 
 async function profile(id = PROFILE_ID) {
@@ -94,6 +98,7 @@ test('CMS SaaS API rich text documents media and editor configurations without a
     PROPERTY_TYPES,
     { sourceId: RELEASE_NOTES, locator: `${RICH_TEXT_MEDIA} > DAM assets in rich text` },
     { sourceId: RELEASE_NOTES, locator: `${RICH_TEXT_MEDIA} > Optimizely Graph and the Content Management API` },
+    LINK_FRAGMENT_FIX,
   ]);
   assert.deepEqual(richText.claims.deliveryShape, { status: 'undocumented', value: null, evidence: [] });
 
@@ -144,7 +149,7 @@ test('CMS SaaS API string editor documents length and pattern constraints and th
   assert.match(string.claims.editorBehavior.value, /minimum but no maximum length accepts text of any length instead of being capped at 255 characters/);
   assert.match(string.claims.editorBehavior.value, /Min Length field/);
   assert.match(string.claims.editorBehavior.value, /keeps a minimum length set through the REST API/);
-  assert.deepEqual(string.claims.editorBehavior.evidence, [PROPERTY_TYPES, VALIDATION_FIELDS, STRING_FIX]);
+  assert.deepEqual(string.claims.editorBehavior.evidence, [PROPERTY_TYPES, VALIDATION_FIELDS, STRING_FIX, TEXT_AREA]);
   assert.deepEqual(string.claims.valueShape, { status: 'documented', value: { kind: 'string', nullable: true }, evidence: [PROPERTY_TYPES] });
   assert.deepEqual(string.claims.storageShape, { status: 'documented', value: 'String.', evidence: [PROPERTY_TYPES] });
   assert.deepEqual(string.claims.deliveryShape, { status: 'undocumented', value: null, evidence: [] });
@@ -157,7 +162,7 @@ test('CMS SaaS API nesting limits are cited per field without changing shapes or
     json: { pattern: /Values can be nested at most eight levels deep\./, evidence: [PROPERTY_TYPES, DATA_TYPES, NESTING_LIMITS] },
     content: { pattern: /Nested blocks are limited to eight levels.*shared block or shared section counts as one level/, evidence: [VALIDATION_FIELDS, DATA_TYPES, NESTING_LIMITS] },
     component: { pattern: /^Component selection requiring contentType\. Nested blocks are limited to eight levels/, evidence: [PROPERTY_TYPES, NESTING_LIMITS] },
-    array: { pattern: /Arrays of components count toward the eight-level limit on nested blocks/, evidence: [PROPERTY_TYPES, NESTING_LIMITS] },
+    array: { pattern: /Arrays of components count toward the eight-level limit on nested blocks/, evidence: [PROPERTY_TYPES, NESTING_LIMITS, VALIDATION_FIELDS, LIST_INDEXING_FIX] },
     composition: { pattern: /can be nested at most four levels deep/, evidence: [FORMAT, VALIDATION_FIELDS, DATA_TYPES, NESTING_LIMITS] },
   };
   for (const [nativeToken, { pattern, evidence }] of Object.entries(expected)) {
@@ -180,5 +185,48 @@ test('CMS SaaS API nesting limits are cited per field without changing shapes or
   for (const sdkProfileId of ['optimizely-saas.sdk-2', 'optimizely-saas.sdk-3', 'optimizely-saas.sdk-3-1']) {
     const cited = (await profile(sdkProfileId)).fields.flatMap((candidate) => Object.values(candidate.claims).flatMap((claim) => claim.evidence));
     assert.ok(!cited.some(({ locator }) => locator === NESTING_LIMITS.locator || locator === STRING_FIX.locator), sdkProfileId);
+  }
+});
+
+test('CMS SaaS API December 9 qualifications cite exact release-note locators without changing shapes or tokens', async () => {
+  const apiProfile = await profile();
+  assert.deepEqual(apiProfile.fields.map(({ nativeToken }) => nativeToken).sort(), [
+    'array', 'boolean', 'component', 'composition', 'content', 'contentReference', 'dateTime',
+    'float', 'integer', 'json', 'link', 'richText', 'string', 'url',
+  ]);
+
+  const string = field(apiProfile, 'string');
+  assert.match(string.claims.editorBehavior.value, /Since the December 9 release, setting Editor to Text area in the User Interface settings of a String or Long string text property gives editors a multi-line plain text field instead of a single line\.$/);
+  assert.deepEqual(string.claims.editorBehavior.evidence, [PROPERTY_TYPES, VALIDATION_FIELDS, STRING_FIX, TEXT_AREA]);
+  assert.deepEqual(string.claims.storageShape, { status: 'documented', value: 'String.', evidence: [PROPERTY_TYPES] });
+
+  const array = field(apiProfile, 'array');
+  assert.match(array.claims.editorBehavior.value, /Since the December 9 release, Settings > Content Types shows the Indexing Type setting, renamed from Property Indexing Type, for list properties such as number, text and date lists\.$/);
+  assert.deepEqual(array.claims.editorBehavior.evidence, [PROPERTY_TYPES, NESTING_LIMITS, VALIDATION_FIELDS, LIST_INDEXING_FIX]);
+  assert.deepEqual(array.claims.storageShape, { status: 'documented', value: 'Array.', evidence: [PROPERTY_TYPES] });
+
+  const url = field(apiProfile, 'url');
+  assert.match(url.claims.storageShape.value, /^URL value\. /);
+  assert.match(url.claims.storageShape.value, LINK_FRAGMENT_RULE);
+  assert.deepEqual(url.claims.storageShape.evidence, [PROPERTY_TYPES, DATA_TYPES, LINK_FRAGMENT_FIX]);
+  assert.deepEqual(url.claims.editorBehavior, { status: 'documented', value: 'URL selector/input.', evidence: [PROPERTY_TYPES] });
+
+  const richText = field(apiProfile, 'richText');
+  assert.match(richText.claims.storageShape.value, LINK_FRAGMENT_RULE);
+  assert.equal(richText.claims.editorBehavior.evidence.some(({ locator }) => locator.startsWith('December 9')), false);
+
+  const december = new Set([TEXT_AREA.locator, LIST_INDEXING_FIX.locator, LINK_FRAGMENT_FIX.locator]);
+  const citing = apiProfile.fields
+    .flatMap((candidate) => Object.entries(candidate.claims)
+      .filter(([, claim]) => claim.evidence.some(({ locator }) => december.has(locator)))
+      .map(([claimName]) => `${candidate.nativeToken}.${claimName}`))
+    .sort();
+  assert.deepEqual(citing, ['array.editorBehavior', 'richText.storageShape', 'string.editorBehavior', 'url.storageShape']);
+  // The link data type is not named by the fragment fix and keeps its original claims.
+  assert.deepEqual(field(apiProfile, 'link').claims.storageShape, { status: 'documented', value: 'Link value.', evidence: [PROPERTY_TYPES] });
+
+  for (const sdkProfileId of ['optimizely-saas.sdk-2', 'optimizely-saas.sdk-3', 'optimizely-saas.sdk-3-1']) {
+    const cited = (await profile(sdkProfileId)).fields.flatMap((candidate) => Object.values(candidate.claims).flatMap((claim) => claim.evidence));
+    assert.ok(!cited.some(({ locator }) => december.has(locator)), sdkProfileId);
   }
 });

@@ -334,7 +334,10 @@
         { "locator": "November 10 > Insert images and video from CMS or Optimizely DAM in rich text > DAM assets in rich text" },
         { "locator": "November 10 > Insert images and video from CMS or Optimizely DAM in rich text > Optimizely Graph and the Content Management API" },
         { "locator": "November 18 > Create your own rich-text editor configurations" },
-        { "locator": "November 18 > Bug fixes" }
+        { "locator": "November 18 > Bug fixes" },
+        { "locator": "December 9 > Edit plain text in a multi-line text field" },
+        { "locator": "December 9 > Bug fixes > CMS-53303" },
+        { "locator": "December 9 > Bug fixes > CMS-58884" }
       ]
     },
     {
