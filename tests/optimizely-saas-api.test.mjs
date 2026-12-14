@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import test from 'node:test';
 import { compileCatalog } from '../scripts/lib/catalog.mjs';
-import { loadRuntime } from './helpers.mjs';
+import { ROOT, loadRuntime } from './helpers.mjs';
 
 const PROFILE_ID = 'optimizely-saas.cms-api-v1';
 const DATA_TYPES = { sourceId: 'optimizely-saas.content-types', locator: 'Properties > Data types' };
@@ -229,4 +231,36 @@ test('CMS SaaS API December 9 qualifications cite exact release-note locators wi
     const cited = (await profile(sdkProfileId)).fields.flatMap((candidate) => Object.values(candidate.claims).flatMap((claim) => claim.evidence));
     assert.ok(!cited.some(({ locator }) => december.has(locator)), sdkProfileId);
   }
+});
+
+test('CMS SaaS API platform page shows the December 9 qualifications in their generated rows', async () => {
+  const markdown = await readFile(path.join(ROOT, 'docs/platforms', `${PROFILE_ID}.md`), 'utf8');
+  const lines = markdown.split('\n');
+  const header = lines.find((line) => line.startsWith('| Native type |')).slice(1, -1).split('|').map((cell) => cell.trim());
+  const cellsFor = (nativeToken) => {
+    const row = lines.find((line) => line.startsWith(`| \`${nativeToken}\` |`));
+    assert.ok(row, nativeToken);
+    const cells = row.slice(1, -1).split(/(?<!\\)\|/).map((cell) => cell.trim());
+    assert.equal(cells.length, header.length, nativeToken);
+    return (column) => cells[header.indexOf(column)].replaceAll('\\|', '|');
+  };
+  const citation = ({ sourceId, locator }) => `${sourceId} — ${locator}`;
+
+  const string = cellsFor('string');
+  assert.match(string('Editor behavior'), /Since the December 9 release, setting Editor to Text area in the User Interface settings of a String or Long string text property gives editors a multi-line plain text field instead of a single line\.$/);
+  assert.ok(string('Evidence').split('<br>').includes(citation(TEXT_AREA)));
+
+  const array = cellsFor('array');
+  assert.match(array('Editor behavior'), /Since the December 9 release, Settings > Content Types shows the Indexing Type setting, renamed from Property Indexing Type, for list properties such as number, text and date lists\.$/);
+  assert.ok(array('Evidence').split('<br>').includes(citation(LIST_INDEXING_FIX)));
+
+  for (const nativeToken of ['url', 'richText']) {
+    const cell = cellsFor(nativeToken);
+    assert.match(cell('Storage shape'), /Since the December 9 release, the CMS REST API v1 keeps a URL fragment/, nativeToken);
+    assert.match(cell('Storage shape'), LINK_FRAGMENT_RULE, nativeToken);
+    assert.ok(cell('Evidence').split('<br>').includes(citation(LINK_FRAGMENT_FIX)), nativeToken);
+  }
+  const link = cellsFor('link');
+  assert.equal(link('Storage shape'), 'Link value.');
+  assert.ok(!link('Evidence').includes('December 9'));
 });

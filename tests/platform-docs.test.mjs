@@ -10,12 +10,13 @@ const RENDERED_CLAIMS = {
   'What it holds': 'valueShape',
   'Typical use': 'typicalUse',
   'Editor behavior': 'editorBehavior',
+  'Storage shape': 'storageShape',
 };
 // The native token column renders nativeType. These claims stay catalog-only;
 // their evidence still appears in the Evidence column. A new claim kind must be
 // rendered or added here deliberately.
 const TOKEN_CLAIM = 'nativeType';
-const CATALOG_ONLY_CLAIMS = new Set(['storageShape', 'deliveryShape']);
+const CATALOG_ONLY_CLAIMS = new Set(['deliveryShape']);
 
 function splitRow(line) {
   assert.ok(line.startsWith('| ') && line.endsWith(' |'), line);
@@ -128,5 +129,6 @@ test('platform rows escape table delimiters in claim text and keep version quali
     cells[header.indexOf('Editor behavior')],
     'From Fixture CMS 2.1.0, pipe-separated (a\\|b) sources filter root nodes.',
   );
+  assert.equal(cells[header.indexOf('Storage shape')], 'Stored as a\\|b');
   assert.equal(cells[header.indexOf('Evidence')], 'fixture.release — Release notes > 2.1.0 \\| fixes');
 });
