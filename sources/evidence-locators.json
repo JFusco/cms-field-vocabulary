@@ -315,6 +315,14 @@
       "locators": [{ "locator": "version and gutenberg.sha" }]
     },
     {
+      "sourceId": "wordpress.block-attributes-gutenberg-616b106",
+      "locators": [{ "locator": "Type validation" }]
+    },
+    {
+      "sourceId": "wordpress.core-7.2.0-gutenberg-manifest",
+      "locators": [{ "locator": "version and gutenberg.sha" }]
+    },
+    {
       "sourceId": "wordpress.version-71",
       "locators": [{ "locator": "WordPress 7.1 release page" }]
     },

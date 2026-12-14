@@ -92,6 +92,7 @@ const EXPECTED_NATIVE_TOKENS = {
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
   'wordpress.core71-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
+  'wordpress.core72-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
 };
 
 function sourceTokens(profile) {
@@ -152,8 +153,9 @@ test('surface-specific vocabularies remain isolated instead of being collapsed b
     'wordpress.core71-block-attributes',
     'wordpress.core71-meta',
     'wordpress.core71-rest-schema',
+    'wordpress.core72-block-attributes',
   ]);
-  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 3);
+  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 4);
 
   const api = profiles.get('optimizely-saas.cms-api-v1');
   const sdk = profiles.get('optimizely-saas.sdk-2');
@@ -367,6 +369,55 @@ test('WordPress 7.1 facts use immutable official revisions while public docs rem
   const number = blockProfile.fields.find((field) => field.nativeToken === 'number');
   assert.equal(number.valueShape.kind, 'integer');
   assert.match(blockProfile.notes.join(' '), /number as the same value category as integer/);
+});
+
+test('WordPress 7.2 block attribute types pin the Core 7.2.0 manifest to its bundled Gutenberg guide', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const coreRevision = '790d8bafc313b3d151e7bb8f0e87749a56c2038e';
+  const gutenbergRevision = '616b106293ce00eda335743991c001e58e8f3db3';
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.equal(compatibility.version.mode, 'pinned-git-commit');
+  assert.equal(compatibility.version.value, coreRevision);
+  assert.equal(compatibility.url, `https://raw.githubusercontent.com/WordPress/wordpress-develop/${coreRevision}/package.json`);
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', gutenbergRevision]);
+  const guide = sources.get('wordpress.block-attributes-gutenberg-616b106');
+  assert.equal(guide.version.mode, 'pinned-git-commit');
+  assert.equal(guide.version.value, gutenbergRevision);
+  assert.equal(guide.url, `https://raw.githubusercontent.com/WordPress/gutenberg/${gutenbergRevision}/docs/reference-guides/block-api/block-attributes.md`);
+  assert.equal(guide.completeness, 'exhaustive');
+  assert.deepEqual(guide.extract.tokens, ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number']);
+  for (const sourceId of ['wordpress.core-7.2.0-gutenberg-manifest', 'wordpress.block-attributes-gutenberg-616b106']) {
+    assert.deepEqual(sources.get(sourceId).profiles, ['wordpress.core72-block-attributes'], sourceId);
+  }
+
+  const profile = await readJson('sources/profiles/wordpress.core72-block-attributes.json');
+  assert.equal(profile.version.label, 'WordPress Core 7.2');
+  assert.equal(profile.sourceIds.includes('wordpress.core-7.2.0-gutenberg-manifest'), true);
+  assert.equal(profile.sourceIds.some((sourceId) => /7\.1|943e0d8|version-71/.test(sourceId)), false);
+  assert.match(profile.notes.join(' '), /Core 7\.2\.0 lists number as the same value category as integer/);
+  const compiled = compileSourceProfile(profile, manifest.sources);
+  const integer = compiled.fields.find((candidate) => candidate.nativeToken === 'integer');
+  const number = compiled.fields.find((candidate) => candidate.nativeToken === 'number');
+  assert.notEqual(number.canonicalId, integer.canonicalId);
+  assert.equal(number.canonicalId, 'wordpress.core72-block-attributes.number');
+  assert.equal(number.claims.valueShape.value.kind, 'integer');
+  assert.match(number.claims.typicalUse.value, /Integer-equivalent/);
+  for (const candidate of compiled.fields) {
+    assert.deepEqual(
+      candidate.claims.nativeType.evidence.map((evidence) => evidence.sourceId),
+      ['wordpress.block-attributes', 'wordpress.block-attributes-gutenberg-616b106'],
+      candidate.canonicalId,
+    );
+    for (const claim of ['valueShape', 'typicalUse', 'storageShape']) {
+      assert.deepEqual(candidate.claims[claim].evidence, [
+        { sourceId: 'wordpress.block-attributes-gutenberg-616b106', locator: 'Type validation' },
+      ], `${candidate.canonicalId}.${claim}`);
+    }
+  }
+  const page = await readFile(path.join(ROOT, 'docs/platforms/wordpress.core72-block-attributes.md'), 'utf8');
+  assert.match(page, /^- Version: WordPress Core 7\.2$/m);
+  assert.match(page, /^\| `number` \| \{"kind":"integer","nullable":false\} \| Integer-equivalent numeric block state\. \|.*wordpress\.block-attributes-gutenberg-616b106 — Type validation \|$/m);
 });
 
 test('freshness v2 retains independently observed exhaustive token sets', async () => {

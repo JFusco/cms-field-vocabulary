@@ -879,7 +879,7 @@
       "title": "Block attributes",
       "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/",
       "allowedHosts": ["developer.wordpress.org"],
-      "profiles": ["wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source"],
+      "profiles": ["wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
       "role": "storage",
       "completeness": "supplemental",
       "version": { "mode": "rolling-documentation" },
@@ -935,6 +935,49 @@
       "version": { "mode": "pinned-git-commit", "value": "daaca56d3d6a9a42a0c87f6eda766c33a77c1d05" },
       "locator": "version and gutenberg.sha",
       "extract": { "kind": "json-pointer", "tokens": ["7.1.0", "943e0d825bb66ba582e9a10d32743cbb136de460"] },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.block-attributes-gutenberg-616b106",
+      "vendor": "WordPress",
+      "title": "Block attributes handbook bundled with Core 7.2.0",
+      "url": "https://raw.githubusercontent.com/WordPress/gutenberg/616b106293ce00eda335743991c001e58e8f3db3/docs/reference-guides/block-api/block-attributes.md",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-block-attributes"],
+      "role": "storage",
+      "completeness": "exhaustive",
+      "version": { "mode": "pinned-git-commit", "value": "616b106293ce00eda335743991c001e58e8f3db3" },
+      "locator": "Type validation",
+      "extract": {
+        "kind": "heading",
+        "tokens": ["null", "boolean", "object", "array", "string", "integer", "number"],
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "id": "attribute-types",
+              "startPattern": "The `type` field MUST be one of the following:",
+              "endPattern": "Note that the validity",
+              "itemPattern": "- `([^`]+)`",
+              "itemCapture": 1
+            }
+          ]
+        }
+      },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.core-7.2.0-gutenberg-manifest",
+      "vendor": "WordPress",
+      "title": "WordPress Core 7.2.0 Gutenberg revision manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-block-attributes"],
+      "role": "compatibility",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
+      "locator": "version and gutenberg.sha",
+      "extract": { "kind": "json-pointer", "tokens": ["7.2.0", "616b106293ce00eda335743991c001e58e8f3db3"] },
       "reviewOwner": "wordpress"
     },
     {
@@ -1086,7 +1129,7 @@
       "title": "WordPress release archive",
       "url": "https://wordpress.org/download/releases/",
       "allowedHosts": ["wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
@@ -1100,7 +1143,7 @@
       "title": "WordPress Core version-check API",
       "url": "https://api.wordpress.org/core/version-check/1.7/",
       "allowedHosts": ["api.wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
