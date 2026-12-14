@@ -303,6 +303,10 @@
       "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
     },
     {
+      "sourceId": "wordpress.register-meta-core-7.2.0",
+      "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
+    },
+    {
       "sourceId": "wordpress.rest-schema",
       "locators": [{ "locator": "JSON Schema Basics > Primitive Types" }]
     },
@@ -317,6 +321,14 @@
     {
       "sourceId": "wordpress.version-71",
       "locators": [{ "locator": "WordPress 7.1 release page" }]
+    },
+    {
+      "sourceId": "wordpress.core-7.2.0-gutenberg-manifest",
+      "locators": [{ "locator": "version and gutenberg.sha" }]
+    },
+    {
+      "sourceId": "wordpress.version-72",
+      "locators": [{ "locator": "WordPress 7.2 release page" }]
     },
     {
       "sourceId": "contentful.migration-releases-index",

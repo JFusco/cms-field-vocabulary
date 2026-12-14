@@ -793,7 +793,7 @@
       "title": "register_meta()",
       "url": "https://developer.wordpress.org/reference/functions/register_meta/",
       "allowedHosts": ["developer.wordpress.org"],
-      "profiles": ["wordpress.core71-meta"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core72-meta"],
       "role": "enumeration",
       "completeness": "supplemental",
       "version": { "mode": "rolling-documentation" },
@@ -811,6 +811,35 @@
       "role": "enumeration",
       "completeness": "exhaustive",
       "version": { "mode": "pinned-git-commit", "value": "daaca56d3d6a9a42a0c87f6eda766c33a77c1d05" },
+      "locator": "register_meta() docblock > args > type > Valid values",
+      "extract": {
+        "kind": "symbol",
+        "tokens": ["string", "boolean", "integer", "number", "array", "object"],
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "id": "registered-meta-types",
+              "startPattern": "\\$type\\s+The type of data associated with this meta key\\.\\s+\\*\\s+Valid values are\\s+",
+              "endPattern": "\\.\\s+\\*\\s+@type\\s+[^$]+\\$label",
+              "itemPattern": "['\"]([^'\"]+)['\"]",
+              "itemCapture": 1
+            }
+          ]
+        }
+      },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.register-meta-core-7.2.0",
+      "vendor": "WordPress",
+      "title": "register_meta() Core 7.2.0 docblock",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/src/wp-includes/meta.php",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-meta"],
+      "role": "enumeration",
+      "completeness": "exhaustive",
+      "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
       "locator": "register_meta() docblock > args > type > Valid values",
       "extract": {
         "kind": "symbol",
@@ -935,6 +964,20 @@
       "version": { "mode": "pinned-git-commit", "value": "daaca56d3d6a9a42a0c87f6eda766c33a77c1d05" },
       "locator": "version and gutenberg.sha",
       "extract": { "kind": "json-pointer", "tokens": ["7.1.0", "943e0d825bb66ba582e9a10d32743cbb136de460"] },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.core-7.2.0-gutenberg-manifest",
+      "vendor": "WordPress",
+      "title": "WordPress Core 7.2.0 Gutenberg revision manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-meta"],
+      "role": "compatibility",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
+      "locator": "version and gutenberg.sha",
+      "extract": { "kind": "json-pointer", "tokens": ["7.2.0", "616b106293ce00eda335743991c001e58e8f3db3"] },
       "reviewOwner": "wordpress"
     },
     {
@@ -1086,7 +1129,7 @@
       "title": "WordPress release archive",
       "url": "https://wordpress.org/download/releases/",
       "allowedHosts": ["wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-meta"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
@@ -1100,7 +1143,7 @@
       "title": "WordPress Core version-check API",
       "url": "https://api.wordpress.org/core/version-check/1.7/",
       "allowedHosts": ["api.wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-meta"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
@@ -1120,6 +1163,20 @@
       "version": { "mode": "pinned-version", "value": "7.1" },
       "locator": "WordPress 7.1 release page",
       "extract": { "kind": "document", "tokens": ["WordPress 7.1"] },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.version-72",
+      "vendor": "WordPress",
+      "title": "WordPress 7.2",
+      "url": "https://wordpress.org/documentation/wordpress-version/version-7-2/",
+      "allowedHosts": ["wordpress.org"],
+      "profiles": ["wordpress.core72-meta"],
+      "role": "compatibility",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-version", "value": "7.2" },
+      "locator": "WordPress 7.2 release page",
+      "extract": { "kind": "document", "tokens": ["WordPress 7.2"] },
       "reviewOwner": "wordpress"
     }
   ]

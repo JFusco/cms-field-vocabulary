@@ -91,6 +91,7 @@ const EXPECTED_NATIVE_TOKENS = {
   'wordpress.core71-block-attribute-source': ['attribute', 'text', 'html', 'query', 'meta'],
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
+  'wordpress.core72-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
   'wordpress.core71-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
 };
 
@@ -152,8 +153,9 @@ test('surface-specific vocabularies remain isolated instead of being collapsed b
     'wordpress.core71-block-attributes',
     'wordpress.core71-meta',
     'wordpress.core71-rest-schema',
+    'wordpress.core72-meta',
   ]);
-  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 3);
+  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 4);
 
   const api = profiles.get('optimizely-saas.cms-api-v1');
   const sdk = profiles.get('optimizely-saas.sdk-2');
@@ -367,6 +369,34 @@ test('WordPress 7.1 facts use immutable official revisions while public docs rem
   const number = blockProfile.fields.find((field) => field.nativeToken === 'number');
   assert.equal(number.valueShape.kind, 'integer');
   assert.match(blockProfile.notes.join(' '), /number as the same value category as integer/);
+});
+
+test('WordPress 7.2 meta is a separate profile pinned to the Core 7.2.0 tag commit', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const coreRevision = '790d8bafc313b3d151e7bb8f0e87749a56c2038e';
+  const enumeration = sources.get('wordpress.register-meta-core-7.2.0');
+  assert.equal(enumeration.version.mode, 'pinned-git-commit');
+  assert.equal(enumeration.version.value, coreRevision);
+  assert.match(enumeration.url, new RegExp(`${coreRevision}/src/wp-includes/meta\\.php$`));
+  assert.equal(enumeration.completeness, 'exhaustive');
+  assert.deepEqual(enumeration.profiles, ['wordpress.core72-meta']);
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.match(compatibility.url, new RegExp(coreRevision));
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', '616b106293ce00eda335743991c001e58e8f3db3']);
+
+  const meta71 = await readJson('sources/profiles/wordpress.core71-meta.json');
+  const meta72 = await readJson('sources/profiles/wordpress.core72-meta.json');
+  assert.equal(meta72.version.label, '7.2');
+  assert.deepEqual(sourceTokens(meta72), sourceTokens(meta71));
+  assert.equal(meta72.defaultEvidence.sourceId, 'wordpress.register-meta-core-7.2.0');
+  assert.equal(meta71.defaultEvidence.sourceId, 'wordpress.register-meta-core-7.1.0');
+  assert.equal(meta71.sourceIds.some((sourceId) => /7\.2|72/.test(sourceId)), false);
+  for (const field of meta72.fields) {
+    for (const evidence of Object.values(field.claimEvidence).flat()) {
+      assert.equal(evidence.sourceId, 'wordpress.register-meta-core-7.2.0', field.nativeToken);
+    }
+  }
 });
 
 test('freshness v2 retains independently observed exhaustive token sets', async () => {
