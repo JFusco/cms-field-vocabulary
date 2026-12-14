@@ -216,6 +216,10 @@
       "locators": [{ "locator": "Resolved issues > Multiroot Treelist root nodes" }]
     },
     {
+      "sourceId": "sitecore-ai.page-builder-text-non-text-rendering",
+      "locators": [{ "locator": "Resolved issues > Single-Line and Multi-Line Text fields rendered as non-text elements" }]
+    },
+    {
       "sourceId": "sitecore-ai.rendering-field-types",
       "locators": [
         { "locator": "Checkbox" },
