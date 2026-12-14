@@ -92,6 +92,7 @@ const EXPECTED_NATIVE_TOKENS = {
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
   'wordpress.core71-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
+  'wordpress.core72-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
 };
 
 function sourceTokens(profile) {
@@ -152,8 +153,9 @@ test('surface-specific vocabularies remain isolated instead of being collapsed b
     'wordpress.core71-block-attributes',
     'wordpress.core71-meta',
     'wordpress.core71-rest-schema',
+    'wordpress.core72-rest-schema',
   ]);
-  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 3);
+  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 4);
 
   const api = profiles.get('optimizely-saas.cms-api-v1');
   const sdk = profiles.get('optimizely-saas.sdk-2');
@@ -367,6 +369,44 @@ test('WordPress 7.1 facts use immutable official revisions while public docs rem
   const number = blockProfile.fields.find((field) => field.nativeToken === 'number');
   assert.equal(number.valueShape.kind, 'integer');
   assert.match(blockProfile.notes.join(' '), /number as the same value category as integer/);
+});
+
+test('WordPress 7.2 REST schema types use a separate immutable Core 7.2.0 profile', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const lock = await readJson('sources.lock.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const locks = new Map(lock.sources.map((entry) => [entry.sourceId, entry]));
+  const coreRevision = '790d8bafc313b3d151e7bb8f0e87749a56c2038e';
+  const restTypes = ['array', 'object', 'string', 'number', 'integer', 'boolean', 'null'];
+
+  const rest = sources.get('wordpress.rest-schema-core-7.2.0');
+  assert.equal(rest.version.mode, 'pinned-git-commit');
+  assert.equal(rest.version.value, coreRevision);
+  assert.match(rest.url, new RegExp(`${coreRevision}/src/wp-includes/rest-api\\.php$`));
+  assert.equal(rest.completeness, 'exhaustive');
+  assert.deepEqual(rest.extract.tokens, restTypes);
+  assert.deepEqual(rest.profiles, ['wordpress.core72-rest-schema']);
+  assert.deepEqual(locks.get('wordpress.rest-schema-core-7.2.0').observedTokens, [...restTypes].sort());
+  assert.equal(locks.get('wordpress.rest-schema-core-7.2.0').resolvedRevision, coreRevision);
+  const packageManifest = sources.get('wordpress.core-7.2.0-package-manifest');
+  assert.equal(packageManifest.version.value, coreRevision);
+  assert.deepEqual(packageManifest.extract.tokens, ['7.2.0']);
+
+  const core71 = await readJson('sources/profiles/wordpress.core71-rest-schema.json');
+  const core72 = await readJson('sources/profiles/wordpress.core72-rest-schema.json');
+  assert.equal(core71.version.label, '7.1');
+  assert.equal(core72.version.label, '7.2');
+  assert.equal(core72.surface, 'delivery');
+  assert.equal(core72.transport, core71.transport);
+  assert.deepEqual(sourceTokens(core72), sourceTokens(core71));
+  assert.equal(core71.defaultEvidence.sourceId, 'wordpress.rest-schema-core-7.1.0');
+  assert.equal(core72.defaultEvidence.sourceId, 'wordpress.rest-schema-core-7.2.0');
+  const core72Evidence = new Set(core72.fields.flatMap((entry) => Object.values(entry.claimEvidence).flat().map((evidence) => evidence.sourceId)));
+  assert.deepEqual([...core72Evidence], ['wordpress.rest-schema-core-7.2.0']);
+  assert.equal(core72.sourceIds.some((sourceId) => /7\.1|core71|register-meta|block-attribute|gutenberg/.test(sourceId)), false);
+  for (const sourceId of ['wordpress.rest-schema-core-7.1.0', 'wordpress.core-7.1.0-gutenberg-manifest', 'wordpress.version-71']) {
+    assert.equal(sources.get(sourceId).profiles.includes('wordpress.core72-rest-schema'), false, sourceId);
+  }
 });
 
 test('freshness v2 retains independently observed exhaustive token sets', async () => {

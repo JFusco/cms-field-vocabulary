@@ -30,7 +30,7 @@ Generated Markdown is a readable view, not another source of truth. Do not edit 
 
 ## Included profiles
 
-Seven CMS identities are represented by eighteen versioned surface profiles:
+Seven CMS identities are represented by nineteen versioned surface profiles:
 
 | Platform | Profile | Surface | Version boundary |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Seven CMS identities are represented by eighteen versioned surface profiles:
 | Sitecore XP | `sitecore-on-prem.headless22` | SDK | XP 10.4 with Headless Services 22 |
 | WordPress | `wordpress.core71-meta` | Storage | Core 7.1 `register_meta` |
 | WordPress | `wordpress.core71-rest-schema` | Delivery | Core 7.1 REST JSON Schema |
+| WordPress | `wordpress.core72-rest-schema` | Delivery | Core 7.2 REST JSON Schema |
 | WordPress | `wordpress.core71-block-attributes` | Storage | Core 7.1 block attribute `type` |
 | WordPress | `wordpress.core71-block-attribute-source` | Storage | Core 7.1 block attribute `source` |
 

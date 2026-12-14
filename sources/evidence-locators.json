@@ -319,6 +319,18 @@
       "locators": [{ "locator": "WordPress 7.1 release page" }]
     },
     {
+      "sourceId": "wordpress.rest-schema-core-7.2.0",
+      "locators": [{ "locator": "rest_validate_value_from_schema() > $allowed_types" }]
+    },
+    {
+      "sourceId": "wordpress.core-7.2.0-package-manifest",
+      "locators": [{ "locator": "version" }]
+    },
+    {
+      "sourceId": "wordpress.version-72",
+      "locators": [{ "locator": "WordPress 7.2 release page" }]
+    },
+    {
       "sourceId": "contentful.migration-releases-index",
       "locators": [{ "locator": "Versioned release tag links" }]
     },
