@@ -14320,10 +14320,14 @@
                 {
                   "locator": "Data template field types and linked category pages",
                   "sourceId": "sitecore-ai.field-types"
+                },
+                {
+                  "locator": "Simple field types > Date and Datetime",
+                  "sourceId": "sitecore-ai.simple-field-types"
                 }
               ],
               "status": "documented",
-              "value": "Date input."
+              "value": "Date input. Values are displayed in the server timezone, consistent with Content Editor; Page builder tooltips and an expandable Details accordion show the local, server, and UTC times and indicate when the server timezone differs from UTC."
             },
             "nativeType": {
               "evidence": [
@@ -14336,9 +14340,14 @@
               "value": "Date"
             },
             "storageShape": {
-              "evidence": [],
-              "status": "undocumented",
-              "value": null
+              "evidence": [
+                {
+                  "locator": "Simple field types > Date and Datetime",
+                  "sourceId": "sitecore-ai.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Stored in UTC."
             },
             "typicalUse": {
               "evidence": [
@@ -14384,10 +14393,14 @@
                 {
                   "locator": "Data template field types and linked category pages",
                   "sourceId": "sitecore-ai.field-types"
+                },
+                {
+                  "locator": "Simple field types > Date and Datetime",
+                  "sourceId": "sitecore-ai.simple-field-types"
                 }
               ],
               "status": "documented",
-              "value": "Date-time input."
+              "value": "Date-time input. Values are displayed in the server timezone, consistent with Content Editor; Page builder tooltips and an expandable Details accordion show the local, server, and UTC times and indicate when the server timezone differs from UTC."
             },
             "nativeType": {
               "evidence": [
@@ -14400,9 +14413,14 @@
               "value": "Datetime"
             },
             "storageShape": {
-              "evidence": [],
-              "status": "undocumented",
-              "value": null
+              "evidence": [
+                {
+                  "locator": "Simple field types > Date and Datetime",
+                  "sourceId": "sitecore-ai.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Stored in UTC."
             },
             "typicalUse": {
               "evidence": [
