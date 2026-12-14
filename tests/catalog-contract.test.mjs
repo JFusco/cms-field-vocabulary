@@ -92,6 +92,7 @@ const EXPECTED_NATIVE_TOKENS = {
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
   'wordpress.core71-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
+  'wordpress.core72-block-attribute-source': ['attribute', 'text', 'html', 'query', 'meta'],
 };
 
 function sourceTokens(profile) {
@@ -152,6 +153,7 @@ test('surface-specific vocabularies remain isolated instead of being collapsed b
     'wordpress.core71-block-attributes',
     'wordpress.core71-meta',
     'wordpress.core71-rest-schema',
+    'wordpress.core72-block-attribute-source',
   ]);
   assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 3);
 
@@ -367,6 +369,55 @@ test('WordPress 7.1 facts use immutable official revisions while public docs rem
   const number = blockProfile.fields.find((field) => field.nativeToken === 'number');
   assert.equal(number.valueShape.kind, 'integer');
   assert.match(blockProfile.notes.join(' '), /number as the same value category as integer/);
+});
+
+test('WordPress 7.2 block-attribute sources pin the bundled Gutenberg guide without widening 7.1', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const gutenbergRevision = '616b106293ce00eda335743991c001e58e8f3db3';
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.equal(compatibility.version.value, '790d8bafc313b3d151e7bb8f0e87749a56c2038e');
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', gutenbergRevision]);
+  const guide = sources.get('wordpress.block-attributes-gutenberg-616b106');
+  assert.equal(guide.version.mode, 'pinned-git-commit');
+  assert.equal(guide.version.value, gutenbergRevision);
+  assert.match(guide.url, new RegExp(gutenbergRevision));
+  assert.equal(guide.completeness, 'exhaustive');
+  assert.deepEqual(guide.extract.tokens, ['attribute', 'text', 'html', 'query', 'meta']);
+  assert.deepEqual(guide.profiles, ['wordpress.core72-block-attribute-source']);
+  assert.deepEqual(guide.extract.tokenDiscovery.regions.map(({ id }) => id), ['value-sources']);
+
+  const source72 = await readJson('sources/profiles/wordpress.core72-block-attribute-source.json');
+  const source71 = await readJson('sources/profiles/wordpress.core71-block-attribute-source.json');
+  assert.equal(source72.version.label, 'WordPress Core 7.2');
+  assert.equal(source72.transport, 'block.json attributes[source]');
+  assert.deepEqual(source72.sourceIds, [
+    'wordpress.block-attributes-gutenberg-616b106',
+    'wordpress.core-7.2.0-gutenberg-manifest',
+    'wordpress.core-release-index',
+  ]);
+  assert.equal(sourceTokens(source72).includes('(no value)'), false);
+  for (const internal of ['raw', 'property', 'rich-text', 'children', 'node', 'tag']) {
+    assert.equal(sourceTokens(source72).includes(internal), false, internal);
+  }
+  assert.match(source72.notes.join(' '), /omitting source stores data in the block comment delimiter and is not a literal source token/);
+  assert.match(source72.notes.join(' '), /not interchangeable with the attribute type union/);
+  assert.match(field(source72, 'meta').typicalUse, /^Deprecated/);
+  assert.deepEqual(
+    source72.fields.map(({ nativeToken, valueShape }) => [nativeToken, valueShape]),
+    source71.fields.map(({ nativeToken, valueShape }) => [nativeToken, valueShape]),
+  );
+
+  assert.equal(source71.version.label, 'WordPress Core 7.1');
+  assert.equal(source71.sourceIds.includes('wordpress.block-attributes-gutenberg-616b106'), false);
+  assert.deepEqual(sources.get('wordpress.block-attributes-gutenberg-943e0d8').profiles, [
+    'wordpress.core71-block-attributes',
+    'wordpress.core71-block-attribute-source',
+  ]);
+  for (const relative of ['profiles/consumers/ai-orchestration.json', 'profiles/consumers/cos.json', 'profiles/consumers/generic.json']) {
+    const consumer = await readJson(relative);
+    assert.equal(consumer.adapters.wordpress, 'wordpress.core71-meta', relative);
+  }
 });
 
 test('freshness v2 retains independently observed exhaustive token sets', async () => {

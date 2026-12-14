@@ -12,6 +12,7 @@ Freshness automation detects changes in official vendor documentation while pres
 - The catalog currently binds 58 reviewed official sources to 18 surface-specific profiles and 296 exact native field facts.
 - Exhaustive enumeration sources use schema-v2 structural discovery regions. Their independently observed token sets are hashed separately from the required evidence tokens, so a vendor-added or vendor-removed native type is detectable without first teaching the scanner that token.
 - Rolling WordPress handbook pages remain registered as supplemental documentation, while the Core 7.1 facts resolve to immutable official Core and bundled Gutenberg revisions.
+- A later WordPress Core release adds separately pinned profiles linked through its released Core manifest and bundled Gutenberg revision; the 7.2 block-attribute source profile reuses only the shared release index, so earlier pinned locks stay unchanged.
 - Daily runs scan release indexes; weekly and manual full runs inspect all declared sources and upload evidence outside the checkout.
 - Drift is classified as unchanged, cosmetic, claim-changing, enumeration-changing, version-changing, unreachable, or removed.
 - The scanner uploads a readable source-by-source summary with changed release identities, affected profiles, and observation fingerprints. Ordinary drift does not create a generic issue; scanner failures and checkout mutations do.
