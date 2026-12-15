@@ -7,18 +7,18 @@
 - Version: EPiServer.dll 12.0.3
 - Extensibility: closed-at-profile
 
-| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |
-| --- | --- | --- | --- | --- | --- | --- |
-| `Block` | {"kind":"reference","nullable":true} | Block-definition references. | Undocumented | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `Boolean` | {"kind":"boolean","nullable":true} | True/false values. | Undocumented | branch; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `Category` | {"kind":"reference","nullable":true} | Category selections. | Undocumented | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `ContentReference` | {"kind":"reference","nullable":true} | Content-item links. | Undocumented | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `Date` | {"kind":"datetime","nullable":true} | Date-time values. | Undocumented | format; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `FloatNumber` | {"kind":"number","nullable":true} | Floating-point values. | Undocumented | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `Json` | {"kind":"object","nullable":true} | JSON-serialized structured data. | Undocumented | pass-through; read $; forbid flatten-structured-value | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `LinkCollection` | {"kind":"array","nullable":true,"itemKind":"link"} | Collections of links. | Undocumented | iterate; read $; forbid flatten-list | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `LongString` | {"kind":"string","nullable":true} | Strings without the short-string length limit. | Undocumented | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `Number` | {"kind":"integer","nullable":true} | Integer values. | Undocumented | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `PageReference` | {"kind":"reference","nullable":true} | Page links. | Undocumented | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `PageType` | {"kind":"reference","nullable":true} | Page-type references. | Undocumented | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
-| `String` | {"kind":"string","nullable":true} | Short string values. | Undocumented | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| Native type | What it holds | Typical use | Editor behavior | Storage shape | Rendering implication | Authority | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `Block` | {"kind":"reference","nullable":true} | Block-definition references. | Undocumented | Block reference. | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `Boolean` | {"kind":"boolean","nullable":true} | True/false values. | Undocumented | Boolean. | branch; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `Category` | {"kind":"reference","nullable":true} | Category selections. | Undocumented | Category selection. | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `ContentReference` | {"kind":"reference","nullable":true} | Content-item links. | Undocumented | Content reference. | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `Date` | {"kind":"datetime","nullable":true} | Date-time values. | Undocumented | Date-time. | format; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `FloatNumber` | {"kind":"number","nullable":true} | Floating-point values. | Undocumented | Double. | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `Json` | {"kind":"object","nullable":true} | JSON-serialized structured data. | Undocumented | JSON serialized string. | pass-through; read $; forbid flatten-structured-value | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `LinkCollection` | {"kind":"array","nullable":true,"itemKind":"link"} | Collections of links. | Undocumented | Link collection. | iterate; read $; forbid flatten-list | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `LongString` | {"kind":"string","nullable":true} | Strings without the short-string length limit. | Undocumented | Unbounded string. | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `Number` | {"kind":"integer","nullable":true} | Integer values. | Undocumented | Integer. | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `PageReference` | {"kind":"reference","nullable":true} | Page links. | Undocumented | Page reference. | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `PageType` | {"kind":"reference","nullable":true} | Page-type references. | Undocumented | Page type. | reference; read $; forbid flatten-reference | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |
+| `String` | {"kind":"string","nullable":true} | Short string values. | Undocumented | String up to 255 characters. | direct; read $ | contract-derived | optimizely-paas.cms12-property-data-type — Class PropertyDataType > Fields |

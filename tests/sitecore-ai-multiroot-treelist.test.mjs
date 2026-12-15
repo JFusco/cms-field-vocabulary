@@ -84,14 +84,14 @@ test('platform documentation renders editor behavior with escaped table cells', 
   const generated = await readFile(path.join(ROOT, 'docs/platforms/sitecore-ai.authoring.current.md'), 'utf8');
   assert.equal(generated, markdown);
   const lines = markdown.split('\n');
-  const header = '| Native type | What it holds | Typical use | Editor behavior | Rendering implication | Authority | Evidence |';
+  const header = '| Native type | What it holds | Typical use | Editor behavior | Storage shape | Rendering implication | Authority | Evidence |';
   assert.ok(lines.includes(header));
   const row = lines.find((line) => line.startsWith('| `Multiroot Treelist` |'));
   assert.ok(row);
   const cells = row.slice(1, -1).split(/(?<!\\)\|/).map((cell) => cell.trim());
-  assert.equal(cells.length, 7);
+  assert.equal(cells.length, 8);
   assert.equal(cells[3], BEHAVIOR.replace('|', '\\|'));
-  assert.ok(cells[6].includes(`${SOURCE_ID} — ${LOCATOR}`));
+  assert.ok(cells[7].includes(`${SOURCE_ID} — ${LOCATOR}`));
   const treelist = lines.find((line) => line.startsWith('| `Treelist` |'));
   assert.ok(treelist);
   assert.doesNotMatch(treelist, /1\.13\.3|multiroot-treelist-root-filtering/);
