@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md]
-issue: https://github.com/JFusco/cms-field-vocabulary/issues/325
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/325'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/325']
 ---
 # Wait for delayed npm provenance
 
