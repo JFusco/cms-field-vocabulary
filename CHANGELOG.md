@@ -1,3 +1,26 @@
+# Release 1.15.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** coordinate npm and automated merges (`93c311b`)
+
+## Other changes
+
+- **merge:** reconcile the updated wiki graph (`4f02e68`)
+- **release:** exercise pending writers on Actions (`0b7d1c0`)
+
 # Release 1.15.0
 
 ## Summary
