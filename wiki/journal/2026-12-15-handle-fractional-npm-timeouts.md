@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-12-15-handle-fractional-npm-attestation-timeouts-66c0a988fb.md]
-issue: https://github.com/JFusco/cms-field-vocabulary/issues/330
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/330'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/330']
 ---
 # Handle fractional npm attestation timeouts
 
