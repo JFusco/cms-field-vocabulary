@@ -13,6 +13,5 @@
   "14": "serve-graph.cjs",
   "15": "validate_pr_body.cjs",
   "16": "semantic-release-notes.cjs",
-  "17": "readJson",
   "18": "readJson"
 }
