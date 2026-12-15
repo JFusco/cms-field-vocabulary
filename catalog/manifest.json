@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:346aa0b7e1610cc029cfa330c209627ada3f1758dd60ec3c7cd31da445c22cf8",
+  "catalogDigest": "sha256:600017222c070863f844370eeb5e4748a18b130403e0cf05df854cec5009c125",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -32,7 +32,7 @@
       "id": "optimizely-paas.cms13-model"
     },
     {
-      "digest": "sha256:ff08f591f80359a44171711eb8700631a5465e54747735871be5ee57ce5efbf2",
+      "digest": "sha256:c8521a792adbf9468d2bee643f1fff0863a46066512883b3b2e25186374a450a",
       "fieldCount": 14,
       "id": "optimizely-saas.cms-api-v1"
     },
@@ -52,7 +52,7 @@
       "id": "optimizely-saas.sdk-3-1"
     },
     {
-      "digest": "sha256:5913d3b4518498dd4eaabb19bf6ac92226781856801f8d8ce254fce8e67eec04",
+      "digest": "sha256:f18478bbff8320f30bf44e93c5986cf441bd6d273ba6943f426e4b8af2b89004",
       "fieldCount": 38,
       "id": "sitecore-ai.authoring.current"
     },

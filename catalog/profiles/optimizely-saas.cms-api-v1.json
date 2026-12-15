@@ -28,10 +28,18 @@
             {
               "locator": "Nesting limits",
               "sourceId": "optimizely-saas.content-types"
+            },
+            {
+              "locator": "Properties > Validation fields",
+              "sourceId": "optimizely-saas.content-types"
+            },
+            {
+              "locator": "December 9 > Bug fixes > CMS-53303",
+              "sourceId": "optimizely-saas.release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "List editor respecting item and count constraints. Arrays of components count toward the eight-level limit on nested blocks, in which a shared block counts as one level. The whole item is checked on every save, so content nested past a limit cannot be saved, even after an unrelated edit, until its nesting is reduced; a REST request that exceeds a limit returns 400 Bad Request with the path of the field."
+          "value": "List editor respecting item and count constraints. Arrays of components count toward the eight-level limit on nested blocks, in which a shared block counts as one level. The whole item is checked on every save, so content nested past a limit cannot be saved, even after an unrelated edit, until its nesting is reduced; a REST request that exceeds a limit returns 400 Bad Request with the path of the field. Since the December 9 release, Settings > Content Types shows the Indexing Type setting, renamed from Property Indexing Type, for list properties such as number, text and date lists."
         },
         "nativeType": {
           "evidence": [
@@ -1036,10 +1044,14 @@
             {
               "locator": "November 10 > Insert images and video from CMS or Optimizely DAM in rich text > Optimizely Graph and the Content Management API",
               "sourceId": "optimizely-saas.release-notes-index"
+            },
+            {
+              "locator": "December 9 > Bug fixes > CMS-58884",
+              "sourceId": "optimizely-saas.release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Structured rich-text value; DAM assets are stored as permanent content links that redirect to the DAM URL. Content Management API media input uses a cms://content reference in an img src or a video source src."
+          "value": "Structured rich-text value; DAM assets are stored as permanent content links that redirect to the DAM URL. Content Management API media input uses a cms://content reference in an img src or a video source src. Since the December 9 release, the CMS REST API v1 keeps a URL fragment, such as #section, on an internal cms://content/CONTENT_KEY link when content is created or updated, and a merge patch that changes a different property no longer removes a stored fragment."
         },
         "typicalUse": {
           "evidence": [
@@ -1115,10 +1127,14 @@
             {
               "locator": "November 18 > Bug fixes",
               "sourceId": "optimizely-saas.release-notes-index"
+            },
+            {
+              "locator": "December 9 > Edit plain text in a multi-line text field",
+              "sourceId": "optimizely-saas.release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "Text editor refined by format and constraints: minLength and maxLength bound the character length, and pattern requires a regular-expression match. Since the November 18 release, a string with a minimum but no maximum length accepts text of any length instead of being capped at 255 characters in the editor, property settings include a Min Length field, and saving the property in the admin UI keeps a minimum length set through the REST API."
+          "value": "Text editor refined by format and constraints: minLength and maxLength bound the character length, and pattern requires a regular-expression match. Since the November 18 release, a string with a minimum but no maximum length accepts text of any length instead of being capped at 255 characters in the editor, property settings include a Min Length field, and saving the property in the admin UI keeps a minimum length set through the REST API. Since the December 9 release, setting Editor to Text area in the User Interface settings of a String or Long string text property gives editors a multi-line plain text field instead of a single line."
         },
         "nativeType": {
           "evidence": [
@@ -1224,10 +1240,18 @@
             {
               "locator": "Property types",
               "sourceId": "optimizely-saas.content-types"
+            },
+            {
+              "locator": "Properties > Data types",
+              "sourceId": "optimizely-saas.content-types"
+            },
+            {
+              "locator": "December 9 > Bug fixes > CMS-58884",
+              "sourceId": "optimizely-saas.release-notes-index"
             }
           ],
           "status": "documented",
-          "value": "URL value."
+          "value": "URL value. Since the December 9 release, the CMS REST API v1 keeps a URL fragment, such as #section, on an internal cms://content/CONTENT_KEY link when content is created or updated, and a merge patch that changes a different property no longer removes a stored fragment."
         },
         "typicalUse": {
           "evidence": [
