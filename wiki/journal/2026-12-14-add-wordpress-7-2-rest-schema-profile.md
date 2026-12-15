@@ -1,7 +1,8 @@
 ---
 topics: [catalog-authority, official-source-freshness]
 plans: [2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md]
-issue: "https://github.com/JFusco/cms-field-vocabulary/issues/299"
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/299'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/299']
 ---
 # Add WordPress 7.2 REST schema profile
 
