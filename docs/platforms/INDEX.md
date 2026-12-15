@@ -21,3 +21,4 @@
 - [wordpress.core71-meta](./wordpress.core71-meta.md) — WordPress Core; storage; 7.1
 - [wordpress.core71-rest-schema](./wordpress.core71-rest-schema.md) — WordPress Core REST API; delivery; 7.1
 - [wordpress.core72-block-attributes](./wordpress.core72-block-attributes.md) — WordPress Block Editor; storage; WordPress Core 7.2
+- [wordpress.core72-rest-schema](./wordpress.core72-rest-schema.md) — WordPress Core REST API; delivery; 7.2

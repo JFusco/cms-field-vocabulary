@@ -46,6 +46,7 @@ test('projection contains only routed adapter shards and strips official evidenc
     assert.doesNotMatch(contract, /https?:\/\//);
   }
   assert.equal(contractFiles.includes('wordpress.core71-rest-schema'), false);
+  assert.equal(contractFiles.includes('wordpress.core72-rest-schema'), false);
   assert.equal(contractFiles.includes('optimizely-saas.cms-api-v1'), false);
 });
 

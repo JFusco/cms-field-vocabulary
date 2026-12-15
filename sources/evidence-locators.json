@@ -233,7 +233,10 @@
     },
     {
       "sourceId": "sitecore-ai.simple-field-types",
-      "locators": [{ "locator": "Simple, Link, and List field type sections" }]
+      "locators": [
+        { "locator": "Simple field types > Date and Datetime" },
+        { "locator": "Simple, Link, and List field type sections" }
+      ]
     },
     {
       "sourceId": "sitecore-ai.system-field-types",
@@ -327,6 +330,18 @@
       "locators": [{ "locator": "WordPress 7.1 release page" }]
     },
     {
+      "sourceId": "wordpress.rest-schema-core-7.2.0",
+      "locators": [{ "locator": "rest_validate_value_from_schema() > $allowed_types" }]
+    },
+    {
+      "sourceId": "wordpress.core-7.2.0-package-manifest",
+      "locators": [{ "locator": "version" }]
+    },
+    {
+      "sourceId": "wordpress.version-72",
+      "locators": [{ "locator": "WordPress 7.2 release page" }]
+    },
+    {
       "sourceId": "contentful.migration-releases-index",
       "locators": [{ "locator": "Versioned release tag links" }]
     },
@@ -342,7 +357,10 @@
         { "locator": "November 10 > Insert images and video from CMS or Optimizely DAM in rich text > DAM assets in rich text" },
         { "locator": "November 10 > Insert images and video from CMS or Optimizely DAM in rich text > Optimizely Graph and the Content Management API" },
         { "locator": "November 18 > Create your own rich-text editor configurations" },
-        { "locator": "November 18 > Bug fixes" }
+        { "locator": "November 18 > Bug fixes" },
+        { "locator": "December 9 > Edit plain text in a multi-line text field" },
+        { "locator": "December 9 > Bug fixes > CMS-53303" },
+        { "locator": "December 9 > Bug fixes > CMS-58884" }
       ]
     },
     {

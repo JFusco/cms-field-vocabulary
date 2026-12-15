@@ -836,7 +836,7 @@
       "title": "REST API schema",
       "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/schema/",
       "allowedHosts": ["developer.wordpress.org"],
-      "profiles": ["wordpress.core71-rest-schema"],
+      "profiles": ["wordpress.core71-rest-schema", "wordpress.core72-rest-schema"],
       "role": "delivery",
       "completeness": "supplemental",
       "version": { "mode": "rolling-documentation" },
@@ -854,6 +854,35 @@
       "role": "delivery",
       "completeness": "exhaustive",
       "version": { "mode": "pinned-git-commit", "value": "daaca56d3d6a9a42a0c87f6eda766c33a77c1d05" },
+      "locator": "rest_validate_value_from_schema() > $allowed_types",
+      "extract": {
+        "kind": "symbol",
+        "tokens": ["array", "object", "string", "number", "integer", "boolean", "null"],
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "id": "rest-schema-types",
+              "startPattern": "\\$allowed_types\\s*=\\s*[^\\(]+\\(",
+              "endPattern": "\\);",
+              "itemPattern": "['\"]([^'\"]+)['\"]",
+              "itemCapture": 1
+            }
+          ]
+        }
+      },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.rest-schema-core-7.2.0",
+      "vendor": "WordPress",
+      "title": "REST schema validation in Core 7.2.0",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/src/wp-includes/rest-api.php",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-rest-schema"],
+      "role": "delivery",
+      "completeness": "exhaustive",
+      "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
       "locator": "rest_validate_value_from_schema() > $allowed_types",
       "extract": {
         "kind": "symbol",
@@ -978,6 +1007,34 @@
       "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
       "locator": "version and gutenberg.sha",
       "extract": { "kind": "json-pointer", "tokens": ["7.2.0", "616b106293ce00eda335743991c001e58e8f3db3"] },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.core-7.2.0-package-manifest",
+      "vendor": "WordPress",
+      "title": "WordPress Core 7.2.0 package manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "allowedHosts": ["raw.githubusercontent.com"],
+      "profiles": ["wordpress.core72-rest-schema"],
+      "role": "compatibility",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
+      "locator": "version",
+      "extract": { "kind": "json-pointer", "tokens": ["7.2.0"] },
+      "reviewOwner": "wordpress"
+    },
+    {
+      "id": "wordpress.version-72",
+      "vendor": "WordPress",
+      "title": "WordPress 7.2",
+      "url": "https://wordpress.org/documentation/wordpress-version/version-7-2/",
+      "allowedHosts": ["wordpress.org"],
+      "profiles": ["wordpress.core72-rest-schema"],
+      "role": "compatibility",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-version", "value": "7.2" },
+      "locator": "WordPress 7.2 release page",
+      "extract": { "kind": "document", "tokens": ["WordPress 7.2"] },
       "reviewOwner": "wordpress"
     },
     {
@@ -1129,7 +1186,7 @@
       "title": "WordPress release archive",
       "url": "https://wordpress.org/download/releases/",
       "allowedHosts": ["wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core72-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
@@ -1143,7 +1200,7 @@
       "title": "WordPress Core version-check API",
       "url": "https://api.wordpress.org/core/version-check/1.7/",
       "allowedHosts": ["api.wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core72-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },
