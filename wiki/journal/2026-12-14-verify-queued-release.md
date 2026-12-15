@@ -1,6 +1,7 @@
 ---
 topics: [maintainer-workflow]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/320'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/320'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/320']
 ---
 # Verify the queued release before yielding
 
