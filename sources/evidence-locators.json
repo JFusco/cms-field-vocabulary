@@ -233,7 +233,10 @@
     },
     {
       "sourceId": "sitecore-ai.simple-field-types",
-      "locators": [{ "locator": "Simple, Link, and List field type sections" }]
+      "locators": [
+        { "locator": "Simple field types > Date and Datetime" },
+        { "locator": "Simple, Link, and List field type sections" }
+      ]
     },
     {
       "sourceId": "sitecore-ai.system-field-types",
