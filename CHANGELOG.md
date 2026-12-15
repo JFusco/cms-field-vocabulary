@@ -1,3 +1,25 @@
+# Release 1.15.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 REST schema profile (`ef2a1b4`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** merge main into WordPress 7.2 branch (`c20b348`)
+
 # Release 1.14.0
 
 ## Summary
