@@ -1,3 +1,25 @@
+# Release 1.15.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** verify the queued successor (`8489982`)
+
+## Other changes
+
+- None.
+
 # Release 1.15.1
 
 ## Summary
