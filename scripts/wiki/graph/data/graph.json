@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 135,
-    "edges": 255,
+    "nodes": 142,
+    "edges": 269,
     "byType": {
       "index": 3,
-      "journal": 95,
-      "plan": 31,
+      "journal": 99,
+      "plan": 34,
       "topic": 6
     }
   },
@@ -32,8 +32,8 @@
       "githubRefs": [],
       "bytes": 3667,
       "degree": 11,
-      "x": 0.995671,
-      "y": 0.09295,
+      "x": 0.996087,
+      "y": 0.08838,
       "size": 8
     },
     {
@@ -51,8 +51,8 @@
       ],
       "bytes": 421,
       "degree": 0,
-      "x": 0.990268,
-      "y": 0.139173,
+      "x": 0.991203,
+      "y": 0.132354,
       "size": 8
     },
     {
@@ -70,8 +70,8 @@
       ],
       "bytes": 406,
       "degree": 0,
-      "x": 0.982721,
-      "y": 0.185095,
+      "x": 0.984378,
+      "y": 0.176069,
       "size": 8
     },
     {
@@ -89,8 +89,8 @@
       ],
       "bytes": 398,
       "degree": 0,
-      "x": 0.973045,
-      "y": 0.230616,
+      "x": 0.975626,
+      "y": 0.219439,
       "size": 8
     },
     {
@@ -138,8 +138,8 @@
       ],
       "bytes": 837,
       "degree": 0,
-      "x": 0.961262,
-      "y": 0.275637,
+      "x": 0.964965,
+      "y": 0.262379,
       "size": 8
     },
     {
@@ -169,8 +169,8 @@
       ],
       "bytes": 694,
       "degree": 0,
-      "x": 0.947397,
-      "y": 0.320062,
+      "x": 0.952415,
+      "y": 0.304806,
       "size": 8
     },
     {
@@ -188,8 +188,8 @@
       ],
       "bytes": 1106,
       "degree": 2,
-      "x": 0.93148,
-      "y": 0.363793,
+      "x": 0.938,
+      "y": 0.346636,
       "size": 8
     },
     {
@@ -207,8 +207,8 @@
       ],
       "bytes": 410,
       "degree": 0,
-      "x": 0.913545,
-      "y": 0.406737,
+      "x": 0.921749,
+      "y": 0.387788,
       "size": 8
     },
     {
@@ -226,8 +226,8 @@
       ],
       "bytes": 412,
       "degree": 0,
-      "x": 0.893633,
-      "y": 0.448799,
+      "x": 0.903693,
+      "y": 0.42818,
       "size": 8
     },
     {
@@ -245,8 +245,8 @@
       ],
       "bytes": 414,
       "degree": 0,
-      "x": 0.871784,
-      "y": 0.48989,
+      "x": 0.883869,
+      "y": 0.467734,
       "size": 8
     },
     {
@@ -257,8 +257,8 @@
       "githubRefs": [],
       "bytes": 1819,
       "degree": 3,
-      "x": 0.848048,
-      "y": 0.529919,
+      "x": 0.862315,
+      "y": 0.506373,
       "size": 8
     },
     {
@@ -306,8 +306,8 @@
       ],
       "bytes": 2649,
       "degree": 3,
-      "x": 0.822475,
-      "y": 0.568801,
+      "x": 0.839072,
+      "y": 0.54402,
       "size": 8
     },
     {
@@ -325,8 +325,8 @@
       ],
       "bytes": 998,
       "degree": 2,
-      "x": 0.795121,
-      "y": 0.606451,
+      "x": 0.814187,
+      "y": 0.580603,
       "size": 8
     },
     {
@@ -350,8 +350,8 @@
       ],
       "bytes": 1023,
       "degree": 2,
-      "x": 0.766044,
-      "y": 0.642788,
+      "x": 0.787708,
+      "y": 0.616049,
       "size": 8
     },
     {
@@ -369,8 +369,8 @@
       ],
       "bytes": 1285,
       "degree": 3,
-      "x": 0.735309,
-      "y": 0.677732,
+      "x": 0.759687,
+      "y": 0.650289,
       "size": 8
     },
     {
@@ -430,8 +430,8 @@
       ],
       "bytes": 2084,
       "degree": 2,
-      "x": 0.702981,
-      "y": 0.711209,
+      "x": 0.730179,
+      "y": 0.683256,
       "size": 8
     },
     {
@@ -449,8 +449,8 @@
       ],
       "bytes": 435,
       "degree": 0,
-      "x": 0.669131,
-      "y": 0.743145,
+      "x": 0.699242,
+      "y": 0.714885,
       "size": 8
     },
     {
@@ -468,8 +468,8 @@
       ],
       "bytes": 423,
       "degree": 0,
-      "x": 0.633831,
-      "y": 0.773472,
+      "x": 0.666936,
+      "y": 0.745115,
       "size": 8
     },
     {
@@ -487,8 +487,8 @@
       ],
       "bytes": 1364,
       "degree": 3,
-      "x": 0.597159,
-      "y": 0.802123,
+      "x": 0.633324,
+      "y": 0.773887,
       "size": 8
     },
     {
@@ -512,8 +512,8 @@
       ],
       "bytes": 627,
       "degree": 0,
-      "x": 0.559193,
-      "y": 0.829038,
+      "x": 0.598472,
+      "y": 0.801143,
       "size": 8
     },
     {
@@ -537,8 +537,8 @@
       ],
       "bytes": 569,
       "degree": 0,
-      "x": 0.520016,
-      "y": 0.854156,
+      "x": 0.562449,
+      "y": 0.826832,
       "size": 8
     },
     {
@@ -562,8 +562,8 @@
       ],
       "bytes": 559,
       "degree": 0,
-      "x": 0.479713,
-      "y": 0.877425,
+      "x": 0.525325,
+      "y": 0.850902,
       "size": 8
     },
     {
@@ -581,8 +581,8 @@
       ],
       "bytes": 1434,
       "degree": 3,
-      "x": 0.438371,
-      "y": 0.898794,
+      "x": 0.487173,
+      "y": 0.873306,
       "size": 8
     },
     {
@@ -600,8 +600,8 @@
       ],
       "bytes": 1782,
       "degree": 3,
-      "x": 0.39608,
-      "y": 0.918216,
+      "x": 0.448067,
+      "y": 0.894,
       "size": 8
     },
     {
@@ -619,8 +619,8 @@
       ],
       "bytes": 922,
       "degree": 4,
-      "x": 0.352931,
-      "y": 0.93565,
+      "x": 0.408084,
+      "y": 0.912945,
       "size": 8
     },
     {
@@ -668,8 +668,8 @@
       ],
       "bytes": 6879,
       "degree": 3,
-      "x": 0.309017,
-      "y": 0.951057,
+      "x": 0.367302,
+      "y": 0.930102,
       "size": 8
     },
     {
@@ -699,8 +699,8 @@
       ],
       "bytes": 8039,
       "degree": 2,
-      "x": 0.264434,
-      "y": 0.964404,
+      "x": 0.325801,
+      "y": 0.945439,
       "size": 8
     },
     {
@@ -718,8 +718,8 @@
       ],
       "bytes": 492,
       "degree": 0,
-      "x": 0.219279,
-      "y": 0.975662,
+      "x": 0.283662,
+      "y": 0.958924,
       "size": 8
     },
     {
@@ -737,8 +737,8 @@
       ],
       "bytes": 457,
       "degree": 0,
-      "x": 0.173648,
-      "y": 0.984808,
+      "x": 0.240968,
+      "y": 0.970533,
       "size": 8
     },
     {
@@ -756,8 +756,8 @@
       ],
       "bytes": 400,
       "degree": 0,
-      "x": 0.127642,
-      "y": 0.99182,
+      "x": 0.197802,
+      "y": 0.980242,
       "size": 8
     },
     {
@@ -787,8 +787,8 @@
       ],
       "bytes": 3221,
       "degree": 2,
-      "x": 0.081359,
-      "y": 0.996685,
+      "x": 0.154249,
+      "y": 0.988032,
       "size": 8
     },
     {
@@ -806,8 +806,8 @@
       ],
       "bytes": 456,
       "degree": 0,
-      "x": 0.034899,
-      "y": 0.999391,
+      "x": 0.110394,
+      "y": 0.993888,
       "size": 8
     },
     {
@@ -831,8 +831,8 @@
       ],
       "bytes": 2161,
       "degree": 1,
-      "x": -0.011635,
-      "y": 0.999932,
+      "x": 0.066323,
+      "y": 0.997798,
       "size": 8
     },
     {
@@ -850,8 +850,8 @@
       ],
       "bytes": 17492,
       "degree": 2,
-      "x": -0.058145,
-      "y": 0.998308,
+      "x": 0.022122,
+      "y": 0.999755,
       "size": 8
     },
     {
@@ -911,8 +911,8 @@
       ],
       "bytes": 10341,
       "degree": 1,
-      "x": -0.104528,
-      "y": 0.994522,
+      "x": -0.022122,
+      "y": 0.999755,
       "size": 8
     },
     {
@@ -942,8 +942,8 @@
       ],
       "bytes": 3831,
       "degree": 1,
-      "x": -0.150686,
-      "y": 0.988582,
+      "x": -0.066323,
+      "y": 0.997798,
       "size": 8
     },
     {
@@ -967,8 +967,8 @@
       ],
       "bytes": 2332,
       "degree": 2,
-      "x": -0.196517,
-      "y": 0.9805,
+      "x": -0.110394,
+      "y": 0.993888,
       "size": 8
     },
     {
@@ -998,8 +998,8 @@
       ],
       "bytes": 1976,
       "degree": 2,
-      "x": -0.241922,
-      "y": 0.970296,
+      "x": -0.154249,
+      "y": 0.988032,
       "size": 8
     },
     {
@@ -1023,8 +1023,8 @@
       ],
       "bytes": 631,
       "degree": 0,
-      "x": -0.286803,
-      "y": 0.95799,
+      "x": -0.197802,
+      "y": 0.980242,
       "size": 8
     },
     {
@@ -1042,8 +1042,8 @@
       ],
       "bytes": 1650,
       "degree": 2,
-      "x": -0.331063,
-      "y": 0.943609,
+      "x": -0.240968,
+      "y": 0.970533,
       "size": 8
     },
     {
@@ -1061,8 +1061,8 @@
       ],
       "bytes": 1529,
       "degree": 3,
-      "x": -0.374607,
-      "y": 0.927184,
+      "x": -0.283662,
+      "y": 0.958924,
       "size": 8
     },
     {
@@ -1080,8 +1080,8 @@
       ],
       "bytes": 2382,
       "degree": 2,
-      "x": -0.417338,
-      "y": 0.908751,
+      "x": -0.325801,
+      "y": 0.945439,
       "size": 8
     },
     {
@@ -1099,8 +1099,8 @@
       ],
       "bytes": 1170,
       "degree": 2,
-      "x": -0.459166,
-      "y": 0.88835,
+      "x": -0.367302,
+      "y": 0.930102,
       "size": 8
     },
     {
@@ -1118,8 +1118,8 @@
       ],
       "bytes": 1145,
       "degree": 3,
-      "x": -0.5,
-      "y": 0.866025,
+      "x": -0.408084,
+      "y": 0.912945,
       "size": 8
     },
     {
@@ -1137,8 +1137,8 @@
       ],
       "bytes": 1556,
       "degree": 2,
-      "x": -0.539751,
-      "y": 0.841825,
+      "x": -0.448067,
+      "y": 0.894,
       "size": 8
     },
     {
@@ -1156,8 +1156,8 @@
       ],
       "bytes": 2504,
       "degree": 2,
-      "x": -0.578332,
-      "y": 0.815801,
+      "x": -0.487173,
+      "y": 0.873306,
       "size": 8
     },
     {
@@ -1181,8 +1181,8 @@
       ],
       "bytes": 1110,
       "degree": 2,
-      "x": -0.615661,
-      "y": 0.788011,
+      "x": -0.525325,
+      "y": 0.850902,
       "size": 8
     },
     {
@@ -1218,8 +1218,8 @@
       ],
       "bytes": 2050,
       "degree": 3,
-      "x": -0.651657,
-      "y": 0.758514,
+      "x": -0.562449,
+      "y": 0.826832,
       "size": 8
     },
     {
@@ -1243,8 +1243,8 @@
       ],
       "bytes": 764,
       "degree": 0,
-      "x": -0.686242,
-      "y": 0.727374,
+      "x": -0.598472,
+      "y": 0.801143,
       "size": 8
     },
     {
@@ -1262,8 +1262,8 @@
       ],
       "bytes": 1309,
       "degree": 2,
-      "x": -0.71934,
-      "y": 0.694658,
+      "x": -0.633324,
+      "y": 0.773887,
       "size": 8
     },
     {
@@ -1287,8 +1287,8 @@
       ],
       "bytes": 541,
       "degree": 0,
-      "x": -0.75088,
-      "y": 0.660439,
+      "x": -0.666936,
+      "y": 0.745115,
       "size": 8
     },
     {
@@ -1306,8 +1306,8 @@
       ],
       "bytes": 3325,
       "degree": 2,
-      "x": -0.780794,
-      "y": 0.624789,
+      "x": -0.699242,
+      "y": 0.714885,
       "size": 8
     },
     {
@@ -1331,8 +1331,8 @@
       ],
       "bytes": 526,
       "degree": 0,
-      "x": -0.809017,
-      "y": 0.587785,
+      "x": -0.730179,
+      "y": 0.683256,
       "size": 8
     },
     {
@@ -1356,8 +1356,8 @@
       ],
       "bytes": 2546,
       "degree": 4,
-      "x": -0.835488,
-      "y": 0.549509,
+      "x": -0.759687,
+      "y": 0.650289,
       "size": 8
     },
     {
@@ -1375,8 +1375,8 @@
       ],
       "bytes": 2281,
       "degree": 3,
-      "x": -0.860149,
-      "y": 0.510043,
+      "x": -0.787708,
+      "y": 0.616049,
       "size": 8
     },
     {
@@ -1394,8 +1394,8 @@
       ],
       "bytes": 1701,
       "degree": 4,
-      "x": -0.882948,
-      "y": 0.469472,
+      "x": -0.814187,
+      "y": 0.580603,
       "size": 8
     },
     {
@@ -1413,8 +1413,8 @@
       ],
       "bytes": 1272,
       "degree": 4,
-      "x": -0.903834,
-      "y": 0.427884,
+      "x": -0.839072,
+      "y": 0.54402,
       "size": 8
     },
     {
@@ -1432,8 +1432,8 @@
       ],
       "bytes": 1434,
       "degree": 4,
-      "x": -0.922762,
-      "y": 0.385369,
+      "x": -0.862315,
+      "y": 0.506373,
       "size": 8
     },
     {
@@ -1451,8 +1451,8 @@
       ],
       "bytes": 3076,
       "degree": 4,
-      "x": -0.939693,
-      "y": 0.34202,
+      "x": -0.883869,
+      "y": 0.467734,
       "size": 8
     },
     {
@@ -1476,8 +1476,8 @@
       ],
       "bytes": 565,
       "degree": 0,
-      "x": -0.954588,
-      "y": 0.29793,
+      "x": -0.903693,
+      "y": 0.42818,
       "size": 8
     },
     {
@@ -1501,8 +1501,8 @@
       ],
       "bytes": 2791,
       "degree": 3,
-      "x": -0.967415,
-      "y": 0.253195,
+      "x": -0.921749,
+      "y": 0.387788,
       "size": 8
     },
     {
@@ -1526,8 +1526,8 @@
       ],
       "bytes": 2307,
       "degree": 3,
-      "x": -0.978148,
-      "y": 0.207912,
+      "x": -0.938,
+      "y": 0.346636,
       "size": 8
     },
     {
@@ -1545,8 +1545,8 @@
       ],
       "bytes": 1263,
       "degree": 4,
-      "x": -0.986762,
-      "y": 0.162178,
+      "x": -0.952415,
+      "y": 0.304806,
       "size": 8
     },
     {
@@ -1576,8 +1576,8 @@
       ],
       "bytes": 1984,
       "degree": 4,
-      "x": -0.993238,
-      "y": 0.116093,
+      "x": -0.964965,
+      "y": 0.262379,
       "size": 8
     },
     {
@@ -1595,8 +1595,8 @@
       ],
       "bytes": 642,
       "degree": 3,
-      "x": -0.997564,
-      "y": 0.069756,
+      "x": -0.975626,
+      "y": 0.219439,
       "size": 8
     },
     {
@@ -1614,8 +1614,8 @@
       ],
       "bytes": 704,
       "degree": 3,
-      "x": -0.999729,
-      "y": 0.023269,
+      "x": -0.984378,
+      "y": 0.176069,
       "size": 8
     },
     {
@@ -1633,8 +1633,8 @@
       ],
       "bytes": 503,
       "degree": 0,
-      "x": -0.999729,
-      "y": -0.023269,
+      "x": -0.991203,
+      "y": 0.132354,
       "size": 8
     },
     {
@@ -1658,8 +1658,8 @@
       ],
       "bytes": 541,
       "degree": 0,
-      "x": -0.997564,
-      "y": -0.069756,
+      "x": -0.996087,
+      "y": 0.08838,
       "size": 8
     },
     {
@@ -1683,8 +1683,8 @@
       ],
       "bytes": 604,
       "degree": 0,
-      "x": -0.993238,
-      "y": -0.116093,
+      "x": -0.999021,
+      "y": 0.044233,
       "size": 8
     },
     {
@@ -1702,8 +1702,8 @@
       ],
       "bytes": 464,
       "degree": 0,
-      "x": -0.986762,
-      "y": -0.162178,
+      "x": -1,
+      "y": 0,
       "size": 8
     },
     {
@@ -1727,8 +1727,8 @@
       ],
       "bytes": 1248,
       "degree": 4,
-      "x": -0.978148,
-      "y": -0.207912,
+      "x": -0.999021,
+      "y": -0.044233,
       "size": 8
     },
     {
@@ -1746,8 +1746,8 @@
       ],
       "bytes": 1776,
       "degree": 2,
-      "x": -0.967415,
-      "y": -0.253195,
+      "x": -0.996087,
+      "y": -0.08838,
       "size": 8
     },
     {
@@ -1765,8 +1765,8 @@
       ],
       "bytes": 751,
       "degree": 3,
-      "x": -0.954588,
-      "y": -0.29793,
+      "x": -0.991203,
+      "y": -0.132354,
       "size": 8
     },
     {
@@ -1784,8 +1784,8 @@
       ],
       "bytes": 748,
       "degree": 3,
-      "x": -0.939693,
-      "y": -0.34202,
+      "x": -0.984378,
+      "y": -0.176069,
       "size": 8
     },
     {
@@ -1803,8 +1803,8 @@
       ],
       "bytes": 846,
       "degree": 3,
-      "x": -0.922762,
-      "y": -0.385369,
+      "x": -0.975626,
+      "y": -0.219439,
       "size": 8
     },
     {
@@ -1822,8 +1822,8 @@
       ],
       "bytes": 681,
       "degree": 3,
-      "x": -0.903834,
-      "y": -0.427884,
+      "x": -0.964965,
+      "y": -0.262379,
       "size": 8
     },
     {
@@ -1841,8 +1841,8 @@
       ],
       "bytes": 2330,
       "degree": 2,
-      "x": -0.882948,
-      "y": -0.469472,
+      "x": -0.952415,
+      "y": -0.304806,
       "size": 8
     },
     {
@@ -1860,8 +1860,8 @@
       ],
       "bytes": 2412,
       "degree": 5,
-      "x": -0.860149,
-      "y": -0.510043,
+      "x": -0.938,
+      "y": -0.346636,
       "size": 8
     },
     {
@@ -1879,8 +1879,8 @@
       ],
       "bytes": 393,
       "degree": 0,
-      "x": -0.835488,
-      "y": -0.549509,
+      "x": -0.921749,
+      "y": -0.387788,
       "size": 8
     },
     {
@@ -1898,8 +1898,8 @@
       ],
       "bytes": 544,
       "degree": 0,
-      "x": -0.809017,
-      "y": -0.587785,
+      "x": -0.903693,
+      "y": -0.42818,
       "size": 8
     },
     {
@@ -1917,8 +1917,8 @@
       ],
       "bytes": 2461,
       "degree": 3,
-      "x": -0.780794,
-      "y": -0.624789,
+      "x": -0.883869,
+      "y": -0.467734,
       "size": 8
     },
     {
@@ -1942,8 +1942,8 @@
       ],
       "bytes": 3111,
       "degree": 3,
-      "x": -0.75088,
-      "y": -0.660439,
+      "x": -0.862315,
+      "y": -0.506373,
       "size": 8
     },
     {
@@ -1961,8 +1961,8 @@
       ],
       "bytes": 1287,
       "degree": 4,
-      "x": -0.71934,
-      "y": -0.694658,
+      "x": -0.839072,
+      "y": -0.54402,
       "size": 8
     },
     {
@@ -1980,8 +1980,8 @@
       ],
       "bytes": 2066,
       "degree": 2,
-      "x": -0.686242,
-      "y": -0.727374,
+      "x": -0.814187,
+      "y": -0.580603,
       "size": 8
     },
     {
@@ -2005,8 +2005,8 @@
       ],
       "bytes": 1173,
       "degree": 3,
-      "x": -0.651657,
-      "y": -0.758514,
+      "x": -0.787708,
+      "y": -0.616049,
       "size": 8
     },
     {
@@ -2024,8 +2024,8 @@
       ],
       "bytes": 1675,
       "degree": 5,
-      "x": -0.615661,
-      "y": -0.788011,
+      "x": -0.759687,
+      "y": -0.650289,
       "size": 8
     },
     {
@@ -2049,8 +2049,8 @@
       ],
       "bytes": 1998,
       "degree": 2,
-      "x": -0.578332,
-      "y": -0.815801,
+      "x": -0.730179,
+      "y": -0.683256,
       "size": 8
     },
     {
@@ -2068,8 +2068,8 @@
       ],
       "bytes": 1982,
       "degree": 5,
-      "x": -0.539751,
-      "y": -0.841825,
+      "x": -0.699242,
+      "y": -0.714885,
       "size": 8
     },
     {
@@ -2087,8 +2087,8 @@
       ],
       "bytes": 2643,
       "degree": 5,
-      "x": -0.5,
-      "y": -0.866025,
+      "x": -0.666936,
+      "y": -0.745115,
       "size": 8
     },
     {
@@ -2112,8 +2112,8 @@
       ],
       "bytes": 2187,
       "degree": 3,
-      "x": -0.459166,
-      "y": -0.88835,
+      "x": -0.633324,
+      "y": -0.773887,
       "size": 8
     },
     {
@@ -2137,8 +2137,8 @@
       ],
       "bytes": 541,
       "degree": 0,
-      "x": -0.417338,
-      "y": -0.908751,
+      "x": -0.598472,
+      "y": -0.801143,
       "size": 8
     },
     {
@@ -2162,8 +2162,8 @@
       ],
       "bytes": 683,
       "degree": 0,
-      "x": -0.374607,
-      "y": -0.927184,
+      "x": -0.562449,
+      "y": -0.826832,
       "size": 8
     },
     {
@@ -2181,8 +2181,46 @@
       ],
       "bytes": 503,
       "degree": 0,
-      "x": -0.331063,
-      "y": -0.943609,
+      "x": -0.525325,
+      "y": -0.850902,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-14-add-wordpress-7-2-rest-schema-profile.md",
+      "label": "Add WordPress 7.2 REST schema profile",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 299,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/299"
+        }
+      ],
+      "bytes": 1457,
+      "degree": 3,
+      "x": -0.487173,
+      "y": -0.873306,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-14-document-saas-december-editor-and-link-fixes.md",
+      "label": "Document SaaS December editor and link fixes",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 295,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/295"
+        }
+      ],
+      "bytes": 3521,
+      "degree": 3,
+      "x": -0.448067,
+      "y": -0.894,
       "size": 8
     },
     {
@@ -2206,8 +2244,8 @@
       ],
       "bytes": 897,
       "degree": 0,
-      "x": -0.286803,
-      "y": -0.95799,
+      "x": -0.408084,
+      "y": -0.912945,
       "size": 8
     },
     {
@@ -2231,8 +2269,52 @@
       ],
       "bytes": 555,
       "degree": 0,
-      "x": -0.241922,
-      "y": -0.970296,
+      "x": -0.367302,
+      "y": -0.930102,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-15-pr-303-feat-catalog-document-sitecoreai-date-timezones.md",
+      "label": "PR #303: feat(catalog): document SitecoreAI date timezones",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 296,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/296"
+        },
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "pull-request",
+          "number": 303,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/pull/303"
+        }
+      ],
+      "bytes": 1141,
+      "degree": 0,
+      "x": -0.325801,
+      "y": -0.945439,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-15-pr-310-chore-graph-refresh-code-map.md",
+      "label": "PR #310: chore(graph): refresh code map",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "pull-request",
+          "number": 310,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/pull/310"
+        }
+      ],
+      "bytes": 544,
+      "degree": 0,
+      "x": -0.283662,
+      "y": -0.958924,
       "size": 8
     },
     {
@@ -2243,8 +2325,8 @@
       "githubRefs": [],
       "bytes": 4335,
       "degree": 5,
-      "x": 0.998917,
-      "y": 0.046525,
+      "x": 0.999021,
+      "y": 0.044233,
       "size": 12
     },
     {
@@ -2255,8 +2337,8 @@
       "githubRefs": [],
       "bytes": 13319,
       "degree": 7,
-      "x": -0.196517,
-      "y": -0.9805,
+      "x": -0.240968,
+      "y": -0.970533,
       "size": 8
     },
     {
@@ -2267,8 +2349,8 @@
       "githubRefs": [],
       "bytes": 1330,
       "degree": 3,
-      "x": -0.150686,
-      "y": -0.988582,
+      "x": -0.197802,
+      "y": -0.980242,
       "size": 8
     },
     {
@@ -2279,8 +2361,8 @@
       "githubRefs": [],
       "bytes": 1783,
       "degree": 4,
-      "x": -0.104528,
-      "y": -0.994522,
+      "x": -0.154249,
+      "y": -0.988032,
       "size": 8
     },
     {
@@ -2291,8 +2373,8 @@
       "githubRefs": [],
       "bytes": 976,
       "degree": 3,
-      "x": -0.058145,
-      "y": -0.998308,
+      "x": -0.110394,
+      "y": -0.993888,
       "size": 8
     },
     {
@@ -2303,8 +2385,8 @@
       "githubRefs": [],
       "bytes": 818,
       "degree": 3,
-      "x": -0.011635,
-      "y": -0.999932,
+      "x": -0.066323,
+      "y": -0.997798,
       "size": 8
     },
     {
@@ -2315,8 +2397,8 @@
       "githubRefs": [],
       "bytes": 787,
       "degree": 4,
-      "x": 0.034899,
-      "y": -0.999391,
+      "x": -0.022122,
+      "y": -0.999755,
       "size": 8
     },
     {
@@ -2334,8 +2416,8 @@
       ],
       "bytes": 1377,
       "degree": 3,
-      "x": 0.081359,
-      "y": -0.996685,
+      "x": 0.022122,
+      "y": -0.999755,
       "size": 8
     },
     {
@@ -2346,8 +2428,8 @@
       "githubRefs": [],
       "bytes": 937,
       "degree": 4,
-      "x": 0.127642,
-      "y": -0.99182,
+      "x": 0.066323,
+      "y": -0.997798,
       "size": 8
     },
     {
@@ -2365,8 +2447,8 @@
       ],
       "bytes": 1416,
       "degree": 3,
-      "x": 0.173648,
-      "y": -0.984808,
+      "x": 0.110394,
+      "y": -0.993888,
       "size": 8
     },
     {
@@ -2384,8 +2466,8 @@
       ],
       "bytes": 1120,
       "degree": 3,
-      "x": 0.219279,
-      "y": -0.975662,
+      "x": 0.154249,
+      "y": -0.988032,
       "size": 8
     },
     {
@@ -2403,8 +2485,8 @@
       ],
       "bytes": 1290,
       "degree": 3,
-      "x": 0.264434,
-      "y": -0.964404,
+      "x": 0.197802,
+      "y": -0.980242,
       "size": 8
     },
     {
@@ -2422,8 +2504,8 @@
       ],
       "bytes": 1649,
       "degree": 3,
-      "x": 0.309017,
-      "y": -0.951057,
+      "x": 0.240968,
+      "y": -0.970533,
       "size": 8
     },
     {
@@ -2434,8 +2516,8 @@
       "githubRefs": [],
       "bytes": 2227,
       "degree": 4,
-      "x": 0.352931,
-      "y": -0.93565,
+      "x": 0.283662,
+      "y": -0.958924,
       "size": 8
     },
     {
@@ -2446,8 +2528,8 @@
       "githubRefs": [],
       "bytes": 939,
       "degree": 3,
-      "x": 0.39608,
-      "y": -0.918216,
+      "x": 0.325801,
+      "y": -0.945439,
       "size": 8
     },
     {
@@ -2465,8 +2547,8 @@
       ],
       "bytes": 1001,
       "degree": 3,
-      "x": 0.438371,
-      "y": -0.898794,
+      "x": 0.367302,
+      "y": -0.930102,
       "size": 8
     },
     {
@@ -2484,8 +2566,8 @@
       ],
       "bytes": 1604,
       "degree": 2,
-      "x": 0.479713,
-      "y": -0.877425,
+      "x": 0.408084,
+      "y": -0.912945,
       "size": 8
     },
     {
@@ -2496,8 +2578,8 @@
       "githubRefs": [],
       "bytes": 911,
       "degree": 3,
-      "x": 0.520016,
-      "y": -0.854156,
+      "x": 0.448067,
+      "y": -0.894,
       "size": 8
     },
     {
@@ -2515,8 +2597,8 @@
       ],
       "bytes": 6801,
       "degree": 3,
-      "x": 0.559193,
-      "y": -0.829038,
+      "x": 0.487173,
+      "y": -0.873306,
       "size": 8
     },
     {
@@ -2540,8 +2622,8 @@
       ],
       "bytes": 6085,
       "degree": 3,
-      "x": 0.597159,
-      "y": -0.802123,
+      "x": 0.525325,
+      "y": -0.850902,
       "size": 8
     },
     {
@@ -2552,8 +2634,8 @@
       "githubRefs": [],
       "bytes": 7254,
       "degree": 4,
-      "x": 0.633831,
-      "y": -0.773472,
+      "x": 0.562449,
+      "y": -0.826832,
       "size": 8
     },
     {
@@ -2577,8 +2659,8 @@
       ],
       "bytes": 5789,
       "degree": 3,
-      "x": 0.669131,
-      "y": -0.743145,
+      "x": 0.598472,
+      "y": -0.801143,
       "size": 8
     },
     {
@@ -2602,8 +2684,8 @@
       ],
       "bytes": 7177,
       "degree": 3,
-      "x": 0.702981,
-      "y": -0.711209,
+      "x": 0.633324,
+      "y": -0.773887,
       "size": 8
     },
     {
@@ -2633,8 +2715,8 @@
       ],
       "bytes": 6112,
       "degree": 3,
-      "x": 0.735309,
-      "y": -0.677732,
+      "x": 0.666936,
+      "y": -0.745115,
       "size": 8
     },
     {
@@ -2645,8 +2727,8 @@
       "githubRefs": [],
       "bytes": 673,
       "degree": 3,
-      "x": 0.766044,
-      "y": -0.642788,
+      "x": 0.699242,
+      "y": -0.714885,
       "size": 8
     },
     {
@@ -2657,8 +2739,8 @@
       "githubRefs": [],
       "bytes": 635,
       "degree": 3,
-      "x": 0.795121,
-      "y": -0.606451,
+      "x": 0.730179,
+      "y": -0.683256,
       "size": 8
     },
     {
@@ -2676,8 +2758,8 @@
       ],
       "bytes": 666,
       "degree": 3,
-      "x": 0.822475,
-      "y": -0.568801,
+      "x": 0.759687,
+      "y": -0.650289,
       "size": 8
     },
     {
@@ -2688,8 +2770,8 @@
       "githubRefs": [],
       "bytes": 638,
       "degree": 3,
-      "x": 0.848048,
-      "y": -0.529919,
+      "x": 0.787708,
+      "y": -0.616049,
       "size": 8
     },
     {
@@ -2700,8 +2782,8 @@
       "githubRefs": [],
       "bytes": 721,
       "degree": 3,
-      "x": 0.871784,
-      "y": -0.48989,
+      "x": 0.814187,
+      "y": -0.580603,
       "size": 8
     },
     {
@@ -2712,8 +2794,8 @@
       "githubRefs": [],
       "bytes": 583,
       "degree": 3,
-      "x": 0.893633,
-      "y": -0.448799,
+      "x": 0.839072,
+      "y": -0.54402,
       "size": 8
     },
     {
@@ -2724,8 +2806,8 @@
       "githubRefs": [],
       "bytes": 522,
       "degree": 3,
-      "x": 0.913545,
-      "y": -0.406737,
+      "x": 0.862315,
+      "y": -0.506373,
       "size": 8
     },
     {
@@ -2736,8 +2818,58 @@
       "githubRefs": [],
       "bytes": 1238,
       "degree": 3,
-      "x": 0.93148,
-      "y": -0.363793,
+      "x": 0.883869,
+      "y": -0.467734,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md",
+      "label": "Add the WordPress 7.2 REST schema profile",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 1250,
+      "degree": 4,
+      "x": 0.903693,
+      "y": -0.42818,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-14-brief-plan-295-saas-december-9-editor-list-indexing-and-link-fragment-cl-ad604344ca.md",
+      "label": "Brief plan — #295 SaaS December 9 editor, list indexing and link-fragment claims",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 295,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/295"
+        }
+      ],
+      "bytes": 3136,
+      "degree": 3,
+      "x": 0.921749,
+      "y": -0.387788,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-14-brief-plan-qualify-sitecoreai-date-and-datetime-timezone-behavior-90a3edd140.md",
+      "label": "Brief plan — qualify SitecoreAI Date and Datetime timezone behavior",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 296,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/296"
+        }
+      ],
+      "bytes": 2331,
+      "degree": 3,
+      "x": 0.938,
+      "y": -0.346636,
       "size": 8
     },
     {
@@ -2787,12 +2919,24 @@
           "kind": "issue",
           "number": 197,
           "url": "https://github.com/jfusco/cms-field-vocabulary/issues/197"
+        },
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 295,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/295"
+        },
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 296,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/296"
         }
       ],
-      "bytes": 12042,
-      "degree": 33,
-      "x": 0.947397,
-      "y": -0.320062,
+      "bytes": 13331,
+      "degree": 36,
+      "x": 0.952415,
+      "y": -0.304806,
       "size": 12
     },
     {
@@ -2806,10 +2950,10 @@
         "source profiles"
       ],
       "githubRefs": [],
-      "bytes": 2841,
-      "degree": 20,
-      "x": 0.961262,
-      "y": -0.275637,
+      "bytes": 3091,
+      "degree": 22,
+      "x": 0.964965,
+      "y": -0.262379,
       "size": 8
     },
     {
@@ -2825,8 +2969,8 @@
       "githubRefs": [],
       "bytes": 1740,
       "degree": 6,
-      "x": 0.973045,
-      "y": -0.230616,
+      "x": 0.975626,
+      "y": -0.219439,
       "size": 8
     },
     {
@@ -2844,8 +2988,8 @@
       ],
       "bytes": 7046,
       "degree": 53,
-      "x": 0.982721,
-      "y": -0.185095,
+      "x": 0.984378,
+      "y": -0.176069,
       "size": 8
     },
     {
@@ -2906,12 +3050,18 @@
           "kind": "issue",
           "number": 247,
           "url": "https://github.com/jfusco/cms-field-vocabulary/issues/247"
+        },
+        {
+          "repository": "jfusco/cms-field-vocabulary",
+          "kind": "issue",
+          "number": 295,
+          "url": "https://github.com/jfusco/cms-field-vocabulary/issues/295"
         }
       ],
-      "bytes": 12605,
-      "degree": 58,
-      "x": 0.990268,
-      "y": -0.139173,
+      "bytes": 13791,
+      "degree": 65,
+      "x": 0.991203,
+      "y": -0.132354,
       "size": 8
     },
     {
@@ -2994,8 +3144,8 @@
       ],
       "bytes": 8220,
       "degree": 40,
-      "x": 0.995671,
-      "y": -0.09295,
+      "x": 0.996087,
+      "y": -0.08838,
       "size": 8
     },
     {
@@ -3010,8 +3160,8 @@
       "githubRefs": [],
       "bytes": 1748,
       "degree": 6,
-      "x": 0.998917,
-      "y": -0.046525,
+      "x": 0.999021,
+      "y": -0.044233,
       "size": 8
     }
   ],
@@ -3043,6 +3193,13 @@
       "target": "wiki/topics/release-operations.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "071e2123bcb29b8a",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-14-brief-plan-295-saas-december-9-editor-list-indexing-and-link-fragment-cl-ad604344ca.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "07f6be30d53485fd",
@@ -3141,6 +3298,13 @@
       "target": "wiki/plans/2026-09-26-make-vendor-drift-alerts-actionable-f5febea181.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "12784125003b935e",
+      "source": "wiki/journal/2026-12-14-add-wordpress-7-2-rest-schema-profile.md",
+      "target": "wiki/topics/catalog-authority.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "1653fcc6f5145e62",
@@ -3402,6 +3566,13 @@
       "relation": "topic"
     },
     {
+      "id": "3ee2ac52a391ea74",
+      "source": "wiki/journal/2026-12-14-add-wordpress-7-2-rest-schema-profile.md",
+      "target": "wiki/topics/official-source-freshness.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "3f9a71976bfe430b",
       "source": "wiki/plans/INDEX.md",
       "target": "wiki/plans/2026-09-16-remove-wiki-sync-read-org-dependency-c033b010ae.md",
@@ -3654,6 +3825,13 @@
       "relation": "link"
     },
     {
+      "id": "6103d2a740662e32",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-14-brief-plan-qualify-sitecoreai-date-and-datetime-timezone-behavior-90a3edd140.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "61ad5dfe1f196554",
       "source": "wiki/journal/2026-11-18-add-saas-composition-property-type.md",
       "target": "wiki/topics/catalog-authority.md",
@@ -3705,6 +3883,20 @@
     {
       "id": "67ada9baa4c49597",
       "source": "wiki/journal/2026-11-19-office-review-accepts-source-observations.md",
+      "target": "wiki/topics/official-source-freshness.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
+      "id": "6b5fd5617fb753e7",
+      "source": "wiki/journal/2026-12-14-document-saas-december-editor-and-link-fixes.md",
+      "target": "wiki/topics/official-source-freshness.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
+      "id": "6d92dba9134667a1",
+      "source": "wiki/plans/2026-12-14-brief-plan-qualify-sitecoreai-date-and-datetime-timezone-behavior-90a3edd140.md",
       "target": "wiki/topics/official-source-freshness.md",
       "type": "topic",
       "relation": "topic"
@@ -4060,6 +4252,13 @@
       "relation": "topic"
     },
     {
+      "id": "99922d65b5856aed",
+      "source": "wiki/journal/2026-12-14-add-wordpress-7-2-rest-schema-profile.md",
+      "target": "wiki/plans/2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md",
+      "type": "plan",
+      "relation": "plan"
+    },
+    {
       "id": "9b9d51f76e933905",
       "source": "wiki/plans/INDEX.md",
       "target": "wiki/plans/2026-09-16-upgrade-github-actions-to-native-node-24-runtimes-07ee4b0626.md",
@@ -4149,6 +4348,13 @@
       "target": "wiki/topics/official-source-freshness.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "a83a24f58c6c3d33",
+      "source": "wiki/journal/2026-12-14-document-saas-december-editor-and-link-fixes.md",
+      "target": "wiki/plans/2026-12-14-brief-plan-295-saas-december-9-editor-list-indexing-and-link-fragment-cl-ad604344ca.md",
+      "type": "plan",
+      "relation": "plan"
     },
     {
       "id": "a883664d896eee8a",
@@ -4305,6 +4511,13 @@
       "relation": "topic"
     },
     {
+      "id": "bea136713af88f6e",
+      "source": "wiki/plans/2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md",
+      "target": "wiki/topics/catalog-authority.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "bef77ec2f1594df1",
       "source": "wiki/journal/2026-12-08-enforce-wiki-fixture-git-isolation.md",
       "target": "wiki/topics/maintainer-workflow.md",
@@ -4373,6 +4586,13 @@
       "target": "wiki/topics/official-source-freshness.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "c50570f5cceee8a5",
+      "source": "wiki/topics/official-source-freshness.md",
+      "target": "wiki/journal/2026-12-14-document-saas-december-editor-and-link-fixes.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "c6a99a95e720483e",
@@ -4536,6 +4756,13 @@
       "relation": "topic"
     },
     {
+      "id": "dd118e238ad7bed9",
+      "source": "wiki/plans/2026-12-14-brief-plan-295-saas-december-9-editor-list-indexing-and-link-fragment-cl-ad604344ca.md",
+      "target": "wiki/topics/official-source-freshness.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "de54cc01102c8193",
       "source": "wiki/journal/2026-11-04-wait-for-release-tarball.md",
       "target": "wiki/topics/release-operations.md",
@@ -4555,6 +4782,13 @@
       "target": "wiki/topics/deterministic-consumer-projection.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "e122b8e653699738",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "e157a768c331d34f",
@@ -4683,6 +4917,13 @@
       "relation": "topic"
     },
     {
+      "id": "f38ab45ea1775c73",
+      "source": "wiki/plans/2026-12-14-add-the-wordpress-7-2-rest-schema-profile-f1ded4ded5.md",
+      "target": "wiki/topics/official-source-freshness.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "f6e0cdef007a9d27",
       "source": "wiki/journal/2026-11-16-document-saas-rich-text-media-claims.md",
       "target": "wiki/topics/official-source-freshness.md",
@@ -4702,6 +4943,13 @@
       "target": "wiki/topics/release-operations.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "fa566d6c374e1f03",
+      "source": "wiki/topics/official-source-freshness.md",
+      "target": "wiki/plans/2026-12-14-brief-plan-qualify-sitecoreai-date-and-datetime-timezone-behavior-90a3edd140.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "fa5b422f94f57e96",

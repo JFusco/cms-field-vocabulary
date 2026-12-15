@@ -1,3 +1,70 @@
+# Release 1.15.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 REST schema profile (`ef2a1b4`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** merge main into WordPress 7.2 branch (`c20b348`)
+
+# Release 1.14.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** document SitecoreAI date timezones (`ab7b3bb`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
+# Release 1.13.0
+
+## Summary
+
+This release contains 0 breaking changes, 2 features, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **docs:** render storage shape on platform pages (`f853adb`)
+- **optimizely:** document SaaS December fixes (`8124f39`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.12.8
 
 ## Summary
