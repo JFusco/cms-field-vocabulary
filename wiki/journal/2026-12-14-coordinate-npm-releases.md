@@ -1,7 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2026-12-14-coordinate-npm-releases-with-automated-merges-64d4c72cf3.md]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/314'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/314'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/314']
 ---
 # Coordinate npm releases with automated merges
 
