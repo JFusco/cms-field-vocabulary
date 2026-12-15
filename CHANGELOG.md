@@ -1,3 +1,25 @@
+# Release 1.14.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** document SitecoreAI date timezones (`ab7b3bb`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.13.0
 
 ## Summary
