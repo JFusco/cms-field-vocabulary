@@ -1,3 +1,25 @@
+# Release 1.15.3
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** wait for npm provenance (`b78ff66`)
+
+## Other changes
+
+- None.
+
 # Release 1.15.2
 
 ## Summary
