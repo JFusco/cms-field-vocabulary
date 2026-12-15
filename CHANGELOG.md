@@ -1,3 +1,25 @@
+# Release 1.15.4
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** honor fractional attestation deadlines (`6ff2e61`)
+
+## Other changes
+
+- None.
+
 # Release 1.15.3
 
 ## Summary
