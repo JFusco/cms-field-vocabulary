@@ -1,7 +1,7 @@
 # Graph Report - cms-field-vocabulary  (2026-12-15)
 
 ## Corpus Check
-- 62 files · ~33,736 words
+- 62 files · ~33,868 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6a0c5ae3`
+- Built from commit: `4e5e058b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
