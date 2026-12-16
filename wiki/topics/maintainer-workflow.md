@@ -41,8 +41,12 @@ and
 ## Dependency overrides
 
 pnpm 11 and later read overrides from `pnpm-workspace.yaml`. The workspace
-scopes two overrides to the `sigstore` 4 tree: `cacache@20>glob` moves to
-`glob` 14 and `@tufjs/models@4>minimatch` moves to `minimatch` 11, so no
+overrides `glob` to `^14.0.6` because `sigstore` 4.1.1 still reaches
+`cacache` 20, which requires the vulnerable `glob` 13, and `sigstore` 5 needs
+Node `^24.15.0`. See
+[Override glob for the cacache advisory](../journal/2026-12-15-override-glob-for-cacache-advisory.md).
+It also scopes two overrides to the `sigstore` 4 tree: `cacache@20>glob` moves
+to `glob` 14 and `@tufjs/models@4>minimatch` moves to `minimatch` 11, so no
 `minimatch` in the GHSA-c859-jr93-m5j4 range remains. Scoping avoids running
 `glob` 13 on `minimatch` 11. See
 [Override sigstore's minimatch parents](../journal/2026-12-15-override-sigstore-minimatch-parents.md).
