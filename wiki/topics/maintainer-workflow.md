@@ -41,9 +41,13 @@ and
 ## Dependency overrides
 
 pnpm 11 and later read overrides from `pnpm-workspace.yaml`. The workspace
-overrides `glob` to `^14.0.6` because `cacache` 20, under `sigstore` 4, still
-requires the vulnerable `glob` 13. See
-[Override glob for the cacache advisory](../journal/2026-12-16-override-glob-for-cacache-advisory.md).
+overrides `glob` to `^14.0.6` because `sigstore` 4.1.1 still reaches
+`cacache` 20, which requires the vulnerable `glob` 13, and `sigstore` 5 needs
+Node `^24.15.0`. The override covers both GHSA-c6wh-w8c3-cv3g and
+GHSA-qxr8-q827-836c. See
+[Override glob for the cacache advisory](../journal/2026-12-15-override-glob-for-cacache-advisory.md)
+and
+[Cover the glob braceExpandMax advisory](../journal/2026-12-16-override-glob-for-cacache-advisory.md).
 A `minimatch` override once forced version 11 while
 eslint 10.14.0 required the vulnerable version 10. See
 [Override minimatch for the eslint advisory](../journal/2026-11-19-override-minimatch-for-eslint-advisory.md).

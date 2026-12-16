@@ -5,7 +5,7 @@ plans: []
 issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/338'
 issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/338']
 ---
-# Override glob for the cacache advisory
+# Cover the glob braceExpandMax advisory
 
 ## Why
 
@@ -24,6 +24,15 @@ move the parent, so Dependabot found no installable fix.
   14.x fixes and stops a lockfile refresh from taking an untested major.
 - `pnpm-lock.yaml` resolves `glob` 14.0.9, which brings `path-scurry` 3.0.3 and
   reuses `minimatch` 11.0.10. No `glob` in the affected range remains.
+
+## Integration with main
+
+The same `glob` `^14.0.6` override and lockfile resolution reached `main`
+first for alert 29 (GHSA-c6wh-w8c3-cv3g). See
+[Override glob for the cacache advisory](2026-12-15-override-glob-for-cacache-advisory.md).
+After merging `main`, this change keeps that override and its lockfile and
+adds GHSA-qxr8-q827-836c to the override comment, so one entry covers both
+alerts.
 
 ## Verification
 
