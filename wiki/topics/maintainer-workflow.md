@@ -41,7 +41,11 @@ and
 ## Dependency overrides
 
 pnpm 11 and later read overrides from `pnpm-workspace.yaml`. The workspace
-carries no overrides. A `minimatch` override once forced version 11 while
+overrides `glob` to `^14.0.6` because `sigstore` 4.1.1 still reaches
+`cacache` 20, which requires the vulnerable `glob` 13, and `sigstore` 5 needs
+Node `^24.15.0`. See
+[Override glob for the cacache advisory](../journal/2026-12-15-override-glob-for-cacache-advisory.md).
+A `minimatch` override once forced version 11 while
 eslint 10.14.0 required the vulnerable version 10. See
 [Override minimatch for the eslint advisory](../journal/2026-11-19-override-minimatch-for-eslint-advisory.md).
 eslint 10.15.0 and `@eslint/config-array` 0.23.6 require `^11.0.5`, so the
