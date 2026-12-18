@@ -1,3 +1,25 @@
+# Release 1.18.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 meta profile (`e9a8286`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- Merge commit '49a7415e2caea6c5090d547e258645e0c8e4b183' into codex/298-add-wordpress-7-2-metadata-profile (`409ec17`)
+
 # Release 1.17.0
 
 ## Summary
