@@ -972,14 +972,14 @@
       "title": "Block attributes handbook bundled with Core 7.2.0",
       "url": "https://raw.githubusercontent.com/WordPress/gutenberg/616b106293ce00eda335743991c001e58e8f3db3/docs/reference-guides/block-api/block-attributes.md",
       "allowedHosts": ["raw.githubusercontent.com"],
-      "profiles": ["wordpress.core72-block-attributes"],
+      "profiles": ["wordpress.core72-block-attributes", "wordpress.core72-block-attribute-source"],
       "role": "storage",
       "completeness": "exhaustive",
       "version": { "mode": "pinned-git-commit", "value": "616b106293ce00eda335743991c001e58e8f3db3" },
       "locator": "Type validation",
       "extract": {
         "kind": "heading",
-        "tokens": ["null", "boolean", "object", "array", "string", "integer", "number"],
+        "tokens": ["null", "boolean", "object", "array", "string", "integer", "number", "attribute", "text", "html", "query", "meta"],
         "tokenDiscovery": {
           "maximumTokens": 32,
           "regions": [
@@ -988,6 +988,13 @@
               "startPattern": "The `type` field MUST be one of the following:",
               "endPattern": "Note that the validity",
               "itemPattern": "- `([^`]+)`",
+              "itemCapture": 1
+            },
+            {
+              "id": "value-sources",
+              "startPattern": "The available `source` values are:",
+              "endPattern": "The `source` field is usually combined",
+              "itemPattern": "- `([a-z]+)` -",
               "itemCapture": 1
             }
           ]
@@ -1001,7 +1008,7 @@
       "title": "WordPress Core 7.2.0 Gutenberg revision manifest",
       "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
       "allowedHosts": ["raw.githubusercontent.com"],
-      "profiles": ["wordpress.core72-block-attributes"],
+      "profiles": ["wordpress.core72-block-attributes", "wordpress.core72-block-attribute-source"],
       "role": "compatibility",
       "completeness": "supplemental",
       "version": { "mode": "pinned-git-commit", "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e" },
@@ -1186,7 +1193,7 @@
       "title": "WordPress release archive",
       "url": "https://wordpress.org/download/releases/",
       "allowedHosts": ["wordpress.org"],
-      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core72-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes"],
+      "profiles": ["wordpress.core71-meta", "wordpress.core71-rest-schema", "wordpress.core72-rest-schema", "wordpress.core71-block-attributes", "wordpress.core71-block-attribute-source", "wordpress.core72-block-attributes", "wordpress.core72-block-attribute-source"],
       "role": "release-index",
       "completeness": "supplemental",
       "version": { "mode": "release-index" },

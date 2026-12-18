@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:4d09f58e7992fb635266c0a26ccb9a8c489ec19289ffe108cd01c98bbfabf675",
+  "catalogDigest": "sha256:76ae4d7d0faa53adf0d1537629e185a803007af48fa59b97b84742cfa089ed27",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -92,6 +92,11 @@
       "id": "wordpress.core71-rest-schema"
     },
     {
+      "digest": "sha256:2efb3f18e3c170cab08306c6f1347e8f552d1ff69028ccd2593b8b581b98dd5f",
+      "fieldCount": 5,
+      "id": "wordpress.core72-block-attribute-source"
+    },
+    {
       "digest": "sha256:338c39cbe1946d44cfafb9caa3d137affbd66e00ace47cd63400ea783e28ddde",
       "fieldCount": 7,
       "id": "wordpress.core72-block-attributes"
@@ -103,6 +108,6 @@
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:6eaa1bd9bb1726c76ea3f1209597ec4cc7ffcc53189cfed53052196578750f43",
-  "sourceManifestDigest": "sha256:4204f4867b7c5e693df991da864c15b8b9ee198dda3713e8c72a9d3d86d41bed"
+  "sourceLockDigest": "sha256:6f1c626239b5d9dab3ade0a5ffb84fed40534f8cc60d9820dcadb0f5450927c2",
+  "sourceManifestDigest": "sha256:9442c02da1014dbf89c7e5eff793111eae836ff1946488ec9850fcbe13b394be"
 }
