@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+overrides:
+  # GHSA-c6wh-w8c3-cv3g and GHSA-qxr8-q827-836c: sigstore 4.1.1 ->
+  # make-fetch-happen 15 -> cacache 20 still requires glob 13. Remove once
+  # sigstore resolves cacache >=21 (glob ^14.0.3), which needs
+  # Node >=24.15.0.
+  glob: '^14.0.6'

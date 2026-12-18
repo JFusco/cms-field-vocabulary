@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:b9dd409436347fea03a704c123fc68c60e5f44ad3435ebe7920aa4db1c007473",
+  "catalogDigest": "sha256:cdc5d6b975bea93002af610924b2c3a52ce7a62af7a8ac560e0fec6069fd6a5d",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -32,7 +32,7 @@
       "id": "optimizely-paas.cms13-model"
     },
     {
-      "digest": "sha256:ff08f591f80359a44171711eb8700631a5465e54747735871be5ee57ce5efbf2",
+      "digest": "sha256:c8521a792adbf9468d2bee643f1fff0863a46066512883b3b2e25186374a450a",
       "fieldCount": 14,
       "id": "optimizely-saas.cms-api-v1"
     },
@@ -52,7 +52,7 @@
       "id": "optimizely-saas.sdk-3-1"
     },
     {
-      "digest": "sha256:3261437c3bb5d427d916b08d0a7bb21d8a2a69e5c9720e01a23a088c1038e909",
+      "digest": "sha256:84788bf147e7ca656178b419847af1dbf0ffbc7ea75b61cc63b752ecbc08953b",
       "fieldCount": 38,
       "id": "sitecore-ai.authoring.current"
     },
@@ -90,9 +90,29 @@
       "digest": "sha256:a212c091ad45d1abe50153d7e6b4ecc0d0bcf138c2b82c63667f69bd0ff8d089",
       "fieldCount": 7,
       "id": "wordpress.core71-rest-schema"
+    },
+    {
+      "digest": "sha256:2efb3f18e3c170cab08306c6f1347e8f552d1ff69028ccd2593b8b581b98dd5f",
+      "fieldCount": 5,
+      "id": "wordpress.core72-block-attribute-source"
+    },
+    {
+      "digest": "sha256:338c39cbe1946d44cfafb9caa3d137affbd66e00ace47cd63400ea783e28ddde",
+      "fieldCount": 7,
+      "id": "wordpress.core72-block-attributes"
+    },
+    {
+      "digest": "sha256:63d4ce712109b290610a73bf1ab46e1f10a4bc7427d642f2e48003ba25519a59",
+      "fieldCount": 6,
+      "id": "wordpress.core72-meta"
+    },
+    {
+      "digest": "sha256:8d71021a274fd2e851fbc33f863d84dc97dee4f01eda2ff4669d764322747b50",
+      "fieldCount": 7,
+      "id": "wordpress.core72-rest-schema"
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:becad8a991ac7c338a940ab85852805ef702fe274bc0ae9a1c8d4c66e8c3dc26",
-  "sourceManifestDigest": "sha256:1e0a75042aa539388d529862a442872486baf18233d41da82b4b28cd2f152dc8"
+  "sourceLockDigest": "sha256:a55d34c5356a45caa998ca8c651f1721de7c706ab8a408cf3fccad71cdf40b57",
+  "sourceManifestDigest": "sha256:26392156a9f42d994bcece2f9e0e56bacdfe13426f9703619998dbaab09c9861"
 }

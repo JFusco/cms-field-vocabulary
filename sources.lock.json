@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-14T22:51:48.456Z",
+  "reviewedAt": "2026-12-18T16:05:59.198Z",
   "schemaVersion": 2,
   "sources": [
     {
@@ -2878,6 +2878,16 @@
             "label": "7.1",
             "mode": "pinned"
           }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
         }
       ],
       "completeness": "supplemental",
@@ -3001,12 +3011,98 @@
     {
       "applicability": [
         {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "exhaustive",
+      "extraction": {
+        "kind": "symbol",
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "endPattern": "\\.\\s+\\*\\s+@type\\s+[^$]+\\$label",
+              "id": "registered-meta-types",
+              "itemCapture": 1,
+              "itemPattern": "['\"]([^'\"]+)['\"]",
+              "startPattern": "\\$type\\s+The type of data associated with this meta key\\.\\s+\\*\\s+Valid values are\\s+"
+            }
+          ]
+        },
+        "tokens": [
+          "string",
+          "boolean",
+          "integer",
+          "number",
+          "array",
+          "object"
+        ]
+      },
+      "fragmentSha256": "7126524212b26e3b841297d961f748f6f4eef6fe8a5f867e7bef43ed63e4b27b",
+      "identities": [],
+      "locator": "register_meta() docblock > args > type > Valid values",
+      "normalizedSha256": "fcf1b146bb4edc87c5f1aa80c782023262e3c1d39c57e3a2651c3f3e1afe5d5d",
+      "observedAt": "2026-12-14T23:01:50.586Z",
+      "observedTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "number",
+        "object",
+        "string"
+      ],
+      "observedTokenSetSha256": "fbaddf677fdd84912b31624643411fd7517ace0b2ec62d3a4226ad343d7c67e2",
+      "rawSha256": "c6d454af81852a8bd3cacb76c4dc4ed4f84cc4307ae48978e4eeace228ffae62",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "number",
+        "object",
+        "string"
+      ],
+      "requiredTokenSetSha256": "fbaddf677fdd84912b31624643411fd7517ace0b2ec62d3a4226ad343d7c67e2",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T23:01:50.586Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.register-meta-core-7.2.0",
+      "sourceRole": "enumeration",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "register_meta() Core 7.2.0 docblock",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/src/wp-includes/meta.php",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
           "product": "WordPress Core REST API",
           "profileId": "wordpress.core71-rest-schema",
           "surface": "delivery",
           "transport": "WordPress REST JSON Schema type",
           "version": {
             "label": "7.1",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
             "mode": "pinned"
           }
         }
@@ -3137,6 +3233,85 @@
     {
       "applicability": [
         {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "exhaustive",
+      "extraction": {
+        "kind": "symbol",
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "endPattern": "\\);",
+              "id": "rest-schema-types",
+              "itemCapture": 1,
+              "itemPattern": "['\"]([^'\"]+)['\"]",
+              "startPattern": "\\$allowed_types\\s*=\\s*[^\\(]+\\("
+            }
+          ]
+        },
+        "tokens": [
+          "array",
+          "object",
+          "string",
+          "number",
+          "integer",
+          "boolean",
+          "null"
+        ]
+      },
+      "fragmentSha256": "110496056d3ea97903a39f18df901f8498041c081fd7f43af01cb88060461ffb",
+      "identities": [],
+      "locator": "rest_validate_value_from_schema() > $allowed_types",
+      "normalizedSha256": "5d374f9c4962b6c952d4196e23deafcc9d4b749405d2db2dee665c8017a9e8fc",
+      "observedAt": "2026-12-14T20:52:11.283Z",
+      "observedTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "null",
+        "number",
+        "object",
+        "string"
+      ],
+      "observedTokenSetSha256": "8ae4d01847be56fe826798d7f14957371a1a07bc4f03cf73669165e326ff255c",
+      "rawSha256": "76a7f1bf8975467dbc0d927f5e13913d99585f84269527210f9a473f420a27f5",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "null",
+        "number",
+        "object",
+        "string"
+      ],
+      "requiredTokenSetSha256": "8ae4d01847be56fe826798d7f14957371a1a07bc4f03cf73669165e326ff255c",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T20:52:11.283Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.rest-schema-core-7.2.0",
+      "sourceRole": "delivery",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "REST schema validation in Core 7.2.0",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/src/wp-includes/rest-api.php",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
           "product": "WordPress Block Editor",
           "profileId": "wordpress.core71-block-attributes",
           "surface": "storage",
@@ -3153,6 +3328,16 @@
           "transport": "block.json attributes[source]",
           "version": {
             "label": "WordPress Core 7.1",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attributes",
+          "surface": "storage",
+          "transport": "block.json attributes[type]",
+          "version": {
+            "label": "WordPress Core 7.2",
             "mode": "pinned"
           }
         }
@@ -3399,6 +3584,290 @@
       },
       "title": "WordPress Core 7.1.0 Gutenberg revision manifest",
       "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/daaca56d3d6a9a42a0c87f6eda766c33a77c1d05/package.json",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attributes",
+          "surface": "storage",
+          "transport": "block.json attributes[type]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attribute-source",
+          "surface": "storage",
+          "transport": "block.json attributes[source]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "exhaustive",
+      "extraction": {
+        "kind": "heading",
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "endPattern": "Note that the validity",
+              "id": "attribute-types",
+              "itemCapture": 1,
+              "itemPattern": "- `([^`]+)`",
+              "startPattern": "The `type` field MUST be one of the following:"
+            },
+            {
+              "endPattern": "The `source` field is usually combined",
+              "id": "value-sources",
+              "itemCapture": 1,
+              "itemPattern": "- `([a-z]+)` -",
+              "startPattern": "The available `source` values are:"
+            }
+          ]
+        },
+        "tokens": [
+          "null",
+          "boolean",
+          "object",
+          "array",
+          "string",
+          "integer",
+          "number",
+          "attribute",
+          "text",
+          "html",
+          "query",
+          "meta"
+        ]
+      },
+      "fragmentSha256": "83a47a2147566058286c6eeac2133e492853e6c92457de1889242c606f5724c5",
+      "identities": [],
+      "locator": "Type validation",
+      "normalizedSha256": "c42798e963e775a270e4298654c10324e4e29b84e909d21f81d92285192cf9fa",
+      "observedAt": "2026-12-18T16:05:58.975Z",
+      "observedTokens": [
+        "array",
+        "attribute",
+        "boolean",
+        "html",
+        "integer",
+        "meta",
+        "null",
+        "number",
+        "object",
+        "query",
+        "string",
+        "text"
+      ],
+      "observedTokenSetSha256": "2810a6b3b107ff0ee8ce6c796637d2aa7b017f095353710b4c2657de6deb9d7f",
+      "rawSha256": "2625f3e35a8a3b50ef0b64f83df8da62d303d4cb89fd63ec844d9f15b68cb4ec",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "array",
+        "attribute",
+        "boolean",
+        "html",
+        "integer",
+        "meta",
+        "null",
+        "number",
+        "object",
+        "query",
+        "string",
+        "text"
+      ],
+      "requiredTokenSetSha256": "2810a6b3b107ff0ee8ce6c796637d2aa7b017f095353710b4c2657de6deb9d7f",
+      "resolvedRevision": "616b106293ce00eda335743991c001e58e8f3db3",
+      "reviewedAt": "2026-12-18T16:05:58.975Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.block-attributes-gutenberg-616b106",
+      "sourceRole": "storage",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "616b106293ce00eda335743991c001e58e8f3db3"
+      },
+      "title": "Block attributes handbook bundled with Core 7.2.0",
+      "url": "https://raw.githubusercontent.com/WordPress/gutenberg/616b106293ce00eda335743991c001e58e8f3db3/docs/reference-guides/block-api/block-attributes.md",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attributes",
+          "surface": "storage",
+          "transport": "block.json attributes[type]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attribute-source",
+          "surface": "storage",
+          "transport": "block.json attributes[source]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "json-pointer",
+        "tokens": [
+          "7.2.0",
+          "616b106293ce00eda335743991c001e58e8f3db3"
+        ]
+      },
+      "fragmentSha256": "ceba3c3ca798cfa6ea9b941f494a2346fe608c99d031926a15c94929740757fb",
+      "identities": [],
+      "locator": "version and gutenberg.sha",
+      "normalizedSha256": "4058b7b7b9dd0bb04a44f0c4f6f2da6799c406ba3041fb466275885369e1db19",
+      "observedAt": "2026-12-14T21:03:03.288Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "128c2fdfe2f73f197052ed297d96e12275637b78d221e1ec533b5725408a9f80",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "616b106293ce00eda335743991c001e58e8f3db3",
+        "7.2.0"
+      ],
+      "requiredTokenSetSha256": "97bc45f2aeed9e133712b003ddb3b85ec927aa2f2619945f57afeb74bba2592c",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T21:03:03.288Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.core-7.2.0-gutenberg-manifest",
+      "sourceRole": "compatibility",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "WordPress Core 7.2.0 Gutenberg revision manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "json-pointer",
+        "tokens": [
+          "7.2.0"
+        ]
+      },
+      "fragmentSha256": "782bf9efe468d186ed81080a6d6ccb4a4dde999aa42586e54d1a74d2826059aa",
+      "identities": [],
+      "locator": "version",
+      "normalizedSha256": "4058b7b7b9dd0bb04a44f0c4f6f2da6799c406ba3041fb466275885369e1db19",
+      "observedAt": "2026-12-14T20:52:11.437Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "128c2fdfe2f73f197052ed297d96e12275637b78d221e1ec533b5725408a9f80",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "7.2.0"
+      ],
+      "requiredTokenSetSha256": "c866cf0629a46fd0d7ef411e25cc18b953dd962e3610919b1b1f38cc9785e293",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T20:52:11.437Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.core-7.2.0-package-manifest",
+      "sourceRole": "compatibility",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "WordPress Core 7.2.0 package manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "document",
+        "tokens": [
+          "WordPress 7.2"
+        ]
+      },
+      "fragmentSha256": "a21d9910583f4759814ee6c5f2780bc6f44e8b9f894c3713a15128aad4e8f8db",
+      "identities": [],
+      "locator": "WordPress 7.2 release page",
+      "normalizedSha256": "b486c488aa717c4ce021b30a0c64a6847a1e96437631efa12b23ef37a5a1b1a5",
+      "observedAt": "2026-12-14T20:52:11.438Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "37e8f6fbb5ae4d0b87e003e3bd0d253bde88e97d0a5555fb97bb0721b0a5d166",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "WordPress 7.2"
+      ],
+      "requiredTokenSetSha256": "1f9f0530914f0adb5f8c56ab29be99b05406072a4aee4e28beb9541d8637cc31",
+      "resolvedRevision": "7.2",
+      "reviewedAt": "2026-12-14T20:52:11.438Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.version-72",
+      "sourceRole": "compatibility",
+      "sourceVersion": {
+        "mode": "pinned-version",
+        "value": "7.2"
+      },
+      "title": "WordPress 7.2",
+      "url": "https://wordpress.org/documentation/wordpress-version/version-7-2/",
       "vendor": "WordPress"
     },
     {
@@ -4306,6 +4775,16 @@
           }
         },
         {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        },
+        {
           "product": "WordPress Block Editor",
           "profileId": "wordpress.core71-block-attributes",
           "surface": "storage",
@@ -4324,6 +4803,36 @@
             "label": "WordPress Core 7.1",
             "mode": "pinned"
           }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attributes",
+          "surface": "storage",
+          "transport": "block.json attributes[type]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attribute-source",
+          "surface": "storage",
+          "transport": "block.json attributes[source]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
         }
       ],
       "completeness": "supplemental",
@@ -4333,7 +4842,7 @@
         "identityPattern": "wordpress-([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\\.zip",
         "kind": "table"
       },
-      "fragmentSha256": "c123f427f3ff8c1fc6b900088b02d88dd55987e6b779c96c8e5000e333e981a4",
+      "fragmentSha256": "fa6fc64d038040b9317258666c88f3e2ddc9be2f869d753191af285451f8043b",
       "identities": [
         "1.0.2",
         "1.2.1",
@@ -4819,7 +5328,12 @@
         "4.7.33",
         "4.7.34",
         "4.7.35",
+        "4.7.36",
+        "4.7.37",
+        "4.7.38",
+        "4.7.39",
         "4.7.4",
+        "4.7.40",
         "4.7.5",
         "4.7.6",
         "4.7.7",
@@ -4850,6 +5364,11 @@
         "4.8.29",
         "4.8.3",
         "4.8.30",
+        "4.8.31",
+        "4.8.32",
+        "4.8.33",
+        "4.8.34",
+        "4.8.35",
         "4.8.4",
         "4.8.5",
         "4.8.6",
@@ -4882,6 +5401,11 @@
         "4.9.3",
         "4.9.30",
         "4.9.31",
+        "4.9.32",
+        "4.9.33",
+        "4.9.34",
+        "4.9.35",
+        "4.9.36",
         "4.9.4",
         "4.9.5",
         "4.9.6",
@@ -4909,7 +5433,12 @@
         "5.0.25",
         "5.0.26",
         "5.0.27",
+        "5.0.28",
+        "5.0.29",
         "5.0.3",
+        "5.0.30",
+        "5.0.31",
+        "5.0.32",
         "5.0.4",
         "5.0.6",
         "5.0.7",
@@ -4933,6 +5462,11 @@
         "5.1.22",
         "5.1.23",
         "5.1.24",
+        "5.1.25",
+        "5.1.26",
+        "5.1.27",
+        "5.1.28",
+        "5.1.29",
         "5.1.3",
         "5.1.4",
         "5.1.5",
@@ -4960,7 +5494,12 @@
         "5.2.24",
         "5.2.25",
         "5.2.26",
+        "5.2.27",
+        "5.2.28",
+        "5.2.29",
         "5.2.3",
+        "5.2.30",
+        "5.2.31",
         "5.2.4",
         "5.2.5",
         "5.2.6",
@@ -4984,6 +5523,11 @@
         "5.3.21",
         "5.3.22",
         "5.3.23",
+        "5.3.24",
+        "5.3.25",
+        "5.3.26",
+        "5.3.27",
+        "5.3.28",
         "5.3.3",
         "5.3.4",
         "5.3.5",
@@ -5006,6 +5550,11 @@
         "5.4.2",
         "5.4.20",
         "5.4.21",
+        "5.4.22",
+        "5.4.23",
+        "5.4.24",
+        "5.4.25",
+        "5.4.26",
         "5.4.3",
         "5.4.4",
         "5.4.5",
@@ -5027,6 +5576,11 @@
         "5.5.19",
         "5.5.2",
         "5.5.20",
+        "5.5.21",
+        "5.5.22",
+        "5.5.23",
+        "5.5.24",
+        "5.5.25",
         "5.5.3",
         "5.5.4",
         "5.5.5",
@@ -5047,6 +5601,11 @@
         "5.6.18",
         "5.6.19",
         "5.6.2",
+        "5.6.20",
+        "5.6.21",
+        "5.6.22",
+        "5.6.23",
+        "5.6.24",
         "5.6.3",
         "5.6.4",
         "5.6.5",
@@ -5064,7 +5623,12 @@
         "5.7.15",
         "5.7.16",
         "5.7.17",
+        "5.7.18",
+        "5.7.19",
         "5.7.2",
+        "5.7.20",
+        "5.7.21",
+        "5.7.22",
         "5.7.3",
         "5.7.4",
         "5.7.5",
@@ -5080,7 +5644,12 @@
         "5.8.13",
         "5.8.14",
         "5.8.15",
+        "5.8.16",
+        "5.8.17",
+        "5.8.18",
+        "5.8.19",
         "5.8.2",
+        "5.8.20",
         "5.8.3",
         "5.8.4",
         "5.8.5",
@@ -5097,7 +5666,12 @@
         "5.9.14",
         "5.9.15",
         "5.9.16",
+        "5.9.17",
+        "5.9.18",
+        "5.9.19",
         "5.9.2",
+        "5.9.20",
+        "5.9.21",
         "5.9.3",
         "5.9.4",
         "5.9.5",
@@ -5112,6 +5686,11 @@
         "6.0.12",
         "6.0.13",
         "6.0.14",
+        "6.0.15",
+        "6.0.16",
+        "6.0.17",
+        "6.0.18",
+        "6.0.19",
         "6.0.2",
         "6.0.3",
         "6.0.4",
@@ -5125,6 +5704,11 @@
         "6.1.10",
         "6.1.11",
         "6.1.12",
+        "6.1.13",
+        "6.1.14",
+        "6.1.15",
+        "6.1.16",
+        "6.1.17",
         "6.1.2",
         "6.1.3",
         "6.1.4",
@@ -5137,6 +5721,11 @@
         "6.2.1",
         "6.2.10",
         "6.2.11",
+        "6.2.12",
+        "6.2.13",
+        "6.2.14",
+        "6.2.15",
+        "6.2.16",
         "6.2.2",
         "6.2.3",
         "6.2.4",
@@ -5148,6 +5737,11 @@
         "6.3",
         "6.3.1",
         "6.3.10",
+        "6.3.11",
+        "6.3.12",
+        "6.3.13",
+        "6.3.14",
+        "6.3.15",
         "6.3.2",
         "6.3.3",
         "6.3.4",
@@ -5159,6 +5753,11 @@
         "6.4",
         "6.4.1",
         "6.4.10",
+        "6.4.11",
+        "6.4.12",
+        "6.4.13",
+        "6.4.14",
+        "6.4.15",
         "6.4.2",
         "6.4.3",
         "6.4.4",
@@ -5169,6 +5768,11 @@
         "6.4.9",
         "6.5",
         "6.5.10",
+        "6.5.11",
+        "6.5.12",
+        "6.5.13",
+        "6.5.14",
+        "6.5.15",
         "6.5.2",
         "6.5.3",
         "6.5.4",
@@ -5179,22 +5783,36 @@
         "6.5.9",
         "6.6",
         "6.6.1",
+        "6.6.10",
+        "6.6.11",
+        "6.6.12",
         "6.6.2",
         "6.6.3",
         "6.6.4",
         "6.6.5",
         "6.6.6",
         "6.6.7",
+        "6.6.8",
+        "6.6.9",
         "6.7",
         "6.7.1",
+        "6.7.10",
+        "6.7.11",
+        "6.7.12",
         "6.7.2",
         "6.7.3",
         "6.7.4",
         "6.7.5",
         "6.7.6",
         "6.7.7",
+        "6.7.8",
+        "6.7.9",
         "6.8",
         "6.8.1",
+        "6.8.10",
+        "6.8.11",
+        "6.8.12",
+        "6.8.13",
         "6.8.2",
         "6.8.3",
         "6.8.4",
@@ -5202,31 +5820,48 @@
         "6.8.6",
         "6.8.7",
         "6.8.8",
+        "6.8.9",
         "6.9",
         "6.9.1",
+        "6.9.10",
+        "6.9.11",
+        "6.9.12",
         "6.9.2",
         "6.9.3",
         "6.9.4",
         "6.9.5",
         "6.9.6",
         "6.9.7",
+        "6.9.8",
+        "6.9.9",
         "7.0",
         "7.0.1",
         "7.0.2",
         "7.0.3",
         "7.0.4",
-        "7.1"
+        "7.0.5",
+        "7.0.6",
+        "7.0.7",
+        "7.0.8",
+        "7.0.9",
+        "7.1",
+        "7.1.1",
+        "7.1.2",
+        "7.1.3",
+        "7.1.4",
+        "7.1.5",
+        "7.2"
       ],
       "locator": "Stable Core release downloads",
-      "normalizedSha256": "afc3f344e7177b3d4184ea06494f8d8833a577696e5293925aa524018c2a8877",
-      "observedAt": "2026-09-02T11:11:43.235Z",
+      "normalizedSha256": "fd49de49c731a345cc4867dc3fa4443f6e9468f51044da31ea17305064436684",
+      "observedAt": "2026-12-14T21:29:27.375Z",
       "observedTokens": null,
       "observedTokenSetSha256": null,
-      "rawSha256": "cc3dd9490cdba9548c65f78c553bc51a9575fdb647c63f4349e6299622828b2d",
+      "rawSha256": "f1a7f5ece8ac4bb03e3f25b00b9eb05028b4ea405b06521fc382003aab1fff4f",
       "replacementHistory": [],
       "requiredTokens": [],
       "requiredTokenSetSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "reviewedAt": "2026-09-02T11:11:43.235Z",
+      "reviewedAt": "2026-12-14T21:29:27.375Z",
       "reviewer": "wordpress",
       "reviewStatus": "reviewed",
       "sourceId": "wordpress.core-release-index",
@@ -5261,6 +5896,16 @@
           }
         },
         {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        },
+        {
           "product": "WordPress Block Editor",
           "profileId": "wordpress.core71-block-attributes",
           "surface": "storage",
@@ -5277,6 +5922,26 @@
           "transport": "block.json attributes[source]",
           "version": {
             "label": "WordPress Core 7.1",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Block Editor",
+          "profileId": "wordpress.core72-block-attributes",
+          "surface": "storage",
+          "transport": "block.json attributes[type]",
+          "version": {
+            "label": "WordPress Core 7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
             "mode": "pinned"
           }
         }

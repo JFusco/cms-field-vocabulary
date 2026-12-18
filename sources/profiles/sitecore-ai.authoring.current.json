@@ -82,8 +82,8 @@
       "nativeToken": "Date",
       "valueShape": null,
       "typicalUse": "Date values.",
-      "editorBehavior": "Date input.",
-      "storageShape": null,
+      "editorBehavior": "Date input. Values are displayed in the server timezone, consistent with Content Editor; Page builder tooltips and an expandable Details accordion show the local, server, and UTC times and indicate when the server timezone differs from UTC.",
+      "storageShape": "Stored in UTC.",
       "deliveryShape": null,
       "renderingOperations": [],
       "claimEvidence": {
@@ -97,6 +97,16 @@
           {
             "sourceId": "sitecore-ai.field-types",
             "locator": "Data template field types and linked category pages"
+          },
+          {
+            "sourceId": "sitecore-ai.simple-field-types",
+            "locator": "Simple field types > Date and Datetime"
+          }
+        ],
+        "storageShape": [
+          {
+            "sourceId": "sitecore-ai.simple-field-types",
+            "locator": "Simple field types > Date and Datetime"
           }
         ]
       }
@@ -105,8 +115,8 @@
       "nativeToken": "Datetime",
       "valueShape": null,
       "typicalUse": "Date and time values.",
-      "editorBehavior": "Date-time input.",
-      "storageShape": null,
+      "editorBehavior": "Date-time input. Values are displayed in the server timezone, consistent with Content Editor; Page builder tooltips and an expandable Details accordion show the local, server, and UTC times and indicate when the server timezone differs from UTC.",
+      "storageShape": "Stored in UTC.",
       "deliveryShape": null,
       "renderingOperations": [],
       "claimEvidence": {
@@ -120,6 +130,16 @@
           {
             "sourceId": "sitecore-ai.field-types",
             "locator": "Data template field types and linked category pages"
+          },
+          {
+            "sourceId": "sitecore-ai.simple-field-types",
+            "locator": "Simple field types > Date and Datetime"
+          }
+        ],
+        "storageShape": [
+          {
+            "sourceId": "sitecore-ai.simple-field-types",
+            "locator": "Simple field types > Date and Datetime"
           }
         ]
       }

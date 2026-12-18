@@ -1,3 +1,271 @@
+# Release 1.18.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 meta profile (`e9a8286`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- Merge commit '49a7415e2caea6c5090d547e258645e0c8e4b183' into codex/298-add-wordpress-7-2-metadata-profile (`409ec17`)
+
+# Release 1.17.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 block attribute profile (`b24cf34`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into 7.2 type branch (`0471e83`)
+- **merge:** merge main into 7.2 block attribute branch (`a71003f`)
+
+# Release 1.16.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **wordpress:** add Core 7.2 block source profile (`75cb304`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into WordPress branch (`1b4b440`)
+- **merge:** integrate main into WordPress branch (`be00e25`)
+
+# Release 1.15.6
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** override glob to 14.0.6 (`c4839a9`)
+
+# Release 1.15.5
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** override glob to 14.0.6 (`278e411`)
+
+# Release 1.15.4
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** honor fractional attestation deadlines (`6ff2e61`)
+
+## Other changes
+
+- None.
+
+# Release 1.15.3
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** wait for npm provenance (`b78ff66`)
+
+## Other changes
+
+- None.
+
+# Release 1.15.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** verify the queued successor (`8489982`)
+
+## Other changes
+
+- None.
+
+# Release 1.15.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** coordinate npm and automated merges (`93c311b`)
+
+## Other changes
+
+- **merge:** reconcile the updated wiki graph (`4f02e68`)
+- **release:** exercise pending writers on Actions (`0b7d1c0`)
+
+# Release 1.15.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 REST schema profile (`ef2a1b4`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** merge main into WordPress 7.2 branch (`c20b348`)
+
+# Release 1.14.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** document SitecoreAI date timezones (`ab7b3bb`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
+# Release 1.13.0
+
+## Summary
+
+This release contains 0 breaking changes, 2 features, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **docs:** render storage shape on platform pages (`f853adb`)
+- **optimizely:** document SaaS December fixes (`8124f39`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.12.8
 
 ## Summary
