@@ -100,9 +100,9 @@ test('platform documentation renders the qualification and evidence for both tex
     const row = lines.find((line) => line.startsWith(`| \`${nativeToken}\` |`));
     assert.ok(row, nativeToken);
     const cells = row.slice(1, -1).split(/(?<!\\)\|/).map((cell) => cell.trim());
-    assert.equal(cells.length, 7);
+    assert.equal(cells.length, 8);
     assert.equal(cells[3], `${input} ${QUALIFICATION}`);
-    assert.ok(cells[6].includes(`${SOURCE_ID} — ${LOCATOR}`), nativeToken);
+    assert.ok(cells[7].includes(`${SOURCE_ID} — ${LOCATOR}`), nativeToken);
   }
   const richText = lines.find((line) => line.startsWith('| `Rich Text` |'));
   assert.ok(richText);
