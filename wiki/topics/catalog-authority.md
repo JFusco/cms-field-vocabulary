@@ -18,6 +18,7 @@ The catalog is an official-source-backed record of CMS field identities and sema
 - Official identity and value-shape claims cannot be replaced by consumer policy.
 - Editor labels, storage tokens, SDK values, and delivery mappings remain separate profiles even when they look similar.
 - WordPress Core is split into meta, REST schema, block attribute type, and block attribute source surfaces; plugin vocabularies are extensions.
+- WordPress Core 7.2 has its own pinned REST schema profile. It has the same seven `rest_validate_value_from_schema()` types as 7.1 and cites Core 7.2.0 evidence. The 7.1 REST, meta and block attribute profiles and the consumer routes are unchanged.
 - WordPress Core 7.2 `register_meta` types have their own pinned `wordpress.core72-meta` profile with the same six native tokens. The Core 7.1 profiles, their source locks and every consumer route remain on 7.1.
 - Optimizely CMS 13 admin labels and .NET model types are separate profiles, and Sitecore authoring tokens are isolated from Content SDK and Headless Services delivery contracts.
 - Optimizely CMS SDK 3.0.0 has its own pinned profile. Its default rich-text payload and required content-relationship constraints differ from the retained SDK 2.2.0 profile; consumer routes remain on 2.2.0 until a separate migration decision.

@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:ccd1581575f54e6a33008cac07b924abe30536d9a45df4e875229309980355ec",
+  "catalogDigest": "sha256:f54716264cd32317e75d1ce2bf2617e7b9cc00a882b4c69abdcbd2b8ff6feb7e",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -32,7 +32,7 @@
       "id": "optimizely-paas.cms13-model"
     },
     {
-      "digest": "sha256:ff08f591f80359a44171711eb8700631a5465e54747735871be5ee57ce5efbf2",
+      "digest": "sha256:c8521a792adbf9468d2bee643f1fff0863a46066512883b3b2e25186374a450a",
       "fieldCount": 14,
       "id": "optimizely-saas.cms-api-v1"
     },
@@ -52,7 +52,7 @@
       "id": "optimizely-saas.sdk-3-1"
     },
     {
-      "digest": "sha256:5913d3b4518498dd4eaabb19bf6ac92226781856801f8d8ce254fce8e67eec04",
+      "digest": "sha256:f18478bbff8320f30bf44e93c5986cf441bd6d273ba6943f426e4b8af2b89004",
       "fieldCount": 38,
       "id": "sitecore-ai.authoring.current"
     },
@@ -95,9 +95,14 @@
       "digest": "sha256:63d4ce712109b290610a73bf1ab46e1f10a4bc7427d642f2e48003ba25519a59",
       "fieldCount": 6,
       "id": "wordpress.core72-meta"
+    },
+    {
+      "digest": "sha256:8d71021a274fd2e851fbc33f863d84dc97dee4f01eda2ff4669d764322747b50",
+      "fieldCount": 7,
+      "id": "wordpress.core72-rest-schema"
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:97df68d93027064a4661d53af21de6eeb5d87a27b44fdf68fb9bb02821a070b9",
-  "sourceManifestDigest": "sha256:c1a513691c67b7e7acbc35a915586d85d45a8949299a0fa840f5d6ba75a5ee0a"
+  "sourceLockDigest": "sha256:1fc61020cdff43ea5701e04cffec8baea4de4656161af60cce6b3bcf272faf8a",
+  "sourceManifestDigest": "sha256:8f94d474d20e8e2ce275cdc20f54a9493c4c09507fb4a25b7a0c5ee550864c73"
 }

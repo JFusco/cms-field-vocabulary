@@ -102,39 +102,19 @@
     ],
     "1": [
       "ref_node_crypto",
-      "ref_node_string_decoder",
-      "scripts_wiki_apply_plan_audit",
-      "scripts_wiki_apply_plan_audit_fs",
-      "scripts_wiki_apply_plan_audit_main",
-      "scripts_wiki_apply_plan_audit_parse",
-      "scripts_wiki_apply_plan_audit_path",
-      "scripts_wiki_archive_plan",
-      "scripts_wiki_archive_plan_archive",
-      "scripts_wiki_archive_plan_cell",
-      "scripts_wiki_archive_plan_ensureindex",
-      "scripts_wiki_archive_plan_fromargs",
-      "scripts_wiki_archive_plan_fs",
-      "scripts_wiki_archive_plan_label",
-      "scripts_wiki_archive_plan_main",
-      "scripts_wiki_archive_plan_parse",
-      "scripts_wiki_archive_plan_path",
-      "scripts_wiki_archive_plan_statuses",
-      "scripts_wiki_archive_plan_stringlist",
-      "scripts_wiki_archive_plan_validatearchiveinput",
-      "scripts_wiki_archive_plan_validdate",
       "scripts_wiki_build_graph",
       "scripts_wiki_build_graph_connections",
       "scripts_wiki_build_graph_fs",
       "scripts_wiki_build_graph_main",
       "scripts_wiki_build_graph_path",
-      "scripts_wiki_discover_plans",
-      "scripts_wiki_discover_plans_fs",
-      "scripts_wiki_discover_plans_main",
-      "scripts_wiki_discover_plans_parse",
-      "scripts_wiki_discover_plans_path",
+      "scripts_wiki_check",
+      "scripts_wiki_check_fs",
+      "scripts_wiki_check_main",
+      "scripts_wiki_check_path",
+      "scripts_wiki_check_spawnsync",
       "scripts_wiki_lib_common",
+      "scripts_wiki_lib_common_atomicwrite",
       "scripts_wiki_lib_common_crypto",
-      "scripts_wiki_lib_common_digest",
       "scripts_wiki_lib_common_ensureinside",
       "scripts_wiki_lib_common_execfilesync",
       "scripts_wiki_lib_common_fs",
@@ -146,56 +126,6 @@
       "scripts_wiki_lib_common_substantive",
       "scripts_wiki_lib_common_walk",
       "scripts_wiki_lib_common_wikipath",
-      "scripts_wiki_lib_frontmatter_titlefrombody",
-      "scripts_wiki_lib_plans",
-      "scripts_wiki_lib_plans_association",
-      "scripts_wiki_lib_plans_auditeddigests",
-      "scripts_wiki_lib_plans_candidate",
-      "scripts_wiki_lib_plans_cleancursor",
-      "scripts_wiki_lib_plans_collapsebytitle",
-      "scripts_wiki_lib_plans_discover",
-      "scripts_wiki_lib_plans_frommarkdown",
-      "scripts_wiki_lib_plans_fs",
-      "scripts_wiki_lib_plans_githistoryplans",
-      "scripts_wiki_lib_plans_latestsourcems",
-      "scripts_wiki_lib_plans_lines",
-      "scripts_wiki_lib_plans_normalizetitle",
-      "scripts_wiki_lib_plans_os",
-      "scripts_wiki_lib_plans_path",
-      "scripts_wiki_lib_plans_plantitle",
-      "scripts_wiki_lib_plans_proposedplans",
-      "scripts_wiki_lib_plans_sourcetimestamp",
-      "scripts_wiki_lib_plans_stringdecoder",
-      "scripts_wiki_lib_wiki_graph",
-      "scripts_wiki_lib_wiki_graph_collect",
-      "scripts_wiki_lib_wiki_graph_collect_add",
-      "scripts_wiki_lib_wiki_graph_frontmattertarget",
-      "scripts_wiki_lib_wiki_graph_fs",
-      "scripts_wiki_lib_wiki_graph_graphrepository",
-      "scripts_wiki_lib_wiki_graph_kind",
-      "scripts_wiki_lib_wiki_graph_normalizewikiroot",
-      "scripts_wiki_lib_wiki_graph_path",
-      "scripts_wiki_lib_wiki_graph_resolvewikilink",
-      "scripts_wiki_lib_wiki_graph_scanforsymlinks",
-      "scripts_wiki_navigate",
-      "scripts_wiki_navigate_main",
-      "scripts_wiki_navigate_parseargs",
-      "scripts_wiki_navigate_usage",
-      "scripts_wiki_pre_commit",
-      "scripts_wiki_pre_commit_main",
-      "scripts_wiki_pre_commit_path",
-      "scripts_wiki_pre_commit_spawnsync",
-      "scripts_wiki_routing_formatbytes",
-      "scripts_wiki_routing_formatroute"
-    ],
-    "2": [
-      "scripts_wiki_check",
-      "scripts_wiki_check_fs",
-      "scripts_wiki_check_main",
-      "scripts_wiki_check_path",
-      "scripts_wiki_check_spawnsync",
-      "scripts_wiki_lib_common_atomicwrite",
-      "scripts_wiki_lib_common_slugify",
       "scripts_wiki_lib_frontmatter",
       "scripts_wiki_lib_frontmatter_fieldspan",
       "scripts_wiki_lib_frontmatter_frontmatterproblems",
@@ -216,6 +146,21 @@
       "scripts_wiki_lib_github_refs_parsegithubquery",
       "scripts_wiki_lib_github_refs_ref",
       "scripts_wiki_lib_github_refs_withoutfencedcode",
+      "scripts_wiki_lib_wiki_graph",
+      "scripts_wiki_lib_wiki_graph_collect",
+      "scripts_wiki_lib_wiki_graph_collect_add",
+      "scripts_wiki_lib_wiki_graph_frontmattertarget",
+      "scripts_wiki_lib_wiki_graph_fs",
+      "scripts_wiki_lib_wiki_graph_graphrepository",
+      "scripts_wiki_lib_wiki_graph_kind",
+      "scripts_wiki_lib_wiki_graph_normalizewikiroot",
+      "scripts_wiki_lib_wiki_graph_path",
+      "scripts_wiki_lib_wiki_graph_resolvewikilink",
+      "scripts_wiki_lib_wiki_graph_scanforsymlinks",
+      "scripts_wiki_navigate",
+      "scripts_wiki_navigate_main",
+      "scripts_wiki_navigate_parseargs",
+      "scripts_wiki_navigate_usage",
       "scripts_wiki_on_merge_sync",
       "scripts_wiki_on_merge_sync_file_statuses",
       "scripts_wiki_on_merge_sync_fs",
@@ -243,12 +188,96 @@
       "scripts_wiki_refresh_issue_state_path",
       "scripts_wiki_refresh_issue_state_refresh",
       "scripts_wiki_refresh_issue_state_setissuestate",
-      "scripts_wiki_routing_loadpolicy"
+      "scripts_wiki_routing_loadpolicy",
+      "scripts_wiki_routing_policyproblems"
+    ],
+    "2": [
+      "ref_dist_index_js",
+      "ref_node_fs",
+      "scripts_check_context_budget",
+      "scripts_check_context_budget_budget",
+      "scripts_check_context_budget_budgetpath",
+      "scripts_check_context_budget_configurednames",
+      "scripts_check_context_budget_errors",
+      "scripts_check_context_budget_estimatetokens",
+      "scripts_check_context_budget_fixturenames",
+      "scripts_check_context_budget_fixtures",
+      "scripts_check_context_budget_observed",
+      "scripts_check_context_budget_root",
+      "scripts_check_context_budget_update",
+      "scripts_is_pin_courier_pr",
+      "scripts_is_pin_courier_pr_fs",
+      "scripts_is_pin_courier_pr_ispincourierpr",
+      "scripts_notify_pin_courier",
+      "scripts_notify_pin_courier_execfilesync",
+      "scripts_notify_pin_courier_fs",
+      "scripts_notify_pin_courier_releasepayload",
+      "scripts_registry_readiness",
+      "scripts_registry_readiness_fs",
+      "scripts_registry_readiness_main",
+      "scripts_registry_readiness_waitforregistry",
+      "scripts_release_notification_summary",
+      "scripts_release_notification_summary_execfilesync",
+      "scripts_release_notification_summary_fs",
+      "scripts_release_notification_summary_name_version",
+      "scripts_release_notification_summary_revision",
+      "scripts_validate_pr_body",
+      "scripts_validate_pr_body_fs",
+      "scripts_validate_pr_body_main",
+      "scripts_validate_pr_body_readabletext",
+      "scripts_validate_pr_body_required_checks",
+      "scripts_validate_pr_body_required_sections",
+      "scripts_validate_pr_body_sections",
+      "scripts_validate_pr_body_validatepullrequestbody",
+      "scripts_validate_pr_body_withoutcomments",
+      "scripts_validate_staged_json"
     ],
     "3": [
+      "scripts_wiki_apply_plan_audit",
+      "scripts_wiki_apply_plan_audit_fs",
+      "scripts_wiki_apply_plan_audit_main",
+      "scripts_wiki_apply_plan_audit_parse",
+      "scripts_wiki_apply_plan_audit_path",
+      "scripts_wiki_archive_plan",
+      "scripts_wiki_archive_plan_archive",
+      "scripts_wiki_archive_plan_cell",
+      "scripts_wiki_archive_plan_ensureindex",
+      "scripts_wiki_archive_plan_fromargs",
+      "scripts_wiki_archive_plan_fs",
+      "scripts_wiki_archive_plan_label",
+      "scripts_wiki_archive_plan_main",
+      "scripts_wiki_archive_plan_parse",
+      "scripts_wiki_archive_plan_path",
+      "scripts_wiki_archive_plan_statuses",
+      "scripts_wiki_archive_plan_stringlist",
+      "scripts_wiki_archive_plan_validatearchiveinput",
+      "scripts_wiki_archive_plan_validdate",
+      "scripts_wiki_lib_common_digest",
+      "scripts_wiki_lib_common_slugify",
+      "scripts_wiki_lib_common_today",
+      "scripts_wiki_lib_dates",
+      "scripts_wiki_lib_dates_datefromplanbasename",
+      "scripts_wiki_lib_dates_datefromsessionpath",
+      "scripts_wiki_lib_dates_evidencedates",
+      "scripts_wiki_lib_dates_filemtimedate",
+      "scripts_wiki_lib_dates_fs",
+      "scripts_wiki_lib_dates_gitcommitdate",
+      "scripts_wiki_lib_dates_inferplandate",
+      "scripts_wiki_lib_dates_isodatefromms",
+      "scripts_wiki_lib_dates_path",
+      "scripts_wiki_lib_dates_sourcepathdates",
+      "scripts_wiki_lib_dates_validdate",
+      "scripts_wiki_lib_frontmatter_titlefrombody",
+      "scripts_wiki_lib_plans_cleancursor"
+    ],
+    "4": [
       "ref_node_child_process",
-      "ref_node_fs",
-      "ref_node_timers",
+      "scripts_check_release_commit",
+      "scripts_check_release_commit_git",
+      "scripts_check_release_commit_readreleasecommits",
+      "scripts_check_release_commit_spawnsync",
+      "scripts_check_release_commit_validatereleasecommit",
+      "scripts_check_release_commit_validatereleasecommits",
       "scripts_graphify_map_files",
       "scripts_graphify_map_files_changedpaths",
       "scripts_graphify_map_files_execfilesync",
@@ -276,26 +305,43 @@
       "scripts_graphify_refresh_pr_title",
       "scripts_graphify_refresh_rebuildmap",
       "scripts_graphify_refresh_refresh",
-      "scripts_graphify_refresh_refreshneeded",
-      "scripts_is_pin_courier_pr",
-      "scripts_is_pin_courier_pr_fs",
-      "scripts_is_pin_courier_pr_ispincourierpr",
-      "scripts_notify_pin_courier",
-      "scripts_notify_pin_courier_execfilesync",
-      "scripts_notify_pin_courier_fs",
-      "scripts_notify_pin_courier_releasepayload",
-      "scripts_registry_readiness",
-      "scripts_registry_readiness_fs",
-      "scripts_registry_readiness_main",
-      "scripts_registry_readiness_waitforregistry",
-      "scripts_release_notification_summary",
-      "scripts_release_notification_summary_execfilesync",
-      "scripts_release_notification_summary_fs",
-      "scripts_release_notification_summary_name_version",
-      "scripts_release_notification_summary_revision",
-      "scripts_validate_staged_json"
+      "scripts_graphify_refresh_refreshneeded"
     ],
-    "4": [
+    "5": [
+      "ref_node_timers",
+      "scripts_wiki_merge_wiki_sync",
+      "scripts_wiki_merge_wiki_sync_absentchecks",
+      "scripts_wiki_merge_wiki_sync_actions_bot",
+      "scripts_wiki_merge_wiki_sync_actionscommits",
+      "scripts_wiki_merge_wiki_sync_checkstate",
+      "scripts_wiki_merge_wiki_sync_defaultgh",
+      "scripts_wiki_merge_wiki_sync_execfilesync",
+      "scripts_wiki_merge_wiki_sync_failed",
+      "scripts_wiki_merge_wiki_sync_failing",
+      "scripts_wiki_merge_wiki_sync_haswikiidentity",
+      "scripts_wiki_merge_wiki_sync_isid",
+      "scripts_wiki_merge_wiki_sync_maintenance",
+      "scripts_wiki_merge_wiki_sync_mergewikisync",
+      "scripts_wiki_merge_wiki_sync_mergewikisync_replay",
+      "scripts_wiki_merge_wiki_sync_mergewikisync_settle",
+      "scripts_wiki_merge_wiki_sync_mergewikisync_settle_replayconflict",
+      "scripts_wiki_merge_wiki_sync_mergewikisync_waitforpoll",
+      "scripts_wiki_merge_wiki_sync_named",
+      "scripts_wiki_merge_wiki_sync_oneline",
+      "scripts_wiki_merge_wiki_sync_passing",
+      "scripts_wiki_merge_wiki_sync_replaymarker",
+      "scripts_wiki_merge_wiki_sync_requiredchecks",
+      "scripts_wiki_merge_wiki_sync_rollupentry",
+      "scripts_wiki_merge_wiki_sync_runstate",
+      "scripts_wiki_merge_wiki_sync_safepath",
+      "scripts_wiki_merge_wiki_sync_samepr",
+      "scripts_wiki_merge_wiki_sync_settimeout_delay",
+      "scripts_wiki_merge_wiki_sync_titled",
+      "scripts_wiki_merge_wiki_sync_wikifiles",
+      "scripts_wiki_merge_wiki_sync_wikipath",
+      "scripts_wiki_merge_wiki_sync_wikisource"
+    ],
+    "6": [
       "scripts_wiki_audit_plan_candidates",
       "scripts_wiki_audit_plan_candidates_audit",
       "scripts_wiki_audit_plan_candidates_branchissuenumbers",
@@ -327,22 +373,9 @@
       "scripts_wiki_audit_plan_candidates_sessionkey",
       "scripts_wiki_audit_plan_candidates_titleoverlap",
       "scripts_wiki_audit_plan_candidates_words",
-      "scripts_wiki_lib_common_git",
-      "scripts_wiki_lib_common_today",
-      "scripts_wiki_lib_dates",
-      "scripts_wiki_lib_dates_datefromplanbasename",
-      "scripts_wiki_lib_dates_datefromsessionpath",
-      "scripts_wiki_lib_dates_evidencedates",
-      "scripts_wiki_lib_dates_filemtimedate",
-      "scripts_wiki_lib_dates_fs",
-      "scripts_wiki_lib_dates_gitcommitdate",
-      "scripts_wiki_lib_dates_inferplandate",
-      "scripts_wiki_lib_dates_isodatefromms",
-      "scripts_wiki_lib_dates_path",
-      "scripts_wiki_lib_dates_sourcepathdates",
-      "scripts_wiki_lib_dates_validdate"
+      "scripts_wiki_lib_common_git"
     ],
-    "5": [
+    "7": [
       "ref_node_path",
       "scripts_build_catalog",
       "scripts_build_catalog_catalogjson",
@@ -373,7 +406,37 @@
       "scripts_lib_catalog_textclaim",
       "scripts_lib_catalog_uniqueevidence"
     ],
-    "6": [
+    "8": [
+      "ref_node_string_decoder",
+      "scripts_wiki_discover_plans",
+      "scripts_wiki_discover_plans_fs",
+      "scripts_wiki_discover_plans_main",
+      "scripts_wiki_discover_plans_parse",
+      "scripts_wiki_discover_plans_path",
+      "scripts_wiki_lib_plans",
+      "scripts_wiki_lib_plans_association",
+      "scripts_wiki_lib_plans_auditeddigests",
+      "scripts_wiki_lib_plans_candidate",
+      "scripts_wiki_lib_plans_collapsebytitle",
+      "scripts_wiki_lib_plans_discover",
+      "scripts_wiki_lib_plans_frommarkdown",
+      "scripts_wiki_lib_plans_fs",
+      "scripts_wiki_lib_plans_githistoryplans",
+      "scripts_wiki_lib_plans_latestsourcems",
+      "scripts_wiki_lib_plans_lines",
+      "scripts_wiki_lib_plans_normalizetitle",
+      "scripts_wiki_lib_plans_os",
+      "scripts_wiki_lib_plans_path",
+      "scripts_wiki_lib_plans_plantitle",
+      "scripts_wiki_lib_plans_proposedplans",
+      "scripts_wiki_lib_plans_sourcetimestamp",
+      "scripts_wiki_lib_plans_stringdecoder",
+      "scripts_wiki_pre_commit",
+      "scripts_wiki_pre_commit_main",
+      "scripts_wiki_pre_commit_path",
+      "scripts_wiki_pre_commit_spawnsync"
+    ],
+    "9": [
       "ref_ajv",
       "scripts_lib_evidence",
       "scripts_lib_evidence_buildevidencelocatorindex",
@@ -402,7 +465,7 @@
       "scripts_validate_sourceids",
       "scripts_validate_sourceprofilesbyid"
     ],
-    "7": [
+    "10": [
       "scripts_source_scan",
       "scripts_source_scan_alloccurrences",
       "scripts_source_scan_argument",
@@ -431,7 +494,7 @@
       "scripts_source_scan_validateitemtextconfiguration",
       "scripts_source_scan_validatetokendiscoveryconfiguration"
     ],
-    "8": [
+    "11": [
       "scripts_wiki_graph_viewer_viewer",
       "scripts_wiki_graph_viewer_viewer_addmetalink",
       "scripts_wiki_graph_viewer_viewer_addmetarow",
@@ -459,7 +522,7 @@
       "scripts_wiki_graph_viewer_viewer_toggletype",
       "scripts_wiki_graph_viewer_viewer_wirecontrols"
     ],
-    "9": [
+    "12": [
       "ref_node_assert",
       "ref_node_os",
       "scripts_verify_packed_consumer",
@@ -486,20 +549,21 @@
       "scripts_wiki_reconcile_merges_reconcilepulls",
       "scripts_wiki_reconcile_merges_selectmergedpulls"
     ],
-    "10": [
+    "13": [
       "scripts_wiki_routing",
       "scripts_wiki_routing_adjacency",
       "scripts_wiki_routing_edgecost",
       "scripts_wiki_routing_edgekey",
       "scripts_wiki_routing_edgetype",
       "scripts_wiki_routing_evidence_type_priority",
+      "scripts_wiki_routing_formatbytes",
       "scripts_wiki_routing_formatgithubref",
+      "scripts_wiki_routing_formatroute",
       "scripts_wiki_routing_fs",
       "scripts_wiki_routing_githubreftext",
       "scripts_wiki_routing_nodehaystack",
       "scripts_wiki_routing_path",
       "scripts_wiki_routing_policy_path",
-      "scripts_wiki_routing_policyproblems",
       "scripts_wiki_routing_reconstructroute",
       "scripts_wiki_routing_required_intents",
       "scripts_wiki_routing_resolveevidencenode",
@@ -511,7 +575,7 @@
       "scripts_wiki_routing_targetforintent",
       "scripts_wiki_routing_tokenize"
     ],
-    "11": [
+    "14": [
       "scripts_lib_catalog_canonicalize",
       "scripts_lib_catalog_json",
       "scripts_source_review",
@@ -528,7 +592,7 @@
       "scripts_source_review_requested",
       "scripts_source_review_unknown"
     ],
-    "12": [
+    "15": [
       "ref_semantic_release_commit_analyzer",
       "scripts_release_commits",
       "scripts_release_commits_filterreleasecommits",
@@ -543,21 +607,7 @@
       "scripts_semantic_release_notes_plural",
       "scripts_semantic_release_notes_renderentry"
     ],
-    "13": [
-      "ref_dist_index_js",
-      "scripts_check_context_budget",
-      "scripts_check_context_budget_budget",
-      "scripts_check_context_budget_budgetpath",
-      "scripts_check_context_budget_configurednames",
-      "scripts_check_context_budget_errors",
-      "scripts_check_context_budget_estimatetokens",
-      "scripts_check_context_budget_fixturenames",
-      "scripts_check_context_budget_fixtures",
-      "scripts_check_context_budget_observed",
-      "scripts_check_context_budget_root",
-      "scripts_check_context_budget_update"
-    ],
-    "14": [
+    "16": [
       "ref_node_http",
       "scripts_wiki_serve_graph",
       "scripts_wiki_serve_graph_createserver",
@@ -570,18 +620,7 @@
       "scripts_wiki_serve_graph_resolverequest",
       "scripts_wiki_serve_graph_types"
     ],
-    "15": [
-      "scripts_validate_pr_body",
-      "scripts_validate_pr_body_fs",
-      "scripts_validate_pr_body_main",
-      "scripts_validate_pr_body_readabletext",
-      "scripts_validate_pr_body_required_checks",
-      "scripts_validate_pr_body_required_sections",
-      "scripts_validate_pr_body_sections",
-      "scripts_validate_pr_body_validatepullrequestbody",
-      "scripts_validate_pr_body_withoutcomments"
-    ],
-    "16": [
+    "17": [
       "ref_node_url",
       "scripts_lib_catalog_readjson",
       "scripts_source_scan_summary",
@@ -589,14 +628,6 @@
       "scripts_source_scan_summary_main",
       "scripts_source_scan_summary_renderscansummary",
       "scripts_source_scan_summary_shortlist"
-    ],
-    "17": [
-      "scripts_check_release_commit",
-      "scripts_check_release_commit_git",
-      "scripts_check_release_commit_readreleasecommits",
-      "scripts_check_release_commit_spawnsync",
-      "scripts_check_release_commit_validatereleasecommit",
-      "scripts_check_release_commit_validatereleasecommits"
     ],
     "18": [
       "scripts_wiki_graph_viewer_routing",
@@ -607,23 +638,23 @@
   },
   "cohesion": {
     "0": 0.0547022932884494,
-    "1": 0.057729138166894664,
-    "2": 0.09023569023569024,
-    "3": 0.0673758865248227,
-    "4": 0.09696969696969697,
-    "5": 0.11822660098522167,
-    "6": 0.08262108262108261,
-    "7": 0.15384615384615385,
-    "8": 0.18769230769230769,
-    "9": 0.11666666666666667,
-    "10": 0.16600790513833993,
-    "11": 0.1619047619047619,
-    "12": 0.28205128205128205,
-    "13": 0.18181818181818182,
-    "14": 0.21818181818181817,
-    "15": 0.3611111111111111,
-    "16": 0.47619047619047616,
-    "17": 0.4666666666666667,
+    "1": 0.06435137895812053,
+    "2": 0.06072874493927125,
+    "3": 0.11587301587301588,
+    "4": 0.10252100840336134,
+    "5": 0.11895161290322581,
+    "6": 0.1350806451612903,
+    "7": 0.11822660098522167,
+    "8": 0.12433862433862433,
+    "9": 0.08262108262108261,
+    "10": 0.15384615384615385,
+    "11": 0.18769230769230769,
+    "12": 0.11666666666666667,
+    "13": 0.14855072463768115,
+    "14": 0.1619047619047619,
+    "15": 0.28205128205128205,
+    "16": 0.21818181818181817,
+    "17": 0.47619047619047616,
     "18": 0.6666666666666666
   },
   "gods": [
@@ -663,8 +694,8 @@
       "degree": 14
     },
     {
-      "id": "scripts_wiki_archive_plan_validatearchiveinput",
-      "label": "validateArchiveInput()",
+      "id": "scripts_wiki_lib_common_atomicwrite",
+      "label": "atomicWrite()",
       "degree": 13
     },
     {
@@ -673,18 +704,18 @@
       "degree": 13
     },
     {
-      "id": "scripts_wiki_lib_common_atomicwrite",
-      "label": "atomicWrite()",
+      "id": "scripts_wiki_archive_plan_validatearchiveinput",
+      "label": "validateArchiveInput()",
       "degree": 13
     }
   ],
   "surprises": [
     {
       "source": "main()",
-      "target": "inferPlanDate()",
+      "target": "digest()",
       "source_files": [
-        "scripts/wiki/apply-plan-audit.cjs",
-        "scripts/wiki/lib/dates.cjs"
+        "scripts/wiki/check.cjs",
+        "scripts/wiki/lib/common.cjs"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
@@ -703,20 +734,20 @@
     },
     {
       "source": "main()",
-      "target": "inferPlanDate()",
+      "target": "atomicWrite()",
       "source_files": [
-        "scripts/wiki/archive-plan.cjs",
-        "scripts/wiki/lib/dates.cjs"
+        "scripts/wiki/audit-plan-candidates.cjs",
+        "scripts/wiki/lib/common.cjs"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "bridges separate communities"
     },
     {
-      "source": "validateArchiveInput()",
-      "target": "slugify()",
+      "source": "main()",
+      "target": "atomicWrite()",
       "source_files": [
-        "scripts/wiki/archive-plan.cjs",
+        "scripts/wiki/discover-plans.cjs",
         "scripts/wiki/lib/common.cjs"
       ],
       "confidence": "EXTRACTED",
@@ -725,10 +756,10 @@
     },
     {
       "source": "validateArchiveInput()",
-      "target": "render()",
+      "target": "ensureInside()",
       "source_files": [
         "scripts/wiki/archive-plan.cjs",
-        "scripts/wiki/lib/frontmatter.cjs"
+        "scripts/wiki/lib/common.cjs"
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
@@ -738,8 +769,8 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `repoRoot()` connect `common.cjs` to `archive-plan.cjs`, `on-merge-sync.cjs`, `catalog.mjs`, `serve-graph.cjs`?",
-      "why": "High betweenness centrality (0.022) - this node is a cross-community bridge."
+      "question": "Why does `repoRoot()` connect `common.cjs` to `audit-plan-candidates.cjs`, `routing.cjs`, `source-scan.mjs`, `source-review.mjs`, `semantic-release-notes.cjs`?",
+      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
@@ -748,28 +779,28 @@
     },
     {
       "type": "bridge_node",
-      "question": "Why does `git()` connect `catalog.mjs` to `common.cjs`?",
+      "question": "Why does `git()` connect `routing.cjs` to `source-scan.mjs`, `common.cjs`, `audit-plan-candidates.cjs`?",
       "why": "High betweenness centrality (0.008) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
       "question": "Should `common.cjs` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.057729138166894664 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.06435137895812053 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `slash()` connect `common.cjs` to `on-merge-sync.cjs`?",
+      "question": "Why does `slash()` connect `common.cjs` to `source-scan.mjs`, `audit-plan-candidates.cjs`?",
       "why": "High betweenness centrality (0.005) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
       "question": "Should `on-merge-sync.cjs` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.09023569023569024 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.06072874493927125 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
       "question": "Should `audit-plan-candidates.cjs` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.0673758865248227 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.11587301587301588 - nodes in this community are weakly interconnected."
     }
   ]
 }

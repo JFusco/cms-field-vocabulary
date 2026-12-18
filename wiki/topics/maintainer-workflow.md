@@ -41,7 +41,14 @@ and
 ## Dependency overrides
 
 pnpm 11 and later read overrides from `pnpm-workspace.yaml`. The workspace
-carries no overrides. A `minimatch` override once forced version 11 while
+overrides `glob` to `^14.0.6` because `sigstore` 4.1.1 still reaches
+`cacache` 20, which requires the vulnerable `glob` 13, and `sigstore` 5 needs
+Node `^24.15.0`. The override covers both GHSA-c6wh-w8c3-cv3g and
+GHSA-qxr8-q827-836c. See
+[Override glob for the cacache advisory](../journal/2026-12-15-override-glob-for-cacache-advisory.md)
+and
+[Cover the glob braceExpandMax advisory](../journal/2026-12-16-override-glob-for-cacache-advisory.md).
+A `minimatch` override once forced version 11 while
 eslint 10.14.0 required the vulnerable version 10. See
 [Override minimatch for the eslint advisory](../journal/2026-11-19-override-minimatch-for-eslint-advisory.md).
 eslint 10.15.0 and `@eslint/config-array` 0.23.6 require `^11.0.5`, so the
@@ -101,3 +108,17 @@ The notification child uses a private home and explicit Git configuration so it 
 Development and CI use the Corepack pin in package.json for pnpm 12.26.0. [Toolchain upgrade](../journal/2026-12-03-pnpm-12.md)
 
 PR Quality and Release both verify the packaged fixture offline with the repository Corepack pin. [Offline packed consumer](../journal/2026-12-03-offline-packed-consumer.md)
+
+## Coordinating npm publication
+
+The [release workflow](../../.github/workflows/release.yml) uses trusted publishing for `cms-field-vocabulary` from main. Its `npm-main-writers` queue also covers wiki and Graphify merges. The queue is bounded, so check canceled runs and confirm that a later successful run covers each eligible commit. Push and manual publication both require the current main revision.
+
+Read the `npm-release-v1` record in the job log. For a missing record, partial publication or uncovered revision, the maintainer checks the run and rereads main, the version tag, GitHub Release, npm metadata, tarball and provenance within 15 minutes. Confirm the tag and npm commit agree and that the signed run covers the intended changes. Leave publication paused if evidence conflicts. Do not force a push, move a tag or request a speculative version. If publication succeeded and the Renovate dispatch failed, verify delivery before recovering only the missed notification.
+
+To roll back, pause automatic merges, let in-flight operations settle and reconcile their effects before reverting the coordination change. Keep published releases intact. See the [implementation record](../journal/2026-12-14-coordinate-npm-releases.md).
+
+When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation. See the [queue handoff record](../journal/2026-12-14-verify-queued-release.md).
+
+npm can expose a package before its signed attestation reaches every registry reader. During post-publication verification, an HTTP 404 for that exact attestation now triggers bounded reads. Checks pause for 5, 10 and 20 seconds and then at most 30 seconds until the ten-minute deadline. Other errors keep their existing handling. A timeout records the observed commit, version and missing URL. Verify the original signature and digest before any notification recovery. Never republish to recover a missing proof. See the [implementation record](../journal/2026-12-14-wait-for-npm-provenance.md).
+
+Node accepts whole milliseconds for the request timeout. A shortened fetch can time out with less than one millisecond left on the verification clock. Treat that response as a terminal wait, keep the pending attestation evidence and avoid a fresh verification pass. Ordinary request timeouts continue through the original error path. See the [implementation record](../journal/2026-12-15-handle-fractional-npm-timeouts.md).

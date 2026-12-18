@@ -1,13 +1,10 @@
 {
   "0": "index.ts",
   "1": "common.cjs",
-  "2": "on-merge-sync.cjs",
-  "3": "audit-plan-candidates.cjs",
   "4": "catalog.mjs",
   "5": "viewer.js",
   "6": "routing.cjs",
   "7": "validate.mjs",
-  "8": "source-scan.mjs",
   "9": "archive-plan.cjs",
   "10": "reconcile-merges.cjs",
   "11": "check-release-commit.selftest.cjs",

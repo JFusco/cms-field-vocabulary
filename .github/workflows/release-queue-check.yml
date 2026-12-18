@@ -1,0 +1,31 @@
+name: Release queue check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/release-queue-check.yml
+      - .github/workflows/release.yml
+      - .github/workflows/graphify-refresh.yml
+      - .github/workflows/wiki-sync-merge.yml
+
+permissions: {}
+
+jobs:
+  queue:
+    # Exercise both pending slots in an isolated queue without checking out
+    # code, touching the production group or granting publication permissions.
+    strategy:
+      fail-fast: false
+      matrix:
+        writer: [publication, wiki, graphify]
+    name: Queue ${{ matrix.writer }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    concurrency:
+      group: npm-main-writers-check-${{ github.run_id }}
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - name: Keep the slot while the other writers queue
+        run: sleep 8

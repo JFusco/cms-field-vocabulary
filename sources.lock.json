@@ -3044,6 +3044,16 @@
             "label": "7.1",
             "mode": "pinned"
           }
+        },
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
         }
       ],
       "completeness": "supplemental",
@@ -3167,6 +3177,85 @@
       },
       "title": "REST schema validation in Core 7.1.0",
       "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/daaca56d3d6a9a42a0c87f6eda766c33a77c1d05/src/wp-includes/rest-api.php",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "exhaustive",
+      "extraction": {
+        "kind": "symbol",
+        "tokenDiscovery": {
+          "maximumTokens": 32,
+          "regions": [
+            {
+              "endPattern": "\\);",
+              "id": "rest-schema-types",
+              "itemCapture": 1,
+              "itemPattern": "['\"]([^'\"]+)['\"]",
+              "startPattern": "\\$allowed_types\\s*=\\s*[^\\(]+\\("
+            }
+          ]
+        },
+        "tokens": [
+          "array",
+          "object",
+          "string",
+          "number",
+          "integer",
+          "boolean",
+          "null"
+        ]
+      },
+      "fragmentSha256": "110496056d3ea97903a39f18df901f8498041c081fd7f43af01cb88060461ffb",
+      "identities": [],
+      "locator": "rest_validate_value_from_schema() > $allowed_types",
+      "normalizedSha256": "5d374f9c4962b6c952d4196e23deafcc9d4b749405d2db2dee665c8017a9e8fc",
+      "observedAt": "2026-12-14T20:52:11.283Z",
+      "observedTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "null",
+        "number",
+        "object",
+        "string"
+      ],
+      "observedTokenSetSha256": "8ae4d01847be56fe826798d7f14957371a1a07bc4f03cf73669165e326ff255c",
+      "rawSha256": "76a7f1bf8975467dbc0d927f5e13913d99585f84269527210f9a473f420a27f5",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "array",
+        "boolean",
+        "integer",
+        "null",
+        "number",
+        "object",
+        "string"
+      ],
+      "requiredTokenSetSha256": "8ae4d01847be56fe826798d7f14957371a1a07bc4f03cf73669165e326ff255c",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T20:52:11.283Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.rest-schema-core-7.2.0",
+      "sourceRole": "delivery",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "REST schema validation in Core 7.2.0",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/src/wp-includes/rest-api.php",
       "vendor": "WordPress"
     },
     {
@@ -3439,6 +3528,53 @@
     {
       "applicability": [
         {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "json-pointer",
+        "tokens": [
+          "7.2.0"
+        ]
+      },
+      "fragmentSha256": "782bf9efe468d186ed81080a6d6ccb4a4dde999aa42586e54d1a74d2826059aa",
+      "identities": [],
+      "locator": "version",
+      "normalizedSha256": "4058b7b7b9dd0bb04a44f0c4f6f2da6799c406ba3041fb466275885369e1db19",
+      "observedAt": "2026-12-14T20:52:11.437Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "128c2fdfe2f73f197052ed297d96e12275637b78d221e1ec533b5725408a9f80",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "7.2.0"
+      ],
+      "requiredTokenSetSha256": "c866cf0629a46fd0d7ef411e25cc18b953dd962e3610919b1b1f38cc9785e293",
+      "resolvedRevision": "790d8bafc313b3d151e7bb8f0e87749a56c2038e",
+      "reviewedAt": "2026-12-14T20:52:11.437Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.core-7.2.0-package-manifest",
+      "sourceRole": "compatibility",
+      "sourceVersion": {
+        "mode": "pinned-git-commit",
+        "value": "790d8bafc313b3d151e7bb8f0e87749a56c2038e"
+      },
+      "title": "WordPress Core 7.2.0 package manifest",
+      "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
           "product": "WordPress Core",
           "profileId": "wordpress.core72-meta",
           "surface": "storage",
@@ -3483,6 +3619,63 @@
       },
       "title": "WordPress Core 7.2.0 Gutenberg revision manifest",
       "url": "https://raw.githubusercontent.com/WordPress/wordpress-develop/790d8bafc313b3d151e7bb8f0e87749a56c2038e/package.json",
+      "vendor": "WordPress"
+    },
+    {
+      "applicability": [
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core",
+          "profileId": "wordpress.core72-meta",
+          "surface": "storage",
+          "transport": "register_meta args.type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "document",
+        "tokens": [
+          "WordPress 7.2"
+        ]
+      },
+      "fragmentSha256": "a21d9910583f4759814ee6c5f2780bc6f44e8b9f894c3713a15128aad4e8f8db",
+      "identities": [],
+      "locator": "WordPress 7.2 release page",
+      "normalizedSha256": "b486c488aa717c4ce021b30a0c64a6847a1e96437631efa12b23ef37a5a1b1a5",
+      "observedAt": "2026-12-14T20:52:11.438Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "37e8f6fbb5ae4d0b87e003e3bd0d253bde88e97d0a5555fb97bb0721b0a5d166",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "WordPress 7.2"
+      ],
+      "requiredTokenSetSha256": "1f9f0530914f0adb5f8c56ab29be99b05406072a4aee4e28beb9541d8637cc31",
+      "resolvedRevision": "7.2",
+      "reviewedAt": "2026-12-14T20:52:11.438Z",
+      "reviewer": "wordpress",
+      "reviewStatus": "reviewed",
+      "sourceId": "wordpress.version-72",
+      "sourceRole": "compatibility",
+      "sourceVersion": {
+        "mode": "pinned-version",
+        "value": "7.2"
+      },
+      "title": "WordPress 7.2",
+      "url": "https://wordpress.org/documentation/wordpress-version/version-7-2/",
       "vendor": "WordPress"
     },
     {
@@ -4386,6 +4579,16 @@
           "transport": "WordPress REST JSON Schema type",
           "version": {
             "label": "7.1",
+            "mode": "pinned"
+          }
+        },
+        {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
             "mode": "pinned"
           }
         },
@@ -5355,6 +5558,16 @@
           }
         },
         {
+          "product": "WordPress Core REST API",
+          "profileId": "wordpress.core72-rest-schema",
+          "surface": "delivery",
+          "transport": "WordPress REST JSON Schema type",
+          "version": {
+            "label": "7.2",
+            "mode": "pinned"
+          }
+        },
+        {
           "product": "WordPress Block Editor",
           "profileId": "wordpress.core71-block-attributes",
           "surface": "storage",
@@ -5516,53 +5729,6 @@
       },
       "title": "WordPress 7.1",
       "url": "https://wordpress.org/documentation/wordpress-version/version-7-1/",
-      "vendor": "WordPress"
-    },
-    {
-      "applicability": [
-        {
-          "product": "WordPress Core",
-          "profileId": "wordpress.core72-meta",
-          "surface": "storage",
-          "transport": "register_meta args.type",
-          "version": {
-            "label": "7.2",
-            "mode": "pinned"
-          }
-        }
-      ],
-      "completeness": "supplemental",
-      "extraction": {
-        "kind": "document",
-        "tokens": [
-          "WordPress 7.2"
-        ]
-      },
-      "fragmentSha256": "a21d9910583f4759814ee6c5f2780bc6f44e8b9f894c3713a15128aad4e8f8db",
-      "identities": [],
-      "locator": "WordPress 7.2 release page",
-      "normalizedSha256": "490433e85efa59de565246e84ad4d0c2284b84cab1c11b988dfcde80d501ef62",
-      "observedAt": "2026-12-14T23:01:50.696Z",
-      "observedTokens": null,
-      "observedTokenSetSha256": null,
-      "rawSha256": "e8b2f1a100af22ec2029ded7675cbaae28b9eb518ad7b52e5cf6b1033119477f",
-      "replacementHistory": [],
-      "requiredTokens": [
-        "WordPress 7.2"
-      ],
-      "requiredTokenSetSha256": "1f9f0530914f0adb5f8c56ab29be99b05406072a4aee4e28beb9541d8637cc31",
-      "resolvedRevision": "7.2",
-      "reviewedAt": "2026-12-14T23:01:50.696Z",
-      "reviewer": "wordpress",
-      "reviewStatus": "reviewed",
-      "sourceId": "wordpress.version-72",
-      "sourceRole": "compatibility",
-      "sourceVersion": {
-        "mode": "pinned-version",
-        "value": "7.2"
-      },
-      "title": "WordPress 7.2",
-      "url": "https://wordpress.org/documentation/wordpress-version/version-7-2/",
       "vendor": "WordPress"
     }
   ]
