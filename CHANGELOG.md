@@ -1,3 +1,26 @@
+# Release 1.17.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 block attribute profile (`b24cf34`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into 7.2 type branch (`0471e83`)
+- **merge:** merge main into 7.2 block attribute branch (`a71003f`)
+
 # Release 1.16.0
 
 ## Summary

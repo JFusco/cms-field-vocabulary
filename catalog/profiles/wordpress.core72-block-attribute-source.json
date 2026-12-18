@@ -27,7 +27,7 @@
         "nativeType": {
           "evidence": [
             {
-              "locator": "Value source",
+              "locator": "Type validation",
               "sourceId": "wordpress.block-attributes-gutenberg-616b106"
             }
           ],
@@ -113,7 +113,7 @@
         "nativeType": {
           "evidence": [
             {
-              "locator": "Value source",
+              "locator": "Type validation",
               "sourceId": "wordpress.block-attributes-gutenberg-616b106"
             }
           ],
@@ -199,7 +199,7 @@
         "nativeType": {
           "evidence": [
             {
-              "locator": "Value source",
+              "locator": "Type validation",
               "sourceId": "wordpress.block-attributes-gutenberg-616b106"
             }
           ],
@@ -285,7 +285,7 @@
         "nativeType": {
           "evidence": [
             {
-              "locator": "Value source",
+              "locator": "Type validation",
               "sourceId": "wordpress.block-attributes-gutenberg-616b106"
             }
           ],
@@ -372,7 +372,7 @@
         "nativeType": {
           "evidence": [
             {
-              "locator": "Value source",
+              "locator": "Type validation",
               "sourceId": "wordpress.block-attributes-gutenberg-616b106"
             }
           ],
