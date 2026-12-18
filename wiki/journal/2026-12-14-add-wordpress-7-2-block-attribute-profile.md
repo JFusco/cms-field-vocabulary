@@ -1,7 +1,8 @@
 ---
 topics: [catalog-authority, official-source-freshness]
 plans: [2026-12-14-add-the-wordpress-7-2-block-attribute-type-profile-c6d84efba7.md]
-issue: "https://github.com/JFusco/cms-field-vocabulary/issues/300"
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/300'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/300']
 ---
 # Add WordPress 7.2 block attribute profile
 
