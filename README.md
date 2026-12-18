@@ -54,6 +54,7 @@ Seven CMS identities are represented by nineteen versioned surface profiles:
 | WordPress | `wordpress.core72-rest-schema` | Delivery | Core 7.2 REST JSON Schema |
 | WordPress | `wordpress.core71-block-attributes` | Storage | Core 7.1 block attribute `type` |
 | WordPress | `wordpress.core71-block-attribute-source` | Storage | Core 7.1 block attribute `source` |
+| WordPress | `wordpress.core72-block-attribute-source` | Storage | Core 7.2 block attribute `source` |
 
 The `extensibility` value on each profile tells consumers whether the documented vocabulary is closed at that exact profile, discoverable, or open. It does not change the evidence threshold for adding native types.
 

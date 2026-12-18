@@ -1,3 +1,26 @@
+# Release 1.16.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **wordpress:** add Core 7.2 block source profile (`75cb304`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into WordPress branch (`1b4b440`)
+- **merge:** integrate main into WordPress branch (`be00e25`)
+
 # Release 1.15.6
 
 ## Summary
