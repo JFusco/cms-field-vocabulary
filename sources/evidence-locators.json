@@ -306,6 +306,10 @@
       "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
     },
     {
+      "sourceId": "wordpress.register-meta-core-7.2.0",
+      "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
+    },
+    {
       "sourceId": "wordpress.rest-schema",
       "locators": [{ "locator": "JSON Schema Basics > Primitive Types" }]
     },
