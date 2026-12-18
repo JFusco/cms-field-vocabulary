@@ -1,3 +1,25 @@
+# Release 1.15.6
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** override glob to 14.0.6 (`c4839a9`)
+
 # Release 1.15.5
 
 ## Summary
