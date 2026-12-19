@@ -91,7 +91,10 @@ const EXPECTED_NATIVE_TOKENS = {
   'wordpress.core71-block-attribute-source': ['attribute', 'text', 'html', 'query', 'meta'],
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
+  'wordpress.core72-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
   'wordpress.core71-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
+  'wordpress.core72-block-attribute-source': ['attribute', 'text', 'html', 'query', 'meta'],
+  'wordpress.core72-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core72-rest-schema': ['string', 'null', 'number', 'integer', 'boolean', 'array', 'object'],
 };
 
@@ -153,9 +156,12 @@ test('surface-specific vocabularies remain isolated instead of being collapsed b
     'wordpress.core71-block-attributes',
     'wordpress.core71-meta',
     'wordpress.core71-rest-schema',
+    'wordpress.core72-block-attribute-source',
+    'wordpress.core72-block-attributes',
+    'wordpress.core72-meta',
     'wordpress.core72-rest-schema',
   ]);
-  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 4);
+  assert.equal(wordpress.filter((profile) => sourceTokens(profile).includes('string')).length, 6);
 
   const api = profiles.get('optimizely-saas.cms-api-v1');
   const sdk = profiles.get('optimizely-saas.sdk-2');
@@ -369,6 +375,132 @@ test('WordPress 7.1 facts use immutable official revisions while public docs rem
   const number = blockProfile.fields.find((field) => field.nativeToken === 'number');
   assert.equal(number.valueShape.kind, 'integer');
   assert.match(blockProfile.notes.join(' '), /number as the same value category as integer/);
+});
+
+test('WordPress 7.2 meta is a separate profile pinned to the Core 7.2.0 tag commit', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const coreRevision = '790d8bafc313b3d151e7bb8f0e87749a56c2038e';
+  const enumeration = sources.get('wordpress.register-meta-core-7.2.0');
+  assert.equal(enumeration.version.mode, 'pinned-git-commit');
+  assert.equal(enumeration.version.value, coreRevision);
+  assert.match(enumeration.url, new RegExp(`${coreRevision}/src/wp-includes/meta\\.php$`));
+  assert.equal(enumeration.completeness, 'exhaustive');
+  assert.deepEqual(enumeration.profiles, ['wordpress.core72-meta']);
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.match(compatibility.url, new RegExp(coreRevision));
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', '616b106293ce00eda335743991c001e58e8f3db3']);
+
+  const meta71 = await readJson('sources/profiles/wordpress.core71-meta.json');
+  const meta72 = await readJson('sources/profiles/wordpress.core72-meta.json');
+  assert.equal(meta72.version.label, '7.2');
+  assert.deepEqual(sourceTokens(meta72), sourceTokens(meta71));
+  assert.equal(meta72.defaultEvidence.sourceId, 'wordpress.register-meta-core-7.2.0');
+  assert.equal(meta71.defaultEvidence.sourceId, 'wordpress.register-meta-core-7.1.0');
+  assert.equal(meta71.sourceIds.some((sourceId) => /7\.2|72/.test(sourceId)), false);
+  for (const field of meta72.fields) {
+    for (const evidence of Object.values(field.claimEvidence).flat()) {
+      assert.equal(evidence.sourceId, 'wordpress.register-meta-core-7.2.0', field.nativeToken);
+    }
+  }
+});
+
+test('WordPress 7.2 block attribute types pin the Core 7.2.0 manifest to its bundled Gutenberg guide', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const coreRevision = '790d8bafc313b3d151e7bb8f0e87749a56c2038e';
+  const gutenbergRevision = '616b106293ce00eda335743991c001e58e8f3db3';
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.equal(compatibility.version.mode, 'pinned-git-commit');
+  assert.equal(compatibility.version.value, coreRevision);
+  assert.equal(compatibility.url, `https://raw.githubusercontent.com/WordPress/wordpress-develop/${coreRevision}/package.json`);
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', gutenbergRevision]);
+  const guide = sources.get('wordpress.block-attributes-gutenberg-616b106');
+  assert.equal(guide.version.mode, 'pinned-git-commit');
+  assert.equal(guide.version.value, gutenbergRevision);
+  assert.equal(guide.url, `https://raw.githubusercontent.com/WordPress/gutenberg/${gutenbergRevision}/docs/reference-guides/block-api/block-attributes.md`);
+  assert.equal(guide.completeness, 'exhaustive');
+  assert.deepEqual(guide.extract.tokens, ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number', 'attribute', 'text', 'html', 'query', 'meta']);
+  assert.deepEqual(guide.extract.tokenDiscovery.regions.map(({ id }) => id), ['attribute-types', 'value-sources']);
+  assert.deepEqual(compatibility.profiles, ['wordpress.core72-block-attributes', 'wordpress.core72-block-attribute-source', 'wordpress.core72-meta']);
+  assert.deepEqual(guide.profiles, ['wordpress.core72-block-attributes', 'wordpress.core72-block-attribute-source']);
+
+  const profile = await readJson('sources/profiles/wordpress.core72-block-attributes.json');
+  assert.equal(profile.version.label, 'WordPress Core 7.2');
+  assert.equal(profile.sourceIds.includes('wordpress.core-7.2.0-gutenberg-manifest'), true);
+  assert.equal(profile.sourceIds.some((sourceId) => /7\.1|943e0d8|version-71/.test(sourceId)), false);
+  assert.match(profile.notes.join(' '), /Core 7\.2\.0 lists number as the same value category as integer/);
+  const compiled = compileSourceProfile(profile, manifest.sources);
+  const integer = compiled.fields.find((candidate) => candidate.nativeToken === 'integer');
+  const number = compiled.fields.find((candidate) => candidate.nativeToken === 'number');
+  assert.notEqual(number.canonicalId, integer.canonicalId);
+  assert.equal(number.canonicalId, 'wordpress.core72-block-attributes.number');
+  assert.equal(number.claims.valueShape.value.kind, 'integer');
+  assert.match(number.claims.typicalUse.value, /Integer-equivalent/);
+  for (const candidate of compiled.fields) {
+    assert.deepEqual(
+      candidate.claims.nativeType.evidence.map((evidence) => evidence.sourceId),
+      ['wordpress.block-attributes', 'wordpress.block-attributes-gutenberg-616b106'],
+      candidate.canonicalId,
+    );
+    for (const claim of ['valueShape', 'typicalUse', 'storageShape']) {
+      assert.deepEqual(candidate.claims[claim].evidence, [
+        { sourceId: 'wordpress.block-attributes-gutenberg-616b106', locator: 'Type validation' },
+      ], `${candidate.canonicalId}.${claim}`);
+    }
+  }
+  const page = await readFile(path.join(ROOT, 'docs/platforms/wordpress.core72-block-attributes.md'), 'utf8');
+  assert.match(page, /^- Version: WordPress Core 7\.2$/m);
+  assert.match(page, /^\| `number` \| \{"kind":"integer","nullable":false\} \| Integer-equivalent numeric block state\. \|.*wordpress\.block-attributes-gutenberg-616b106 — Type validation \|$/m);
+});
+
+test('WordPress 7.2 block-attribute sources pin the bundled Gutenberg guide without widening 7.1', async () => {
+  const manifest = await readJson('sources/official-sources.json');
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  const gutenbergRevision = '616b106293ce00eda335743991c001e58e8f3db3';
+  const compatibility = sources.get('wordpress.core-7.2.0-gutenberg-manifest');
+  assert.equal(compatibility.version.value, '790d8bafc313b3d151e7bb8f0e87749a56c2038e');
+  assert.deepEqual(compatibility.extract.tokens, ['7.2.0', gutenbergRevision]);
+  const guide = sources.get('wordpress.block-attributes-gutenberg-616b106');
+  assert.equal(guide.version.mode, 'pinned-git-commit');
+  assert.equal(guide.version.value, gutenbergRevision);
+  assert.match(guide.url, new RegExp(gutenbergRevision));
+  assert.equal(guide.completeness, 'exhaustive');
+  assert.deepEqual(guide.extract.tokens, ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number', 'attribute', 'text', 'html', 'query', 'meta']);
+  assert.deepEqual(guide.profiles, ['wordpress.core72-block-attributes', 'wordpress.core72-block-attribute-source']);
+  assert.deepEqual(guide.extract.tokenDiscovery.regions.map(({ id }) => id), ['attribute-types', 'value-sources']);
+
+  const source72 = await readJson('sources/profiles/wordpress.core72-block-attribute-source.json');
+  const source71 = await readJson('sources/profiles/wordpress.core71-block-attribute-source.json');
+  assert.equal(source72.version.label, 'WordPress Core 7.2');
+  assert.equal(source72.transport, 'block.json attributes[source]');
+  assert.deepEqual(source72.sourceIds, [
+    'wordpress.block-attributes-gutenberg-616b106',
+    'wordpress.core-7.2.0-gutenberg-manifest',
+    'wordpress.core-release-index',
+  ]);
+  assert.equal(sourceTokens(source72).includes('(no value)'), false);
+  for (const internal of ['raw', 'property', 'rich-text', 'children', 'node', 'tag']) {
+    assert.equal(sourceTokens(source72).includes(internal), false, internal);
+  }
+  assert.match(source72.notes.join(' '), /omitting source stores data in the block comment delimiter and is not a literal source token/);
+  assert.match(source72.notes.join(' '), /not interchangeable with the attribute type union/);
+  assert.match(field(source72, 'meta').typicalUse, /^Deprecated/);
+  assert.deepEqual(
+    source72.fields.map(({ nativeToken, valueShape }) => [nativeToken, valueShape]),
+    source71.fields.map(({ nativeToken, valueShape }) => [nativeToken, valueShape]),
+  );
+
+  assert.equal(source71.version.label, 'WordPress Core 7.1');
+  assert.equal(source71.sourceIds.includes('wordpress.block-attributes-gutenberg-616b106'), false);
+  assert.deepEqual(sources.get('wordpress.block-attributes-gutenberg-943e0d8').profiles, [
+    'wordpress.core71-block-attributes',
+    'wordpress.core71-block-attribute-source',
+  ]);
+  for (const relative of ['profiles/consumers/ai-orchestration.json', 'profiles/consumers/cos.json', 'profiles/consumers/generic.json']) {
+    const consumer = await readJson(relative);
+    assert.equal(consumer.adapters.wordpress, 'wordpress.core71-meta', relative);
+  }
 });
 
 test('WordPress 7.2 REST schema types use a separate immutable Core 7.2.0 profile', async () => {

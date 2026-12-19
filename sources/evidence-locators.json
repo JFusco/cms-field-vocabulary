@@ -306,6 +306,10 @@
       "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
     },
     {
+      "sourceId": "wordpress.register-meta-core-7.2.0",
+      "locators": [{ "locator": "register_meta() docblock > args > type > Valid values" }]
+    },
+    {
       "sourceId": "wordpress.rest-schema",
       "locators": [{ "locator": "JSON Schema Basics > Primitive Types" }]
     },
@@ -315,6 +319,17 @@
     },
     {
       "sourceId": "wordpress.core-7.1.0-gutenberg-manifest",
+      "locators": [{ "locator": "version and gutenberg.sha" }]
+    },
+    {
+      "sourceId": "wordpress.block-attributes-gutenberg-616b106",
+      "locators": [
+        { "locator": "Type validation" },
+        { "locator": "Value source" }
+      ]
+    },
+    {
+      "sourceId": "wordpress.core-7.2.0-gutenberg-manifest",
       "locators": [{ "locator": "version and gutenberg.sha" }]
     },
     {

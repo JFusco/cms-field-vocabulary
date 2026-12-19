@@ -1,3 +1,93 @@
+# Release 1.18.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 meta profile (`e9a8286`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- Merge commit '49a7415e2caea6c5090d547e258645e0c8e4b183' into codex/298-add-wordpress-7-2-metadata-profile (`409ec17`)
+
+# Release 1.17.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add WordPress 7.2 block attribute profile (`b24cf34`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into 7.2 type branch (`0471e83`)
+- **merge:** merge main into 7.2 block attribute branch (`a71003f`)
+
+# Release 1.16.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 2 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **wordpress:** add Core 7.2 block source profile (`75cb304`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **merge:** integrate main into WordPress branch (`1b4b440`)
+- **merge:** integrate main into WordPress branch (`be00e25`)
+
+# Release 1.15.6
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** override glob to 14.0.6 (`c4839a9`)
+
 # Release 1.15.5
 
 ## Summary
