@@ -548,6 +548,20 @@
       "reviewOwner": "sitecore-ai"
     },
     {
+      "id": "sitecore-ai.page-builder-text-non-text-rendering",
+      "vendor": "Sitecore",
+      "title": "SitecoreAI Page builder December 10, 2026 text field fix",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/10122026/page-builder-improvements-and-resolved-issues",
+      "allowedHosts": ["doc.sitecore.com"],
+      "profiles": ["sitecore-ai.authoring.current"],
+      "role": "editor",
+      "completeness": "supplemental",
+      "version": { "mode": "rolling-saas" },
+      "locator": "Resolved issues > Single-Line and Multi-Line Text fields rendered as non-text elements",
+      "extract": { "kind": "list", "tokens": ["Single-Line and Multi-Line Text fields", "non-text elements", "right-hand editing panel", "rendered output"] },
+      "reviewOwner": "sitecore-ai"
+    },
+    {
       "id": "sitecore-ai.field-types",
       "vendor": "Sitecore",
       "title": "SitecoreAI data template field types",

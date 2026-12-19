@@ -1781,6 +1781,57 @@
             "label": "SitecoreAI observed 2026-09-01",
             "mode": "rolling"
           }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "list",
+        "tokens": [
+          "Single-Line and Multi-Line Text fields",
+          "non-text elements",
+          "right-hand editing panel",
+          "rendered output"
+        ]
+      },
+      "fragmentSha256": "a55042241d08f6d8523e50823c87fdbfd24e24ae409e630b24b39aa92aae7249",
+      "identities": [],
+      "locator": "Resolved issues > Single-Line and Multi-Line Text fields rendered as non-text elements",
+      "normalizedSha256": "cd230dbea7117eda4870f2739a28ed6ba4b2b934e84cac6e83b496bb4dde8b00",
+      "observedAt": "2026-12-14T22:51:47.871Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "43f6f06b37fd2bb3e9a62c97997ac9083f1ddb51e7fdeeeb0183a9d6ba23f1a7",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "Single-Line and Multi-Line Text fields",
+        "non-text elements",
+        "rendered output",
+        "right-hand editing panel"
+      ],
+      "requiredTokenSetSha256": "55e6680b37813f9af4f988884152f2e44060eed95e004a0cbaa65436898d7807",
+      "reviewedAt": "2026-12-14T22:51:47.871Z",
+      "reviewer": "sitecore-ai",
+      "reviewStatus": "reviewed",
+      "sourceId": "sitecore-ai.page-builder-text-non-text-rendering",
+      "sourceRole": "editor",
+      "sourceVersion": {
+        "mode": "rolling-saas"
+      },
+      "title": "SitecoreAI Page builder December 10, 2026 text field fix",
+      "url": "https://doc.sitecore.com/changelog/sitecoreai/10122026/page-builder-improvements-and-resolved-issues",
+      "vendor": "Sitecore"
+    },
+    {
+      "applicability": [
+        {
+          "product": "SitecoreAI",
+          "profileId": "sitecore-ai.authoring.current",
+          "surface": "authoring",
+          "transport": "Data template field type names and authoring editors",
+          "version": {
+            "label": "SitecoreAI observed 2026-09-01",
+            "mode": "rolling"
+          }
         },
         {
           "product": "SitecoreAI",

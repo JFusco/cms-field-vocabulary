@@ -15387,10 +15387,14 @@
                 {
                   "locator": "Data template field types and linked category pages",
                   "sourceId": "sitecore-ai.field-types"
+                },
+                {
+                  "locator": "Resolved issues > Single-Line and Multi-Line Text fields rendered as non-text elements",
+                  "sourceId": "sitecore-ai.page-builder-text-non-text-rendering"
                 }
               ],
               "status": "documented",
-              "value": "Multi-line text input."
+              "value": "Multi-line text input. From the December 10, 2026 Page builder release, when the field is rendered as a non-text element such as an SVG icon, the Page builder right-hand editing panel displays its stored value and editing it updates the rendered output."
             },
             "nativeType": {
               "evidence": [
@@ -15970,10 +15974,14 @@
                 {
                   "locator": "Data template field types and linked category pages",
                   "sourceId": "sitecore-ai.field-types"
+                },
+                {
+                  "locator": "Resolved issues > Single-Line and Multi-Line Text fields rendered as non-text elements",
+                  "sourceId": "sitecore-ai.page-builder-text-non-text-rendering"
                 }
               ],
               "status": "documented",
-              "value": "Single-line text input."
+              "value": "Single-line text input. From the December 10, 2026 Page builder release, when the field is rendered as a non-text element such as an SVG icon, the Page builder right-hand editing panel displays its stored value and editing it updates the rendered output."
             },
             "nativeType": {
               "evidence": [
@@ -16411,6 +16419,7 @@
         "sitecore-ai.link-field-types",
         "sitecore-ai.list-field-types",
         "sitecore-ai.multiroot-treelist-root-filtering",
+        "sitecore-ai.page-builder-text-non-text-rendering",
         "sitecore-ai.simple-field-types",
         "sitecore-ai.system-field-types"
       ],
@@ -27347,5 +27356,5 @@
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:3265d98b303873b39694090ebedbf974032832b4840f0ab962b6a2cd1bcbc51e"
+  "sourceLockDigest": "sha256:a55d34c5356a45caa998ca8c651f1721de7c706ab8a408cf3fccad71cdf40b57"
 }

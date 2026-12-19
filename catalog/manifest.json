@@ -1,5 +1,5 @@
 {
-  "catalogDigest": "sha256:66560af6aa4bce3e45a4092cd9229294b92f25881984cb626e9c9ac85786cbdc",
+  "catalogDigest": "sha256:cdc5d6b975bea93002af610924b2c3a52ce7a62af7a8ac560e0fec6069fd6a5d",
   "profiles": [
     {
       "digest": "sha256:6c50851d7d9551cfa03902e704a4966ff001b94899dfea6dca34a7140b59f6c3",
@@ -52,7 +52,7 @@
       "id": "optimizely-saas.sdk-3-1"
     },
     {
-      "digest": "sha256:f18478bbff8320f30bf44e93c5986cf441bd6d273ba6943f426e4b8af2b89004",
+      "digest": "sha256:84788bf147e7ca656178b419847af1dbf0ffbc7ea75b61cc63b752ecbc08953b",
       "fieldCount": 38,
       "id": "sitecore-ai.authoring.current"
     },
@@ -113,6 +113,6 @@
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:3265d98b303873b39694090ebedbf974032832b4840f0ab962b6a2cd1bcbc51e",
-  "sourceManifestDigest": "sha256:4cf12ccc199090f179c34a2530ff8fe6233996c2bc653f4191e4b600976f7220"
+  "sourceLockDigest": "sha256:a55d34c5356a45caa998ca8c651f1721de7c706ab8a408cf3fccad71cdf40b57",
+  "sourceManifestDigest": "sha256:26392156a9f42d994bcece2f9e0e56bacdfe13426f9703619998dbaab09c9861"
 }
