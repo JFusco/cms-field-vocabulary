@@ -48,6 +48,11 @@ GHSA-qxr8-q827-836c. See
 [Override glob for the cacache advisory](../journal/2026-12-15-override-glob-for-cacache-advisory.md)
 and
 [Cover the glob braceExpandMax advisory](../journal/2026-12-16-override-glob-for-cacache-advisory.md).
+It also scopes two overrides to the `sigstore` 4 tree: `cacache@20>glob` moves
+to `glob` 14 and `@tufjs/models@4>minimatch` moves to `minimatch` 11, so no
+`minimatch` in the GHSA-c859-jr93-m5j4 range remains. Scoping avoids running
+`glob` 13 on `minimatch` 11. See
+[Override sigstore's minimatch parents](../journal/2026-12-15-override-sigstore-minimatch-parents.md).
 A `minimatch` override once forced version 11 while
 eslint 10.14.0 required the vulnerable version 10. See
 [Override minimatch for the eslint advisory](../journal/2026-11-19-override-minimatch-for-eslint-advisory.md).
