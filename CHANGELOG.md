@@ -1,3 +1,28 @@
+# Release 1.18.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 4 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **catalog:** match authority column in text test (`6ab131a`)
+- **catalog:** qualify SitecoreAI text editing (`d1e35c8`)
+- **catalog:** refresh the wiki after merging main (`50f7eb3`)
+- **merge:** integrate main into codex/297 (`1009d86`)
+
 # Release 1.18.1
 
 ## Summary
