@@ -6,3 +6,8 @@ overrides:
   # sigstore resolves cacache >=21 (glob ^14.0.3), which needs
   # Node >=24.15.0.
   glob: '^14.0.6'
+  # GHSA-c859-jr93-m5j4: sigstore 4 reaches minimatch 10 via cacache 20's
+  # glob 13 and @tufjs/models 4.1.0. glob 14 needs minimatch 11; tufjs
+  # only calls minimatch(). Remove once sigstore's tree accepts >=11.0.8.
+  'cacache@20>glob': '^14.0.8'
+  '@tufjs/models@4>minimatch': '^11.0.8'
