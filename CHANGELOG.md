@@ -1,3 +1,27 @@
+# Release 1.18.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 3 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** merge main into minimatch override (`bb8b165`)
+- **deps:** merge main into minimatch override (`fdfa696`)
+- **deps:** override sigstore's minimatch parents (`a093b45`)
+
 # Release 1.18.0
 
 ## Summary
