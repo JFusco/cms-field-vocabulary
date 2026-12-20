@@ -102,8 +102,6 @@
     "sources:scan:full": "node scripts/source-scan.mjs --mode full",
     "sources:review": "node scripts/source-review.mjs",
     "wiki:check": "node scripts/wiki/check.cjs",
-    "graph:build": "node scripts/wiki/build-graph.cjs",
-    "graph:check": "node scripts/wiki/build-graph.cjs --check",
     "verify:push": "pnpm run validate && pnpm run catalog:check && pnpm run types:build && pnpm run test && pnpm run context:check && pnpm run wiki:check",
     "verify:ci": "pnpm run lint && pnpm run release:preflight && pnpm run verify:push",
     "prepack": "pnpm run validate && pnpm run catalog:check && pnpm run types:build"

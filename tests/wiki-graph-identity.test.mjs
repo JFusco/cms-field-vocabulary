@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const generator = fileURLToPath(new URL('../scripts/wiki/build-graph.cjs', import.meta.url));
+const collector = fileURLToPath(new URL('../scripts/wiki/lib/wiki-graph.cjs', import.meta.url));
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'cms-wiki-identity-'));
@@ -24,29 +24,34 @@ function fixture(t) {
     git('add', 'package.json');
     git('commit', '--quiet', '-m', 'fixture manifest');
   }
-  // Git hooks export the calling checkout's Git environment. Run the generator
+  // Git hooks export the calling checkout's Git environment. Run the collector
   // with the same isolated environment as the fixture's own Git commands.
-  const build = (...args) => execFileSync(process.execPath, [generator, ...args], { cwd: root, env });
+  const build = (options = {}) => JSON.parse(execFileSync(process.execPath, [
+    '-e',
+    'process.stdout.write(JSON.stringify(require(process.argv[1]).collect(process.argv[2], JSON.parse(process.argv[3]))))',
+    collector, root, JSON.stringify(options),
+  ], { cwd: fileURLToPath(new URL('../scripts/wiki/', import.meta.url)), env, encoding: 'utf8', stdio: 'pipe' }));
   function urls() {
-    build();
-    const graph = JSON.parse(readFileSync(join(root, 'scripts/wiki/graph/data/graph.json'), 'utf8'));
+    const graph = build();
+    assert.equal(existsSync(join(root, 'scripts/wiki/graph/data/graph.json')), false);
     return graph.nodes[0].githubRefs.map(ref => ref.url).sort();
   }
-  return { git, manifest, commitManifest, build, urls };
+  return { root, git, manifest, commitManifest, build, urls };
 }
 
 const upstream = 'https://github.com/JFusco/cms-field-vocabulary.git';
 const publishedManifest = JSON.stringify({ repository: { type: 'git', url: 'git+' + upstream } });
 const explicit = 'https://github.com/other/project/pull/3';
 
-test('remote-free graph and connections match the canonical checkout from the committed identity', t => {
+test('remote-free relationship model matches the canonical checkout from the committed identity', t => {
   const { git, manifest, commitManifest, build, urls } = fixture(t);
   commitManifest(publishedManifest);
   git('remote', 'add', 'origin', upstream);
   assert.deepEqual(urls(), ['https://github.com/jfusco/cms-field-vocabulary/issues/7', explicit]);
+  const expected = build();
   git('remote', 'remove', 'origin');
   writeFileSync(manifest, '{}');
-  build('--check');
+  assert.deepEqual(build(), expected);
   assert.equal(git('remote').length, 0);
 });
 
@@ -59,7 +64,7 @@ test('configured checkout identity takes precedence over package metadata', t =>
   assert.deepEqual(urls(), [explicit]);
 });
 
-test('an outer Git environment does not leak into the fixture generator', t => {
+test('an outer Git environment does not leak into the fixture collector', t => {
   // Simulate a hook that exports the calling checkout's Git directory.
   const outer = fixture(t);
   outer.commitManifest('{}');
@@ -86,4 +91,50 @@ test('absent or invalid committed metadata preserves only explicit references', 
     commitManifest(value);
     assert.deepEqual(urls(), [explicit]);
   }
+});
+
+const strict = { rejectRetiredConnectionsLinks: true };
+const retiredLinkError = /dangling link: wiki\/topics\/a\.md -> wiki\/connections\.md/;
+
+test('strict collection rejects retired summary links except in historical plan archives', t => {
+  const { root, build } = fixture(t);
+  mkdirSync(join(root, 'wiki/topics'));
+  const topic = join(root, 'wiki/topics/a.md');
+  const link = '[x](../connections.md)\n';
+  writeFileSync(topic, link);
+  assert.doesNotThrow(() => build());
+  assert.throws(() => build(strict), retiredLinkError);
+
+  rmSync(topic);
+  mkdirSync(join(root, 'wiki/plans'));
+  writeFileSync(join(root, 'wiki/plans/p.md'), link);
+  assert.doesNotThrow(() => build(strict));
+});
+
+test('strict collection detects list-relative reference definitions and ignores indented code', t => {
+  const { root, build } = fixture(t);
+  mkdirSync(join(root, 'wiki/topics'));
+  const topic = join(root, 'wiki/topics/a.md');
+  writeFileSync(topic, '10. [Summary][ref]\n\n    [ref]: ../connections.md\n');
+  assert.throws(() => build(strict), retiredLinkError);
+
+  writeFileSync(topic, '    [ref]: ../connections.md\n');
+  assert.doesNotThrow(() => build(strict));
+  writeFileSync(topic, '10. Example\n\n        [ref]: ../connections.md\n');
+  assert.doesNotThrow(() => build(strict));
+});
+
+test('strict collection distinguishes inline code comment delimiters from actual comments', t => {
+  const { root, build } = fixture(t);
+  mkdirSync(join(root, 'wiki/topics'));
+  const topic = join(root, 'wiki/topics/a.md');
+  writeFileSync(topic, '`<!--` [Summary](../connections.md) `-->`\n');
+  assert.throws(() => build(strict), retiredLinkError);
+
+  writeFileSync(topic, '<!-- [Summary](../connections.md) -->\n');
+  assert.doesNotThrow(() => build(strict));
+  writeFileSync(topic, '<!--\n\n[Summary](../connections.md) ` --> `example`\n');
+  assert.doesNotThrow(() => build(strict));
+  writeFileSync(topic, '`[Summary](../connections.md)`\n');
+  assert.doesNotThrow(() => build(strict));
 });
