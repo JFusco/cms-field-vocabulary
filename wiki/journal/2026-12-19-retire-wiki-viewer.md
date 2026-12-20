@@ -1,7 +1,8 @@
 ---
 topics: [wiki-navigation]
-pr: pending
-issue: https://github.com/JFusco/cms-field-vocabulary/issues/345
+pr: 'https://github.com/jfusco/cms-field-vocabulary/pull/346'
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/345'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/345']
 ---
 # Retire the wiki viewer
 
