@@ -103,7 +103,7 @@
     "sources:review": "node scripts/source-review.mjs",
     "wiki:check": "node scripts/wiki/check.cjs",
     "verify:push": "pnpm run validate && pnpm run catalog:check && pnpm run types:build && pnpm run test && pnpm run context:check && pnpm run wiki:check",
-    "verify:ci": "pnpm run lint && pnpm run release:preflight && pnpm run verify:push",
+    "verify:ci": "node --test scripts/wiki/lib/merge-reads.test.cjs && pnpm run lint && pnpm run release:preflight && pnpm run verify:push",
     "prepack": "pnpm run validate && pnpm run catalog:check && pnpm run types:build"
   },
   "devDependencies": {
