@@ -78,6 +78,14 @@ test('CMS 13 model XhtmlString editor claim is qualified to CMS Core 13.7.0', as
       sourceId: 'optimizely-paas.cms13-release-notes-index',
       locator: 'CMS Core > November 18—13.7.0 > Enhancements',
     },
+    {
+      sourceId: 'optimizely-paas.cms13-release-notes-index',
+      locator: 'CMS Core > December 15—13.8.0 > Bug fixes > CMS-57716',
+    },
+    {
+      sourceId: 'optimizely-paas.cms13-release-notes-index',
+      locator: 'CMS Core > December 15—13.8.0 > Bug fixes > CMS-58371',
+    },
   ]);
   assert.deepEqual(xhtml.claims.valueShape.value, { kind: 'rich-text', nullable: true });
   assert.equal(xhtml.claims.storageShape.status, 'undocumented');
@@ -193,10 +201,10 @@ test('CMS 13 model AllowedTypes editor claims are qualified to CMS Core 13.7.1',
     );
     assert.match(
       editor.value,
-      /if a restricted property references content of an inherited type, that content fails validation the next time it is saved\.$/,
+      /if a restricted property references content of an inherited type, that content fails validation the next time it is saved\.(?: From EPiServer\.CMS\.Core 13\.8\.0, |$)/,
       token,
     );
-    assert.deepEqual(editor.evidence, [BUILTINS_TABLE, mapping, INHERITED_TYPE_RELEASE], token);
+    assert.deepEqual(editor.evidence.slice(0, 3), [BUILTINS_TABLE, mapping, INHERITED_TYPE_RELEASE], token);
     assert.deepEqual(candidateField.renderingOperations[0].constraintKeys, ['AllowedTypes'], token);
     assert.equal(candidateField.claims.storageShape.status, 'undocumented', token);
     assert.equal(candidateField.claims.deliveryShape.status, 'undocumented', token);
@@ -224,5 +232,102 @@ test('CMS 13 model inherited-type qualification excludes fields without AllowedT
       false,
       token,
     );
+  }
+});
+
+const release1380 = (issue) => ({
+  sourceId: 'optimizely-paas.cms13-release-notes-index',
+  locator: `CMS Core > December 15—13.8.0 > Bug fixes > ${issue}`,
+});
+const SELECT_PREDEFINED_VALUES = { sourceId: 'optimizely-paas.cms13-builtins', locator: 'Select predefined values' };
+const WORK_WITH_OTHER_CONTENT = { sourceId: 'optimizely-paas.cms13-builtins', locator: 'Work with other content' };
+
+test('CMS 13 model editor claims are qualified to CMS Core 13.8.0 fixes', async () => {
+  const candidate = await profile();
+  const expected = {
+    String: {
+      prefix: 'One-row input by default; UIHint.Textarea selects a text area. ',
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.8\.0, when a String property lists choices from a selection factory that depends on a \[ReloadOnChange\] property, Visual Builder refreshes the drop-down choices/,
+        /metadata\.FindOwnerContent\(\) in the selection factory returns the new value\.$/,
+      ],
+      evidence: [BUILTINS_TABLE, SELECT_PREDEFINED_VALUES, release1380('CMS-57538')],
+    },
+    Int: {
+      prefix: 'Number slider. ',
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.8\.0, when an Int property lists choices from a selection factory that depends on a \[ReloadOnChange\] property, Visual Builder refreshes the drop-down choices/,
+        /metadata\.FindOwnerContent\(\) in the selection factory returns the new value\.$/,
+      ],
+      evidence: [BUILTINS_TABLE, SELECT_PREDEFINED_VALUES, release1380('CMS-57538')],
+    },
+    XhtmlString: {
+      prefix: 'TinyMCE HTML editor. ',
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.8\.0, TinyMCE settings configured with TinyMceConfiguration\.For<T>\(\) also apply to a block used as an element in a Visual Builder section/,
+        /application-specific images in rich text no longer appear broken when content is edited or previewed\.$/,
+      ],
+    },
+    ContentArea: {
+      prefix: 'Content area editor. ',
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.8\.0, selecting an asset in a picker, such as Optimizely DAM, no longer removes recent changes from the Visual Builder edit form, such as a block just added to a content area\.$/,
+      ],
+      evidence: [BUILTINS_TABLE, ALLOWED_TYPES_ATTRIBUTE, INHERITED_TYPE_RELEASE, WORK_WITH_OTHER_CONTENT, release1380('CMS-58597')],
+    },
+    ContentReference: {
+      prefix: 'Content picker; UI hints can constrain the selectable media kind. ',
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.8\.0, selecting Edit on a content reference in Content Manager opens the referenced content for editing instead of closing the edit screen\.$/,
+      ],
+      evidence: [BUILTINS_TABLE, ALLOWED_TYPES_ATTRIBUTE, INHERITED_TYPE_RELEASE, WORK_WITH_OTHER_CONTENT, release1380('CMS-58090')],
+    },
+  };
+  for (const [token, { prefix, patterns, evidence }] of Object.entries(expected)) {
+    const candidateField = field(candidate, token);
+    const editor = candidateField.claims.editorBehavior;
+    assert.equal(editor.status, 'documented', token);
+    assert.ok(editor.value.startsWith(prefix), token);
+    for (const pattern of patterns) assert.match(editor.value, pattern, token);
+    if (evidence) assert.deepEqual(editor.evidence, evidence, token);
+    assert.equal(candidateField.claims.storageShape.status, 'undocumented', token);
+    assert.equal(candidateField.claims.deliveryShape.status, 'undocumented', token);
+  }
+  assert.deepEqual(field(candidate, 'String').renderingOperations[0].constraintKeys, ['StringLength']);
+  assert.deepEqual(field(candidate, 'Int').renderingOperations[0].constraintKeys, ['Range']);
+});
+
+test('CMS 13 model 13.8.0 qualifications stay on their mapped fields', async () => {
+  const candidate = await profile();
+  const mapped = {
+    'CMS-57538': ['Int', 'String'],
+    'CMS-57716': ['XhtmlString'],
+    'CMS-58090': ['ContentReference'],
+    'CMS-58371': ['XhtmlString'],
+    'CMS-58597': ['ContentArea'],
+  };
+  for (const [issue, tokens] of Object.entries(mapped)) {
+    const citing = [];
+    for (const candidateField of candidate.fields) {
+      for (const [claimName, claim] of Object.entries(candidateField.claims)) {
+        if (claim.evidence.some(({ locator }) => locator === release1380(issue).locator)) {
+          assert.equal(claimName, 'editorBehavior', `${candidateField.nativeToken}.${claimName}`);
+          citing.push(candidateField.nativeToken);
+        }
+      }
+    }
+    assert.deepEqual(citing.sort(), tokens, issue);
+  }
+  const qualified = new Set(['ContentArea', 'ContentReference', 'Int', 'String', 'XhtmlString']);
+  for (const candidateField of candidate.fields) {
+    if (qualified.has(candidateField.nativeToken)) continue;
+    for (const [claimName, claim] of Object.entries(candidateField.claims)) {
+      if (typeof claim.value === 'string') {
+        assert.doesNotMatch(claim.value, /13\.8\.0/, `${candidateField.nativeToken}.${claimName}`);
+      }
+    }
+  }
+  for (const helper of ['SelectOne', 'SelectMany', 'AutoSuggestion', 'ReloadOnChange', 'TinyMceConfiguration']) {
+    assert.equal(candidate.fields.some(({ nativeToken }) => nativeToken.includes(helper)), false, helper);
   }
 });
