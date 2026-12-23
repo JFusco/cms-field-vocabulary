@@ -1,3 +1,25 @@
+# Release 1.19.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **optimizely:** qualify CMS 13.8.0 editor fixes (`78e41cd`)
+
+## Fixes
+
+- **catalog:** escape raw HTML in platform docs (`e217253`)
+
+## Other changes
+
+- None.
+
 # Release 1.18.3
 
 ## Summary
