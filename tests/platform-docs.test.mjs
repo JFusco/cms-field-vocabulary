@@ -27,6 +27,11 @@ function unescapeCell(cell) {
   return cell.replaceAll('\\|', '|');
 }
 
+// Prose cells HTML-escape `&` and `<`; the native token code span does not.
+function decodeText(cell) {
+  return unescapeCell(cell).replaceAll('&lt;', '<').replaceAll('&amp;', '&');
+}
+
 function expectedText(claim) {
   if (claim.status === 'undocumented') return 'Undocumented';
   const text = typeof claim.value === 'string' ? claim.value : JSON.stringify(claim.value);
@@ -83,9 +88,9 @@ test('generated platform rows expose each rendered claim with its full qualified
       for (const [column, claimName] of Object.entries(RENDERED_CLAIMS)) {
         const columnIndex = header.indexOf(column);
         assert.notEqual(columnIndex, -1, `${profile.id}: ${column} column`);
-        assert.equal(unescapeCell(cells[columnIndex]), expectedText(field.claims[claimName]), `${label}: ${column}`);
+        assert.equal(decodeText(cells[columnIndex]), expectedText(field.claims[claimName]), `${label}: ${column}`);
       }
-      const evidence = unescapeCell(cells[evidenceColumn]).split('<br>');
+      const evidence = cells[evidenceColumn].split('<br>').map(decodeText);
       for (const [claimName, claim] of Object.entries(field.claims)) {
         for (const { sourceId, locator } of claim.evidence) {
           assert.ok(evidence.includes(`${sourceId} — ${locator}`), `${label}: ${claimName} evidence ${sourceId}`);
@@ -131,4 +136,38 @@ test('platform rows escape table delimiters in claim text and keep version quali
   );
   assert.equal(cells[header.indexOf('Storage shape')], 'Stored as a\\|b');
   assert.equal(cells[header.indexOf('Evidence')], 'fixture.release — Release notes > 2.1.0 \\| fixes');
+});
+
+test('platform rows keep generic type arguments visible instead of emitting raw HTML', () => {
+  const evidence = [{ sourceId: 'fixture.release', locator: 'Release notes > ContentReference<T> & fixes' }];
+  const claim = (value) => ({ status: 'documented', value, evidence });
+  const profile = {
+    id: 'fixture.generic',
+    product: 'Fixture CMS',
+    surface: 'authoring',
+    transport: 'ui',
+    version: { label: '2.x' },
+    extensibility: 'closed-at-profile',
+    fields: [{
+      nativeToken: 'ContentReference<T>',
+      claims: {
+        nativeType: claim('ContentReference<T>'),
+        valueShape: claim({ kind: 'reference' }),
+        typicalUse: { status: 'undocumented', value: null, evidence: [] },
+        editorBehavior: claim('Settings from TinyMceConfiguration.For<T>() apply to A & B.'),
+        storageShape: { status: 'undocumented', value: null, evidence: [] },
+        deliveryShape: { status: 'undocumented', value: null, evidence: [] },
+      },
+      renderingOperations: [],
+    }],
+  };
+  const { header, rows } = parseTable(profileMarkdown(profile));
+  const [cells] = rows;
+  assert.equal(cells[0], '`ContentReference<T>`');
+  assert.equal(
+    cells[header.indexOf('Editor behavior')],
+    'Settings from TinyMceConfiguration.For&lt;T>() apply to A &amp; B.',
+  );
+  assert.equal(cells[header.indexOf('Evidence')], 'fixture.release — Release notes > ContentReference&lt;T> &amp; fixes');
+  assert.doesNotMatch(cells.slice(1).join(' '), /<(?!br>)/);
 });

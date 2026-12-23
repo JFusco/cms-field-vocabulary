@@ -236,7 +236,7 @@ function renderingText(field) {
     if (operation.editTarget) parts.push(`edit target ${operation.editTarget}`);
     if (operation.selection) parts.push(`when ${operation.selection.discriminator}=${operation.selection.equals}`);
     if (operation.prohibitionCodes.length > 0) parts.push(`forbid ${operation.prohibitionCodes.join(', ')}`);
-    return parts.join('; ');
+    return escapeHtmlText(parts.join('; '));
   }).join('<br>');
 }
 
@@ -248,7 +248,13 @@ function evidenceText(field) {
   for (const operation of field.renderingOperations) {
     for (const evidence of operation.evidence || []) ids.add(`${evidence.sourceId} — ${evidence.locator}`);
   }
-  return [...ids].sort().join('<br>');
+  return [...ids].sort().map(escapeHtmlText).join('<br>');
+}
+
+// Markdown parses `<T>`-style text as inline HTML and hides it. Escape it in
+// prose cells; generated `<br>` joiners and code spans stay literal.
+function escapeHtmlText(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 }
 
 function escapeCell(value) {
@@ -258,7 +264,8 @@ function escapeCell(value) {
 export function profileMarkdown(profile) {
   const rows = profile.fields.map((field) => {
     const authorities = [...new Set(field.renderingOperations.map((operation) => operation.authority))].sort().join(', ') || 'undocumented';
-    return `| \`${escapeCell(field.nativeToken)}\` | ${escapeCell(claimText(field.claims.valueShape))} | ${escapeCell(claimText(field.claims.typicalUse))} | ${escapeCell(claimText(field.claims.editorBehavior))} | ${escapeCell(claimText(field.claims.storageShape))} | ${escapeCell(renderingText(field))} | ${escapeCell(authorities)} | ${escapeCell(evidenceText(field))} |`;
+    const claimCell = (claim) => escapeCell(escapeHtmlText(claimText(claim)));
+    return `| \`${escapeCell(field.nativeToken)}\` | ${claimCell(field.claims.valueShape)} | ${claimCell(field.claims.typicalUse)} | ${claimCell(field.claims.editorBehavior)} | ${claimCell(field.claims.storageShape)} | ${escapeCell(renderingText(field))} | ${escapeCell(escapeHtmlText(authorities))} | ${escapeCell(evidenceText(field))} |`;
   });
   return [
     `# ${profile.product}: ${profile.id}`,
