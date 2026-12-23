@@ -6979,10 +6979,18 @@
                 {
                   "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
                   "sourceId": "optimizely-paas.cms13-release-notes-index"
+                },
+                {
+                  "locator": "Work with other content",
+                  "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58597",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "Content area editor. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
+              "value": "Content area editor. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved. From EPiServer.CMS.Core 13.8.0, selecting an asset in a picker, such as Optimizely DAM, no longer removes recent changes from the Visual Builder edit form, such as a block just added to a content area."
             },
             "nativeType": {
               "evidence": [
@@ -7081,10 +7089,18 @@
                 {
                   "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664",
                   "sourceId": "optimizely-paas.cms13-release-notes-index"
+                },
+                {
+                  "locator": "Work with other content",
+                  "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58090",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "Content picker; UI hints can constrain the selectable media kind. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved."
+              "value": "Content picker; UI hints can constrain the selectable media kind. From EPiServer.CMS.Core 13.7.1, allowed-type checks in content pickers, saving and drag and drop accept content whose type inherits from a concrete allowed content type; if a restricted property references content of an inherited type, that content fails validation the next time it is saved. From EPiServer.CMS.Core 13.8.0, selecting Edit on a content reference in Content Manager opens the referenced content for editing instead of closing the edit screen."
             },
             "nativeType": {
               "evidence": [
@@ -7556,10 +7572,18 @@
                 {
                   "locator": "Common property types; Work with other content; ContentReference<T> property type",
                   "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "Select predefined values",
+                  "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57538",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "Number slider."
+              "value": "Number slider. From EPiServer.CMS.Core 13.8.0, when an Int property lists choices from a selection factory that depends on a [ReloadOnChange] property, Visual Builder refreshes the drop-down choices after that property changes, as the All Properties view already did; metadata.FindOwnerContent() in the selection factory returns the new value."
             },
             "nativeType": {
               "evidence": [
@@ -7908,10 +7932,18 @@
                 {
                   "locator": "Common property types; Work with other content; ContentReference<T> property type",
                   "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "Select predefined values",
+                  "sourceId": "optimizely-paas.cms13-builtins"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57538",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "One-row input by default; UIHint.Textarea selects a text area."
+              "value": "One-row input by default; UIHint.Textarea selects a text area. From EPiServer.CMS.Core 13.8.0, when a String property lists choices from a selection factory that depends on a [ReloadOnChange] property, Visual Builder refreshes the drop-down choices after that property changes, as the All Properties view already did; metadata.FindOwnerContent() in the selection factory returns the new value."
             },
             "nativeType": {
               "evidence": [
@@ -8096,10 +8128,18 @@
                 {
                   "locator": "CMS Core > November 18—13.7.0 > Enhancements",
                   "sourceId": "optimizely-paas.cms13-release-notes-index"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57716",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
+                },
+                {
+                  "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58371",
+                  "sourceId": "optimizely-paas.cms13-release-notes-index"
                 }
               ],
               "status": "documented",
-              "value": "TinyMCE HTML editor. From EPiServer.CMS.Core 13.7.0, image and video buttons insert media from CMS or Optimizely DAM, and dragged or pasted images upload to CMS before insertion instead of being stored as embedded data."
+              "value": "TinyMCE HTML editor. From EPiServer.CMS.Core 13.7.0, image and video buttons insert media from CMS or Optimizely DAM, and dragged or pasted images upload to CMS before insertion instead of being stored as embedded data. From EPiServer.CMS.Core 13.8.0, TinyMCE settings configured with TinyMceConfiguration.For<T>() also apply to a block used as an element in a Visual Builder section, which previously showed the default toolbar, and application-specific images in rich text no longer appear broken when content is edited or previewed."
             },
             "nativeType": {
               "evidence": [
