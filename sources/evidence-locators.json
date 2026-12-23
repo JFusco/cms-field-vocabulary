@@ -387,7 +387,12 @@
       "locators": [
         { "locator": "CMS 13 dated release-note entry headings" },
         { "locator": "CMS Core > November 18—13.7.0 > Enhancements" },
-        { "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664" }
+        { "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664" },
+        { "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57538" },
+        { "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57716" },
+        { "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58090" },
+        { "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58371" },
+        { "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58597" }
       ]
     },
     {
