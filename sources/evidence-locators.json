@@ -62,6 +62,7 @@
         { "locator": "Common property types" },
         { "locator": "Common property types; Work with other content; ContentReference<T> property type" },
         { "locator": "ContentReference<T> property type" },
+        { "locator": "Select predefined values" },
         { "locator": "Work with other content" }
       ]
     },

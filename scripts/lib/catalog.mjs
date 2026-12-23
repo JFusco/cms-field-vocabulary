@@ -236,7 +236,7 @@ function renderingText(field) {
     if (operation.editTarget) parts.push(`edit target ${operation.editTarget}`);
     if (operation.selection) parts.push(`when ${operation.selection.discriminator}=${operation.selection.equals}`);
     if (operation.prohibitionCodes.length > 0) parts.push(`forbid ${operation.prohibitionCodes.join(', ')}`);
-    return escapeHtmlText(parts.join('; '));
+    return escapeText(parts.join('; '));
   }).join('<br>');
 }
 
@@ -248,24 +248,24 @@ function evidenceText(field) {
   for (const operation of field.renderingOperations) {
     for (const evidence of operation.evidence || []) ids.add(`${evidence.sourceId} — ${evidence.locator}`);
   }
-  return [...ids].sort().map(escapeHtmlText).join('<br>');
-}
-
-// Markdown parses `<T>`-style text as inline HTML and hides it. Escape it in
-// prose cells; generated `<br>` joiners and code spans stay literal.
-function escapeHtmlText(value) {
-  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+  return [...ids].sort().map(escapeText).join('<br>');
 }
 
 function escapeCell(value) {
   return String(value).replaceAll('|', '\\|').replaceAll('\n', ' ');
 }
 
+// Prose cells are inline Markdown, where `<T>` in a generic signature would
+// parse as a raw HTML tag and disappear. Escape `&` and `<` so the text
+// renders literally; the generator's own `<br>` separators are added after.
+function escapeText(value) {
+  return escapeCell(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+}
+
 export function profileMarkdown(profile) {
   const rows = profile.fields.map((field) => {
     const authorities = [...new Set(field.renderingOperations.map((operation) => operation.authority))].sort().join(', ') || 'undocumented';
-    const claimCell = (claim) => escapeCell(escapeHtmlText(claimText(claim)));
-    return `| \`${escapeCell(field.nativeToken)}\` | ${claimCell(field.claims.valueShape)} | ${claimCell(field.claims.typicalUse)} | ${claimCell(field.claims.editorBehavior)} | ${claimCell(field.claims.storageShape)} | ${escapeCell(renderingText(field))} | ${escapeCell(escapeHtmlText(authorities))} | ${escapeCell(evidenceText(field))} |`;
+    return `| \`${escapeCell(field.nativeToken)}\` | ${escapeText(claimText(field.claims.valueShape))} | ${escapeText(claimText(field.claims.typicalUse))} | ${escapeText(claimText(field.claims.editorBehavior))} | ${escapeText(claimText(field.claims.storageShape))} | ${renderingText(field)} | ${escapeText(authorities)} | ${evidenceText(field)} |`;
   });
   return [
     `# ${profile.product}: ${profile.id}`,

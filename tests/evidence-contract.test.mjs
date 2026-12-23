@@ -271,7 +271,10 @@ test('release-note qualification guard rejects propagation to uncited fields', a
     mutate((byToken) => {
       byToken('LinkItem').value = qualified.value;
     }),
-    ['optimizely-paas.cms13-model.LinkItem.editorBehavior: 13.7.1 qualification lacks its release citation'],
+    [
+      'optimizely-paas.cms13-model.LinkItem.editorBehavior: 13.7.1 qualification lacks its release citation',
+      'optimizely-paas.cms13-model.LinkItem.editorBehavior: 13.8.0 qualification lacks its release citation',
+    ],
   );
   assert.deepEqual(
     mutate((byToken) => {
@@ -283,12 +286,18 @@ test('release-note qualification guard rejects propagation to uncited fields', a
     mutate((byToken) => {
       byToken('ContentArea').evidence = [release];
     }),
-    ['optimizely-paas.cms13-model.ContentArea.editorBehavior: release citation lacks a field mapping'],
+    [
+      'optimizely-paas.cms13-model.ContentArea.editorBehavior: release citation lacks a field mapping',
+      'optimizely-paas.cms13-model.ContentArea.editorBehavior: 13.8.0 qualification lacks its release citation',
+    ],
   );
   assert.deepEqual(
     mutate((byToken) => {
       byToken('ContentReference').value = 'Content picker; UI hints can constrain the selectable media kind.';
     }),
-    ['optimizely-paas.cms13-model.ContentReference.editorBehavior: cites 13.7.1 release without its qualification'],
+    [
+      'optimizely-paas.cms13-model.ContentReference.editorBehavior: cites 13.7.1 release without its qualification',
+      'optimizely-paas.cms13-model.ContentReference.editorBehavior: cites 13.8.0 release without its qualification',
+    ],
   );
 });
