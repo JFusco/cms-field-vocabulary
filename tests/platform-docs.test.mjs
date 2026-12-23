@@ -24,7 +24,7 @@ function splitRow(line) {
 }
 
 function unescapeCell(cell) {
-  return cell.replaceAll('\\|', '|');
+  return cell.replaceAll('\\|', '|').replaceAll('&lt;', '<').replaceAll('&amp;', '&');
 }
 
 function expectedText(claim) {
@@ -85,7 +85,7 @@ test('generated platform rows expose each rendered claim with its full qualified
         assert.notEqual(columnIndex, -1, `${profile.id}: ${column} column`);
         assert.equal(unescapeCell(cells[columnIndex]), expectedText(field.claims[claimName]), `${label}: ${column}`);
       }
-      const evidence = unescapeCell(cells[evidenceColumn]).split('<br>');
+      const evidence = cells[evidenceColumn].split('<br>').map(unescapeCell);
       for (const [claimName, claim] of Object.entries(field.claims)) {
         for (const { sourceId, locator } of claim.evidence) {
           assert.ok(evidence.includes(`${sourceId} — ${locator}`), `${label}: ${claimName} evidence ${sourceId}`);
@@ -131,4 +131,37 @@ test('platform rows escape table delimiters in claim text and keep version quali
   );
   assert.equal(cells[header.indexOf('Storage shape')], 'Stored as a\\|b');
   assert.equal(cells[header.indexOf('Evidence')], 'fixture.release — Release notes > 2.1.0 \\| fixes');
+});
+
+test('platform rows escape raw HTML in prose so generic signatures render literally', () => {
+  const evidence = [{ sourceId: 'fixture.builtins', locator: 'Types > ContentReference<T> property type' }];
+  const claim = (value) => ({ status: 'documented', value, evidence });
+  const profile = {
+    id: 'fixture.profile',
+    product: 'Fixture CMS',
+    surface: 'authoring',
+    transport: 'ui',
+    version: { label: '2.x' },
+    extensibility: 'closed-at-profile',
+    fields: [{
+      nativeToken: 'List<T>',
+      claims: {
+        nativeType: claim('List<T>'),
+        valueShape: claim({ kind: 'string' }),
+        typicalUse: { status: 'undocumented', value: null, evidence: [] },
+        editorBehavior: claim('Settings configured with TinyMceConfiguration.For<T>() & defaults apply.'),
+        storageShape: { status: 'undocumented', value: null, evidence: [] },
+        deliveryShape: { status: 'undocumented', value: null, evidence: [] },
+      },
+      renderingOperations: [],
+    }],
+  };
+  const { header, rows } = parseTable(profileMarkdown(profile));
+  const [cells] = rows;
+  assert.equal(cells[0], '`List<T>`');
+  assert.equal(
+    cells[header.indexOf('Editor behavior')],
+    'Settings configured with TinyMceConfiguration.For&lt;T>() &amp; defaults apply.',
+  );
+  assert.equal(cells[header.indexOf('Evidence')], 'fixture.builtins — Types > ContentReference&lt;T> property type');
 });
