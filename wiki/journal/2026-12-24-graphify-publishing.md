@@ -1,7 +1,7 @@
 ---
 topics: [maintainer-workflow]
-issue: 'https://github.com/JFusco/cms-field-vocabulary/issues/366'
-issues: ['https://github.com/JFusco/cms-field-vocabulary/issues/366']
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/366'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/366']
 ---
 
 # Keep shared Graphify publishing in GitHub
