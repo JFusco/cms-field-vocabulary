@@ -81,11 +81,8 @@ and its approval, and its closing reference never names the dashboard.
 
 ## Code map
 
-Graphify 0.9.36 maps src/ and maintained scripts. The code map was introduced from local AST extraction without model calls. A repository-local
-skill guides CLI queries and source verification. Native post-commit and
-post-checkout hooks refresh the shared map; each clone runs `graphify hook install` to register its hooks and local merge driver. The shareable graph,
-HTML, report, manifest, analysis, and labels are committed. Caches, machine
-paths, and query memory remain local; `graphify-out/memory/` stays empty.
+The code map covers maintained source and scripts. Keep the manifest, caches,
+machine paths and query memory local. Leave `graphify-out/memory/` empty.
 
 The context wiki is the authority for rationale and change history, and its
 graph indexes Markdown only. Graphify's code map does not add wiki graph nodes
@@ -93,7 +90,7 @@ or install agent tool hooks.
 
 Tracked by [cms-field-vocabulary issue 86](https://github.com/JFusco/cms-field-vocabulary/issues/86).
 
-Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. Native hooks provide local previews. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
+Graphify 0.9.105 maps maintained code. GitHub checks for changed inputs after merges and publishes updated artifacts through a map-only pull request after Quality, Commit message lint and Wiki integrity pass on the generated head. [Graphify delivery](../journal/2026-11-29-project-code-graph.md)
 
 The map refresh verifies the recorded source revision after rebuilding. [Freshness check](../journal/2026-11-29-verified-graphify-source.md)
 
@@ -129,3 +126,10 @@ npm can expose a package before its signed attestation reaches every registry re
 Node accepts whole milliseconds for the request timeout. A shortened fetch can time out with less than one millisecond left on the verification clock. Treat that response as a terminal wait, keep the pending attestation evidence and avoid a fresh verification pass. Ordinary request timeouts continue through the original error path. See the [implementation record](../journal/2026-12-15-handle-fractional-npm-timeouts.md).
 
 - 2026-12-21 — Use repository access for discovery, spread the scheduled sweeps and verify the outcome of a failed merge without repeating it. [Journal](../journal/2026-12-21-wiki-merge-recovery.md)
+
+## Shared code map
+
+GitHub publishes the six shared Graphify files through a checked pull request.
+Keep local previews isolated so ordinary Git operations leave the map clean.
+See the [Graphify skill](../../.agents/skills/graphify/SKILL.md) and the
+[publishing decision](../journal/2026-12-24-graphify-publishing.md).
