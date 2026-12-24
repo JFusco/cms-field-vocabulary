@@ -1,3 +1,22 @@
+# CMS Field Vocabulary — agent guide
+
+## Project scope
+
+Maintain native CMS field types and generate consumer contracts. Ground
+vendor tokens in [official sources](sources/official-sources.json). Record
+a source ID and stable locator for each documented claim. Mark unsupported
+claims as `undocumented` and keep consumer policy separate from vendor facts.
+
+## Development and verification
+
+Use Node 24.14+ and the pnpm version pinned in `package.json`.
+Run `pnpm install --frozen-lockfile`. Before opening the PR, run
+
+- `pnpm run release:preflight`
+- `pnpm run verify:ci`
+- `pnpm run test:packed`
+- `npm pack --dry-run --ignore-scripts`
+
 ## Commit message standard
 
 Use a specific `type(scope): action` subject with an action verb and a subject
@@ -7,67 +26,70 @@ impact, or tradeoff is not clear from the diff; wrap body and footer lines at
 Follow this repository's commitlint configuration for allowed types, scopes,
 and other enforced rules. Avoid vague or ticket-only subjects.
 
+## Git delivery flow
+
+For Office assignments, follow the supplied instructions. The Office owns
+publication and closeout. For interactive delivery, use these steps.
+
+1. Start from current `main`. In a safe checkout, switch to `main` and run
+   `git pull --ff-only`. If the checkout is busy or has local work, fetch
+   `origin/main` and use a clean, isolated worktree. Preserve unrelated edits.
+2. Create one actionable issue with existing labels
+   using `github-issue-creator`, or reuse the issue the request names.
+   Read back the saved issue and labels before creating the branch.
+3. Create `codex/<issue-number>-<short-slug>` from the updated base.
+4. Implement only the issue scope. Record executed plans in the wiki in
+   this delivery. Merge sync journals substantive PRs. Run focused tests
+   and all four verification commands above.
+5. Review the staged diff. Commit only intended files with a scoped
+   Conventional Commit and push the issue branch. Never bypass hooks,
+   failing checks or branch protection. Never push directly to `main`.
+6. Use a conventional title and the exact `.github/pull_request_template.md`
+   headings in order. Replace placeholders, include `Closes #<issue-number>`,
+   record checks, risks and rollback, and complete the checklist. Run
+   `pnpm run lint:pr` before opening the PR against `main`. Read back the
+   saved title, body, issue link and head.
+7. Resolve review findings and verify required checks on the current PR
+   head. Repeat after edits. Verify the saved PR and readiness review.
+   The Office merges board-delivered PRs after
+   review and checks pass. Only The Office merges Pin Courier and retained
+   Dependabot PRs. For other interactive work, stop at the verified PR
+   unless the user authorizes merging. Never enable auto-merge.
+8. Verify the merged PR, head, issue closure and board status. Remove only
+   this delivery’s local and remote branches whose tips match the merged
+   head, clean temporary worktrees and scratch files. Preserve dirty,
+   advanced, unmerged or unrelated work and retained evidence.
+
+## Dependency updates
+
+The Office picks up eligible Pin Courier and Dependabot PRs automatically.
+It verifies bot commits, reviews and checks the current head, honors holds,
+merges only the expected SHA and records and verifies the result. Use Office
+holds for recovery. Never add a competing merge path. Branch protection
+remains deferred.
+
+Renovate's Dependency Dashboard issue tracks updates; it is never a delivery
+target. At intake, deliver an approved dependency PR or a separate issue scoped
+to one concrete upgrade, and name that upgrade and its approval. Close only the
+target; no closing reference may name the dashboard.
+
+## Release rules
+
+- A qualifying merge to `main` starts the `Release` workflow, the sole
+  publisher of `cms-field-vocabulary`. Conventional commits determine the
+  version. Never edit the version, changelog, tag or GitHub Release by hand.
+- `scripts/semantic-release-notes.cjs` generates `Summary`, `Breaking changes`,
+  `Features`, `Fixes` and `Other changes` exactly once in order. Never omit
+  sections or write the notes manually or with AI.
+- Use GitHub permissions and npm trusted publishing via OIDC. Never add
+  release-note AI credentials or a long-lived npm token.
+- When asked to monitor a release, verify the workflow revision, tag,
+  GitHub Release, npm version and provenance. After a partial failure,
+  inspect all four external results before retrying.
+
 ## Graphify repository workflow
 
 Use the [Graphify skill](.agents/skills/graphify/SKILL.md) for maintained code in src/, scripts/. GitHub refreshes the shared code map after mapped source reaches main. The canonical map-only PR merges after its current-head checks pass.
-
-## Git delivery flow
-
-For repository changes that include delivery, complete this sequence:
-
-1. Confirm the worktree is safe to switch, then switch to `main` and run
-   `git pull --ff-only` so the branch point is the current remote main.
-2. Create one actionable GitHub issue with the repository's canonical labels
-   using the `github-issue-creator` workflow, and read the saved issue back
-   before creating downstream artifacts.
-3. Create `codex/<issue-number>-<short-slug>` from that updated `main`.
-4. Implement only the issue scope, record an executed plan in the wiki in the
-   same delivery (merge sync journals every substantive merged PR), and run
-   `pnpm run verify:ci`.
-5. Commit with a valid conventional message, then push the issue branch with
-   ordinary Git commands.
-6. Open a pull request with a conventional title and the canonical
-   `.github/pull_request_template.md` body. Keep its level-two headings exactly
-   once and in order; replace every placeholder with meaningful content,
-   include `Closes #<issue-number>`, record verification and risk/rollback,
-   and complete every required checkbox. Run `pnpm run lint:pr` before opening
-   the PR and read the saved PR back afterward.
-7. The Office harness merges every board-delivered PR once its applicable
-   checks pass, its readiness review passes and the saved PR and head are
-   verified (Joe, 2026-11-18). Outside the Office, delivery stops at the
-   verified PR unless the user authorizes merging; never enable auto-merge.
-   Never merge failed content or bypass branch protections. A merged
-   qualifying PR starts the release described below.
-8. Once a PR merges, by the Office, an agent or Joe, clean up what the
-   delivery created: delete the remote branch if GitHub kept it, the local
-   branch and any worktree used for it, and remove scratch or temporary files
-   the delivery left outside the repository. Delete only when the PR merged
-   and the branch tip is the merged head; ask before removing a worktree with
-   uncommitted changes. Never delete an unmerged branch.
-
-
-## Release cycle
-
-This repository publishes the public `cms-field-vocabulary` npm package. A
-release begins when a qualifying PR merges to `main`, by the Office under the
-delivery flow above or by the user. Nothing in that flow tags, versions, or
-publishes by hand.
-
-- `scripts/semantic-release-notes.cjs` generates release notes from conventional
-  commits with `Summary`, `Breaking changes`, `Features`, `Fixes`, and
-  `Other changes` exactly once and in that order. Never hand-author, AI-generate,
-  or conditionally omit this structure.
-- Conventional commits determine the semantic version. Do not edit the package
-  version, changelog, release tag, or GitHub Release manually.
-- Before opening the PR, run `pnpm run release:preflight`,
-  `pnpm run verify:ci`, `pnpm run test:packed`, and
-  `npm pack --dry-run --ignore-scripts`.
-- After a merge, the `Release` workflow is the only publisher.
-  It uses GitHub permissions and npm trusted publishing through OIDC; do not add
-  release-note AI credentials or a long-lived npm token.
-- When asked to monitor a release, verify the workflow revision, Git tag, GitHub
-  Release, npm version, and provenance. If a run fails after an external side
-  effect, inspect all four surfaces before retrying.
 
 <!-- wiki-skill:start -->
 ## Context wiki
@@ -89,17 +111,3 @@ Use `wiki/` as this repository's durable record of executed plans, decisions, an
 
 This managed block was installed for Codex, Cursor, and Claude (via `@AGENTS.md` in `CLAUDE.md`).
 <!-- wiki-skill:end -->
-
-## Dependency merge ownership
-
-The Office is the sole dependency-merge owner for Pin Courier and retained
-Dependabot PRs. Joe or a maintainer places a Dependabot PR card in Ready for the
-existing board pickup path; do not add Dependabot to automatic adoption. Office
-retains verified bot-commit qualification, current-head review/checks, holds,
-expected-SHA merging, durable effects and read-back. Use Office holds during
-recovery; never add another automatic merge path. Branch protection is deferred.
-
-Renovate's Dependency Dashboard issue tracks updates; it is never a delivery
-target. At intake, deliver an approved dependency PR or a separate issue scoped
-to one concrete upgrade, and name that upgrade and its approval. Close only the
-target; no closing reference may name the dashboard.
