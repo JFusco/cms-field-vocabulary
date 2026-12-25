@@ -100,6 +100,11 @@ test('CMS 13 model XhtmlString editor claim is qualified to CMS Core 13.7.0', as
   );
 });
 
+const cms1380 = (bug) => ({
+  sourceId: 'optimizely-paas.cms13-release-notes-index',
+  locator: `CMS Core > December 15—13.8.0 > Bug fixes > ${bug}`,
+});
+
 test('CMS 13 admin XHTML editor claim is qualified to CMS Core 13.7.0', async () => {
   const compiled = await compileCatalog();
   const admin = compiled.profiles.find((candidate) => candidate.id === 'optimizely-paas.cms13-admin');
@@ -114,7 +119,8 @@ test('CMS 13 admin XHTML editor claim is qualified to CMS Core 13.7.0', async ()
     {
       sourceId: 'optimizely-paas.cms13-release-notes-index',
       locator: 'CMS Core > November 18—13.7.0 > Enhancements',
-    },
+    },    cms1380('CMS-57716'),
+    cms1380('CMS-58371'),
   ]);
   assert.deepEqual(xhtml.claims.valueShape.value, { kind: 'rich-text', nullable: true });
   assert.equal(xhtml.claims.storageShape.status, 'undocumented');
@@ -146,6 +152,7 @@ test('CMS 13 admin Content Reference inherited-type checks are qualified to CMS 
     { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Allowed Content Types' },
     { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Restricted Content Types' },
     release,
+    cms1380('CMS-58090'),
   ]);
   assert.deepEqual(reference.claims.valueShape.value, { kind: 'reference', nullable: true });
   assert.equal(
@@ -232,6 +239,77 @@ test('CMS 13 model inherited-type qualification excludes fields without AllowedT
       false,
       token,
     );
+  }
+});
+
+test('CMS 13 admin editor claims are qualified to CMS Core 13.8.0 fixes', async () => {
+  const compiled = await compileCatalog();
+  const admin = compiled.profiles.find((candidate) => candidate.id === 'optimizely-paas.cms13-admin');
+  assert.ok(admin);
+  const expected = {
+    'Drop-down list': {
+      mapping: { sourceId: 'optimizely-paas.cms13-choice-property', locator: 'Choice Type > Drop-down list' },
+      bugs: ['CMS-57538'],
+      patterns: [
+        /^Single-select drop-down\. From EPiServer\.CMS\.Core 13\.8\.0, /,
+        /drop-down list whose choices depend on another property refreshes its choices after that property changes/,
+      ],
+    },
+    'XHTML string (>255)': {
+      mapping: { sourceId: 'optimizely-paas.cms13-text-property', locator: 'Text Type > XHTML string (>255)' },
+      bugs: ['CMS-57716', 'CMS-58371'],
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.7\.0, image and video buttons/,
+        /From EPiServer\.CMS\.Core 13\.8\.0, TinyMCE settings configured with TinyMceConfiguration\.For<T>\(\) apply to a block used as an element/,
+        /application-specific images in rich text display correctly when content is edited or previewed\.$/,
+      ],
+    },
+    'Content Reference': {
+      mapping: { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Content Type > Note following Content Reference' },
+      bugs: ['CMS-58090'],
+      patterns: [
+        /From EPiServer\.CMS\.Core 13\.7\.1, content picker/,
+        /From EPiServer\.CMS\.Core 13\.8\.0, selecting Edit on a content reference opens the referenced content for editing in Content Manager/,
+        /Content Reference is the only Content Type option available for elements\.$/,
+      ],
+    },
+    'Content Area': {
+      mapping: { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Content Type > Content Area' },
+      bugs: ['CMS-58597'],
+      patterns: [
+        /^Content area editor\. From EPiServer\.CMS\.Core 13\.8\.0, /,
+        /selecting an asset in a Visual Builder picker, such as Optimizely DAM, no longer removes recent saved changes/,
+        /Not available for elements; Content Reference is the only Content Type option available for elements\.$/,
+      ],
+    },
+  };
+  for (const [token, { mapping, bugs, patterns }] of Object.entries(expected)) {
+    const editor = field(admin, token).claims.editorBehavior;
+    assert.equal(editor.status, 'documented', token);
+    for (const pattern of patterns) assert.match(editor.value, pattern, token);
+    assert.ok(
+      editor.evidence.some((entry) => entry.sourceId === mapping.sourceId && entry.locator === mapping.locator),
+      token,
+    );
+    const cited = editor.evidence.filter(({ locator }) => locator.includes('13.8.0')).map(({ locator }) => locator);
+    assert.deepEqual(
+      cited,
+      bugs.map((bug) => cms1380(bug).locator),
+      token,
+    );
+  }
+
+  for (const excluded of admin.fields.filter(({ nativeToken }) => !(nativeToken in expected))) {
+    for (const [name, claim] of Object.entries(excluded.claims)) {
+      if (typeof claim.value === 'string') {
+        assert.doesNotMatch(claim.value, /13\.8\.0/, `${excluded.nativeToken} ${name}`);
+      }
+      assert.equal(
+        (claim.evidence ?? []).some(({ locator }) => locator.includes('13.8.0')),
+        false,
+        `${excluded.nativeToken} ${name}`,
+      );
+    }
   }
 });
 

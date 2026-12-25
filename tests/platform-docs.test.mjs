@@ -165,3 +165,37 @@ test('platform rows escape raw HTML in prose so generic signatures render litera
   );
   assert.equal(cells[header.indexOf('Evidence')], 'fixture.builtins — Types > ContentReference&lt;T> property type');
 });
+
+test('platform rows keep generic type arguments visible instead of emitting raw HTML', () => {
+  const evidence = [{ sourceId: 'fixture.release', locator: 'Release notes > ContentReference<T> & fixes' }];
+  const claim = (value) => ({ status: 'documented', value, evidence });
+  const profile = {
+    id: 'fixture.generic',
+    product: 'Fixture CMS',
+    surface: 'authoring',
+    transport: 'ui',
+    version: { label: '2.x' },
+    extensibility: 'closed-at-profile',
+    fields: [{
+      nativeToken: 'ContentReference<T>',
+      claims: {
+        nativeType: claim('ContentReference<T>'),
+        valueShape: claim({ kind: 'reference' }),
+        typicalUse: { status: 'undocumented', value: null, evidence: [] },
+        editorBehavior: claim('Settings from TinyMceConfiguration.For<T>() apply to A & B.'),
+        storageShape: { status: 'undocumented', value: null, evidence: [] },
+        deliveryShape: { status: 'undocumented', value: null, evidence: [] },
+      },
+      renderingOperations: [],
+    }],
+  };
+  const { header, rows } = parseTable(profileMarkdown(profile));
+  const [cells] = rows;
+  assert.equal(cells[0], '`ContentReference<T>`');
+  assert.equal(
+    cells[header.indexOf('Editor behavior')],
+    'Settings from TinyMceConfiguration.For&lt;T>() apply to A &amp; B.',
+  );
+  assert.equal(cells[header.indexOf('Evidence')], 'fixture.release — Release notes > ContentReference&lt;T> &amp; fixes');
+  assert.doesNotMatch(cells.slice(1).join(' '), /<(?!br>)/);
+});
