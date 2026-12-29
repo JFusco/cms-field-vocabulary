@@ -9,7 +9,7 @@ claims as `undocumented` and keep consumer policy separate from vendor facts.
 
 ## Development and verification
 
-Use Node 24.14+ and the pnpm version pinned in `package.json`.
+Use the Node version in `.nvmrc` and the pnpm version in `package.json`.
 Run `pnpm install --frozen-lockfile`. Before opening the PR, run
 
 - `pnpm run release:preflight`
