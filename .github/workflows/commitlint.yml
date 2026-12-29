@@ -26,10 +26,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.14.0"
+          node-version: "26.15.1"
 
       - name: Enable pnpm via Corepack
-        run: corepack enable && corepack install
+        run: npm install --global corepack@0.37.0 && corepack enable && corepack install
 
       - name: Identify trusted Pin Courier PR
         id: pin_courier
