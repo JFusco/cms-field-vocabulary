@@ -7,7 +7,7 @@ The repository publishes the public unscoped `cms-field-vocabulary` package thro
 
 ## Current state
 
-- Node 24.14.0 and pnpm 11.1.1 are pinned; the lockfile and pnpm build allowlist are committed.
+- Node 26.15.1 is pinned in `.nvmrc` and every workflow, and pnpm in `package.json`; the lockfile and pnpm build allowlist are committed.
 - Offline hooks run commitlint, staged linting, catalog validation, generated-output checks, wiki lifecycle work, full verification, and packed-consumer tests.
 - GitHub workflows cover commit and PR-body linting, quality, release, wiki integrity/sync, issue-state sync, and vendor-document freshness.
 - Privileged release-workflow actions are pinned to reviewed full SHAs on their existing release lines. Other official JavaScript actions run on their native Node 24 majors (`checkout@v7`, `setup-node@v7`, `cache@v6`, `upload-artifact@v7`, and `github-script@v9`); no runtime-forcing compatibility flag remains.
@@ -20,6 +20,8 @@ The repository publishes the public unscoped `cms-field-vocabulary` package thro
 - Packed ESM and CommonJS fixtures exercise the actual tarball and the closed consumer CLI contract before publication.
 
 ## Decisions
+
+- 2026-12-28 — Run development, Quality and Release on Node 26 LTS while the published `engines.node` floor stays `>=24.14.0` ([issue #387](https://github.com/JFusco/cms-field-vocabulary/issues/387)). The queued semantic-release majors require Node `>=26.13`, but they are development dependencies and do not narrow consumer support, so Quality repeats the packed-consumer check on the floor. Quality and Release install with strict engines because pnpm otherwise only warns, which let the changelog v8 update pass on an unsupported runtime. Node 25 and later do not bundle Corepack, so workflows install a pinned version. `tests/changelog-plugin.test.mjs` runs the configured changelog plugin through semantic-release in a disposable repository and stops before any commit, tag or publication.
 
 - 2026-12-09 — Before squash-merging a pull request that changes shipped package content, inspect the final squash subject and body for an inherited `[skip release]` marker and confirm its absence in the landed commit ([issue #267](https://github.com/JFusco/cms-field-vocabulary/issues/267), [journal](../journal/2026-12-09-inspect-squash-message-release-marker.md)).
 
