@@ -100,7 +100,7 @@ test('CMS 13 model XhtmlString editor claim is qualified to CMS Core 13.7.0', as
   );
 });
 
-const cms1380 = (bug) => ({
+const release1380 = (bug) => ({
   sourceId: 'optimizely-paas.cms13-release-notes-index',
   locator: `CMS Core > December 15—13.8.0 > Bug fixes > ${bug}`,
 });
@@ -119,8 +119,9 @@ test('CMS 13 admin XHTML editor claim is qualified to CMS Core 13.7.0', async ()
     {
       sourceId: 'optimizely-paas.cms13-release-notes-index',
       locator: 'CMS Core > November 18—13.7.0 > Enhancements',
-    },    cms1380('CMS-57716'),
-    cms1380('CMS-58371'),
+    },
+    release1380('CMS-57716'),
+    release1380('CMS-58371'),
   ]);
   assert.deepEqual(xhtml.claims.valueShape.value, { kind: 'rich-text', nullable: true });
   assert.equal(xhtml.claims.storageShape.status, 'undocumented');
@@ -152,7 +153,7 @@ test('CMS 13 admin Content Reference inherited-type checks are qualified to CMS 
     { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Allowed Content Types' },
     { sourceId: 'optimizely-paas.cms13-content-property', locator: 'Configure Content property > Restricted Content Types' },
     release,
-    cms1380('CMS-58090'),
+    release1380('CMS-58090'),
   ]);
   assert.deepEqual(reference.claims.valueShape.value, { kind: 'reference', nullable: true });
   assert.equal(
@@ -284,19 +285,19 @@ test('CMS 13 admin editor claims are qualified to CMS Core 13.8.0 fixes', async 
     },
   };
   for (const [token, { mapping, bugs, patterns }] of Object.entries(expected)) {
-    const editor = field(admin, token).claims.editorBehavior;
+    const { editorBehavior: editor, nativeType } = field(admin, token).claims;
+    if (token === 'Content Reference') {
+      assert.ok(nativeType.evidence.some((entry) =>
+        entry.sourceId === mapping.sourceId && entry.locator === 'Content Type > Content Reference'), token);
+    }
     assert.equal(editor.status, 'documented', token);
     for (const pattern of patterns) assert.match(editor.value, pattern, token);
     assert.ok(
       editor.evidence.some((entry) => entry.sourceId === mapping.sourceId && entry.locator === mapping.locator),
       token,
     );
-    const cited = editor.evidence.filter(({ locator }) => locator.includes('13.8.0')).map(({ locator }) => locator);
-    assert.deepEqual(
-      cited,
-      bugs.map((bug) => cms1380(bug).locator),
-      token,
-    );
+    const cited = editor.evidence.filter(({ locator }) => locator.includes('13.8.0'));
+    assert.deepEqual(cited, bugs.map(release1380), token);
   }
 
   for (const excluded of admin.fields.filter(({ nativeToken }) => !(nativeToken in expected))) {
@@ -313,10 +314,6 @@ test('CMS 13 admin editor claims are qualified to CMS Core 13.8.0 fixes', async 
   }
 });
 
-const release1380 = (issue) => ({
-  sourceId: 'optimizely-paas.cms13-release-notes-index',
-  locator: `CMS Core > December 15—13.8.0 > Bug fixes > ${issue}`,
-});
 const SELECT_PREDEFINED_VALUES = { sourceId: 'optimizely-paas.cms13-builtins', locator: 'Select predefined values' };
 const WORK_WITH_OTHER_CONTENT = { sourceId: 'optimizely-paas.cms13-builtins', locator: 'Work with other content' };
 
