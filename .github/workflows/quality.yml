@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.14.0"
+          node-version: "26.15.1"
       - name: Classify verification scope
         id: scope
         env:
@@ -66,7 +66,7 @@ jobs:
           node scripts/wiki/check.cjs
       - name: Enable pnpm via Corepack
         if: steps.scope.outputs.full == 'true'
-        run: corepack enable && corepack install
+        run: npm install --global corepack@0.37.0 && corepack enable && corepack install
       - name: Get pnpm store path
         if: steps.scope.outputs.full == 'true'
         id: pnpm-cache
@@ -81,10 +81,18 @@ jobs:
             ${{ runner.os }}-pnpm-store-
       - name: Install dependencies
         if: steps.scope.outputs.full == 'true'
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --config.engine-strict=true
       - name: Run complete non-fixing quality gate
         if: steps.scope.outputs.full == 'true'
         run: pnpm run verify:ci
       - name: Verify packed consumer offline
         if: steps.scope.outputs.full == 'true'
         run: pnpm run test:packed
+      - name: Setup the published Node floor
+        if: steps.scope.outputs.full == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.14.0"
+      - name: Verify packed consumer on the published Node floor
+        if: steps.scope.outputs.full == 'true'
+        run: node scripts/verify-packed-consumer.mjs

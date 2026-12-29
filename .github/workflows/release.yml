@@ -31,10 +31,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.14.0"
+          node-version: "26.15.1"
 
       - name: Enable pnpm via Corepack
-        run: corepack enable && corepack install
+        run: npm install --global corepack@0.37.0 && corepack enable && corepack install
 
       - name: Get pnpm store path
         id: pnpm-cache
@@ -49,7 +49,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --config.engine-strict=true
 
       - name: Reject aggregated breaking-change bodies
         run: pnpm run release:preflight
@@ -110,7 +110,7 @@ jobs:
         id: courier
         if: ${{ always() && steps.released.outputs.published == 'true' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}

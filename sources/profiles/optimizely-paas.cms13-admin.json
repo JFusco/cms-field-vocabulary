@@ -72,7 +72,7 @@
         "nullable": true
       },
       "typicalUse": "One value selected from predefined choices.",
-      "editorBehavior": "Single-select drop-down.",
+      "editorBehavior": "Single-select drop-down. From EPiServer.CMS.Core 13.8.0, a Visual Builder drop-down list whose choices depend on another property refreshes its choices after that property changes, as it already did in the All Properties view.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [],
@@ -93,6 +93,10 @@
           {
             "sourceId": "optimizely-paas.cms13-choice-property",
             "locator": "Choice Type > Drop-down list"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57538"
           }
         ]
       }
@@ -188,7 +192,7 @@
         "itemKind": "content"
       },
       "typicalUse": "Ordered collections of content.",
-      "editorBehavior": "Content area editor. Not available for elements; Content Reference is the only Content Type option available for elements.",
+      "editorBehavior": "Content area editor. From EPiServer.CMS.Core 13.8.0, selecting an asset in a Visual Builder picker, such as Optimizely DAM, no longer removes recent saved changes, such as a block just added to a content area, from the edit form. Not available for elements; Content Reference is the only Content Type option available for elements.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [],
@@ -213,6 +217,10 @@
           {
             "sourceId": "optimizely-paas.cms13-content-property",
             "locator": "Content Type > Note following Content Reference"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58597"
           }
         ]
       }
@@ -272,7 +280,7 @@
         "nullable": true
       },
       "typicalUse": "References to content.",
-      "editorBehavior": "Content selector. A typed Reference Type limits the picker to matching content types; a global contract also offers connected types that implement that contract. From EPiServer.CMS.Core 13.7.1, content picker, save and drag-and-drop checks recognize content whose type inherits from a concrete allowed content type; Restricted Content Types still apply, and content referencing an inherited type that a restricted property disallows fails validation on its next save. Content Reference is the only Content Type option available for elements.",
+      "editorBehavior": "Content selector. A typed Reference Type limits the picker to matching content types; a global contract also offers connected types that implement that contract. From EPiServer.CMS.Core 13.7.1, content picker, save and drag-and-drop checks recognize content whose type inherits from a concrete allowed content type; Restricted Content Types still apply, and content referencing an inherited type that a restricted property disallows fails validation on its next save. From EPiServer.CMS.Core 13.8.0, selecting Edit on a content reference opens the referenced content for editing in Content Manager instead of closing the edit screen. Content Reference is the only Content Type option available for elements.",
       "storageShape": null,
       "deliveryShape": "Optimizely Graph returns the full typed object for a specific Reference Type, but only contentLink when Reference Type is Any with allowed content types.",
       "renderingOperations": [],
@@ -309,6 +317,10 @@
           {
             "sourceId": "optimizely-paas.cms13-release-notes-index",
             "locator": "CMS Core > December 1—13.7.1 > Bug fixes > CMS-58664"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58090"
           }
         ],
         "deliveryShape": [
@@ -698,7 +710,7 @@
         "nullable": true
       },
       "typicalUse": "Long formatted text.",
-      "editorBehavior": "XHTML rich-text (TinyMCE) editor. From EPiServer.CMS.Core 13.7.0, image and video buttons insert media from CMS or Optimizely DAM, and dragged or pasted images upload to CMS before insertion instead of being stored as embedded data.",
+      "editorBehavior": "XHTML rich-text (TinyMCE) editor. From EPiServer.CMS.Core 13.7.0, image and video buttons insert media from CMS or Optimizely DAM, and dragged or pasted images upload to CMS before insertion instead of being stored as embedded data. From EPiServer.CMS.Core 13.8.0, TinyMCE settings configured with TinyMceConfiguration.For<T>() apply to a block used as an element in a Visual Builder section instead of the default toolbar, and application-specific images in rich text display correctly when content is edited or previewed.",
       "storageShape": null,
       "deliveryShape": null,
       "renderingOperations": [],
@@ -723,6 +735,14 @@
           {
             "sourceId": "optimizely-paas.cms13-release-notes-index",
             "locator": "CMS Core > November 18—13.7.0 > Enhancements"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-57716"
+          },
+          {
+            "sourceId": "optimizely-paas.cms13-release-notes-index",
+            "locator": "CMS Core > December 15—13.8.0 > Bug fixes > CMS-58371"
           }
         ]
       }
