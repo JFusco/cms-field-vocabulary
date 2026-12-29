@@ -1,3 +1,25 @@
+# Release 1.20.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **optimizely:** qualify CMS 13.8.0 editor fixes (`66752c6`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.19.0
 
 ## Summary
