@@ -6,11 +6,12 @@ Use [SECURITY.md](./SECURITY.md) instead of a public issue for vulnerabilities.
 
 ## Development setup
 
-The repository requires Node.js 24.14.0 or newer and pnpm 11.1.1.
+The published package supports Node.js 24.14.0 or newer. Repository development, Quality and Release use the exact Node version in `.nvmrc`, because the release tooling needs a newer runtime than consumers do. That Node release does not bundle Corepack, so install it before activating the pnpm version pinned in `package.json`.
 
 ```sh
+npm install --global corepack@0.37.0
 corepack enable
-corepack prepare pnpm@11.1.1 --activate
+corepack install
 pnpm install --frozen-lockfile
 ```
 
