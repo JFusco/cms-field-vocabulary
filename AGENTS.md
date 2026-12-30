@@ -7,6 +7,21 @@ vendor tokens in [official sources](sources/official-sources.json). Record
 a source ID and stable locator for each documented claim. Mark unsupported
 claims as `undocumented` and keep consumer policy separate from vendor facts.
 
+## Code and folder structure
+
+Author native fields in `sources/profiles/` and register evidence in
+`sources/official-sources.json`. Keep agent policy in `profiles/agent/`
+and consumer routing in `profiles/consumers/`. Put runtime code in `src/`,
+build tools in `scripts/` and behavior tests in `tests/`.
+
+Keep files focused on one responsibility. Follow the surrounding folder
+layout and naming conventions. Split independent behavior into its own file
+and test it at the boundary it changes.
+
+### Project workflows
+
+[Verification](#development-and-verification) · [Git delivery](#git-delivery-flow) · [Graphify](#graphify-repository-workflow) · [Context wiki](#context-wiki)
+
 ## Development and verification
 
 Use the Node version in `.nvmrc` and the pnpm version in `package.json`.
