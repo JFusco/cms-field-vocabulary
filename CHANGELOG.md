@@ -1,3 +1,25 @@
+# Release 1.20.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **agents:** clarify folder structure and project workflows (`4b16c93`)
+
 # Release 1.20.0
 
 ## Summary
