@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "sitecore-on-prem.xp1051-authoring",
+  "platform": "sitecore-on-prem",
+  "product": "Sitecore Experience Platform",
+  "version": {
+    "mode": "pinned",
+    "label": "XP 10.5.1"
+  },
+  "surface": "authoring",
+  "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+  "extensibility": "open",
+  "notes": [
+    "XP supports custom field types and editors; the documented built-ins are not a closed instance enum.",
+    "Native field labels preserve the exact spelling and case of the XP 10.5 simple field types guide. Sitecore versions that guide as 10.5, so its use for 10.5.1 is an applicability inference.",
+    "The Link, Developer and System field type pages are not reviewed for this profile. Their absence here does not mean that XP 10.5.1 removed those types.",
+    "The 10.5.1 release notes fix the Insert Sitecore Link dialog (PDXP-875) without naming a native field type, so no field claim cites that fix.",
+    "Existing XP 10.4 claims are not carried forward; claims without XP 10.5 evidence stay undocumented."
+  ],
+  "sourceIds": [
+    "sitecore-xp105.simple-field-types",
+    "sitecore-xp1051.release-notes"
+  ],
+  "defaultEvidence": {
+    "sourceId": "sitecore-xp105.simple-field-types",
+    "locator": "Simple and List field type sections"
+  },
+  "fields": [
+    "Checkbox",
+    "Date",
+    "Datetime",
+    "File",
+    "Image",
+    "Integer",
+    "Number",
+    "Password",
+    "Single-Line Text",
+    "Multi-Line Text",
+    {
+      "nativeToken": "Rich Text",
+      "valueShape": null,
+      "typicalUse": null,
+      "editorBehavior": "Show Editor opens the Rich Text Editor. From Sitecore XP 10.5.1, XHTML validation accepts valid WAI-ARIA attributes without reporting validation errors, and the Strip Span Elements option in the Format Stripper removes <span> elements immediately after content is pasted from Microsoft Word with Paste from Word.",
+      "storageShape": null,
+      "deliveryShape": null,
+      "renderingOperations": [],
+      "claimEvidence": {
+        "editorBehavior": [
+          {
+            "sourceId": "sitecore-xp105.simple-field-types",
+            "locator": "The Rich Text field type"
+          },
+          {
+            "sourceId": "sitecore-xp1051.release-notes",
+            "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-30095"
+          },
+          {
+            "sourceId": "sitecore-xp1051.release-notes",
+            "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-27275"
+          }
+        ]
+      }
+    },
+    {
+      "nativeToken": "Multilist with Search",
+      "valueShape": null,
+      "typicalUse": null,
+      "editorBehavior": "Shows search results as selectable items. From Sitecore XP 10.5.1, results are in the language being edited, without unrelated items when content exists in several languages.",
+      "storageShape": null,
+      "deliveryShape": null,
+      "renderingOperations": [],
+      "claimEvidence": {
+        "editorBehavior": [
+          {
+            "sourceId": "sitecore-xp105.simple-field-types",
+            "locator": "The List field types > The Multilist with Search field type"
+          },
+          {
+            "sourceId": "sitecore-xp1051.release-notes",
+            "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-31039"
+          }
+        ]
+      }
+    },
+    "Treelist with Search",
+    "Checklist",
+    "Droplist",
+    "Grouped Droplink",
+    "Grouped Droplist",
+    "Multilist",
+    "Name Value List",
+    "Treelist",
+    "TreelistEx"
+  ]
+}

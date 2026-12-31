@@ -16,6 +16,7 @@
 - [sitecore-ai.content-sdk2](./sitecore-ai.content-sdk2.md) — SitecoreAI; sdk; SitecoreAI delivery observed 2026-09-01
 - [sitecore-on-prem.headless22](./sitecore-on-prem.headless22.md) — Sitecore Experience Platform; sdk; XP 10.4 with Headless Services 22
 - [sitecore-on-prem.xp104-authoring](./sitecore-on-prem.xp104-authoring.md) — Sitecore Experience Platform; authoring; XP 10.4
+- [sitecore-on-prem.xp1051-authoring](./sitecore-on-prem.xp1051-authoring.md) — Sitecore Experience Platform; authoring; XP 10.5.1
 - [wordpress.core71-block-attribute-source](./wordpress.core71-block-attribute-source.md) — WordPress Block Editor; storage; WordPress Core 7.1
 - [wordpress.core71-block-attributes](./wordpress.core71-block-attributes.md) — WordPress Block Editor; storage; WordPress Core 7.1
 - [wordpress.core71-meta](./wordpress.core71-meta.md) — WordPress Core; storage; 7.1

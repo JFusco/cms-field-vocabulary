@@ -30,7 +30,7 @@ Generated Markdown is a readable view, not another source of truth. Do not edit 
 
 ## Included profiles
 
-Seven CMS identities are represented by nineteen versioned surface profiles:
+Seven CMS identities are represented by twenty-three versioned surface profiles:
 
 | Platform | Profile | Surface | Version boundary |
 | --- | --- | --- | --- |
@@ -47,6 +47,7 @@ Seven CMS identities are represented by nineteen versioned surface profiles:
 | SitecoreAI | `sitecore-ai.authoring.current` | Authoring | Rolling SitecoreAI snapshot observed 2026-09-01 |
 | SitecoreAI | `sitecore-ai.content-sdk2` | SDK | Rolling SitecoreAI delivery with Content SDK 2.x |
 | Sitecore XP | `sitecore-on-prem.xp104-authoring` | Authoring | XP 10.4 editor vocabulary |
+| Sitecore XP | `sitecore-on-prem.xp1051-authoring` | Authoring | XP 10.5.1 simple and list field editor vocabulary |
 | Sitecore XP | `sitecore-on-prem.headless22` | SDK | XP 10.4 with Headless Services 22 |
 | WordPress | `wordpress.core71-meta` | Storage | Core 7.1 `register_meta` |
 | WordPress | `wordpress.core72-meta` | Storage | Core 7.2 `register_meta` |

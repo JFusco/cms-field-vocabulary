@@ -88,6 +88,12 @@ const EXPECTED_NATIVE_TOKENS = {
     'File Drop Area', 'Internal Link', 'Layout', 'Rules', 'Security',
     'Template Field Source', 'Thumbnail',
   ],
+  'sitecore-on-prem.xp1051-authoring': [
+    'Checkbox', 'Date', 'Datetime', 'File', 'Image', 'Integer', 'Number', 'Password',
+    'Single-Line Text', 'Multi-Line Text', 'Rich Text', 'Multilist with Search',
+    'Treelist with Search', 'Checklist', 'Droplist', 'Grouped Droplink',
+    'Grouped Droplist', 'Multilist', 'Name Value List', 'Treelist', 'TreelistEx',
+  ],
   'wordpress.core71-block-attribute-source': ['attribute', 'text', 'html', 'query', 'meta'],
   'wordpress.core71-block-attributes': ['null', 'boolean', 'object', 'array', 'string', 'integer', 'number'],
   'wordpress.core71-meta': ['string', 'boolean', 'integer', 'number', 'array', 'object'],
