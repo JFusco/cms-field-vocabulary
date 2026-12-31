@@ -1,3 +1,25 @@
+# Release 1.21.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **sources:** add XP 10.5.1 authoring profile (`cad3e0d`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.20.1
 
 ## Summary
