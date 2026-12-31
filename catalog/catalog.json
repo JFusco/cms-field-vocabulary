@@ -22777,6 +22777,1188 @@
       }
     },
     {
+      "extensibility": "open",
+      "fields": [
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Checkbox",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Checkbox"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Checkbox",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Checklist",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Checklist"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Checklist",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Date",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Date"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Date",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Datetime",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Datetime"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Datetime",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Droplist",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Droplist"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Droplist",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.File",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "File"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "File",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.GroupedDroplink",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Grouped Droplink"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Grouped Droplink",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.GroupedDroplist",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Grouped Droplist"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Grouped Droplist",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Image",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Image"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Image",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Integer",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Integer"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Integer",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.MultiLineText",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Multi-Line Text"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Multi-Line Text",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Multilist",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Multilist"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Multilist",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.MultilistWithSearch",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [
+                {
+                  "locator": "The List field types > The Multilist with Search field type",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                },
+                {
+                  "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-31039",
+                  "sourceId": "sitecore-xp1051.release-notes"
+                }
+              ],
+              "status": "documented",
+              "value": "Shows search results as selectable items. From Sitecore XP 10.5.1, results are in the language being edited, without unrelated items when content exists in several languages."
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Multilist with Search"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Multilist with Search",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.NameValueList",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Name Value List"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Name Value List",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Number",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Number"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Number",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Password",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Password"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Password",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.RichText",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [
+                {
+                  "locator": "The Rich Text field type",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                },
+                {
+                  "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-30095",
+                  "sourceId": "sitecore-xp1051.release-notes"
+                },
+                {
+                  "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-27275",
+                  "sourceId": "sitecore-xp1051.release-notes"
+                }
+              ],
+              "status": "documented",
+              "value": "Show Editor opens the Rich Text Editor. From Sitecore XP 10.5.1, XHTML validation accepts valid WAI-ARIA attributes without reporting validation errors, and the Strip Span Elements option in the Format Stripper removes <span> elements immediately after content is pasted from Microsoft Word with Paste from Word."
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Rich Text"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Rich Text",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.SingleLineText",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Single-Line Text"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Single-Line Text",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.Treelist",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Treelist"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Treelist",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.TreelistEx",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "TreelistEx"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "TreelistEx",
+          "origin": "native",
+          "renderingOperations": []
+        },
+        {
+          "applicability": {
+            "product": "Sitecore Experience Platform",
+            "profileId": "sitecore-on-prem.xp1051-authoring",
+            "surface": "authoring",
+            "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+            "version": {
+              "label": "XP 10.5.1",
+              "mode": "pinned"
+            }
+          },
+          "canonicalId": "sitecore-on-prem.xp1051-authoring.TreelistWithSearch",
+          "claims": {
+            "deliveryShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "editorBehavior": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "nativeType": {
+              "evidence": [
+                {
+                  "locator": "Simple and List field type sections",
+                  "sourceId": "sitecore-xp105.simple-field-types"
+                }
+              ],
+              "status": "documented",
+              "value": "Treelist with Search"
+            },
+            "storageShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "typicalUse": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            },
+            "valueShape": {
+              "evidence": [],
+              "status": "undocumented",
+              "value": null
+            }
+          },
+          "formats": [],
+          "nativeToken": "Treelist with Search",
+          "origin": "native",
+          "renderingOperations": []
+        }
+      ],
+      "id": "sitecore-on-prem.xp1051-authoring",
+      "notes": [
+        "XP supports custom field types and editors; the documented built-ins are not a closed instance enum.",
+        "Native field labels preserve the exact spelling and case of the XP 10.5 simple field types guide. Sitecore versions that guide as 10.5, so its use for 10.5.1 is an applicability inference.",
+        "The Link, Developer and System field type pages are not reviewed for this profile. Their absence here does not mean that XP 10.5.1 removed those types.",
+        "The 10.5.1 release notes fix the Insert Sitecore Link dialog (PDXP-875) without naming a native field type, so no field claim cites that fix.",
+        "Existing XP 10.4 claims are not carried forward; claims without XP 10.5 evidence stay undocumented."
+      ],
+      "platform": "sitecore-on-prem",
+      "product": "Sitecore Experience Platform",
+      "schemaVersion": 1,
+      "sourceIds": [
+        "sitecore-xp105.simple-field-types",
+        "sitecore-xp1051.release-notes"
+      ],
+      "surface": "authoring",
+      "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+      "version": {
+        "label": "XP 10.5.1",
+        "mode": "pinned"
+      }
+    },
+    {
       "extensibility": "closed-at-profile",
       "fields": [
         {
@@ -27416,5 +28598,5 @@
     }
   ],
   "schemaVersion": 1,
-  "sourceLockDigest": "sha256:a55d34c5356a45caa998ca8c651f1721de7c706ab8a408cf3fccad71cdf40b57"
+  "sourceLockDigest": "sha256:20c562b5063e50559001038b56827a13315cb8bdceaeb0ed09bf7af15843a677"
 }

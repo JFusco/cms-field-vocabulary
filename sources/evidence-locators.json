@@ -289,6 +289,23 @@
       "locators": [{ "locator": "System field type table" }]
     },
     {
+      "sourceId": "sitecore-xp105.simple-field-types",
+      "locators": [
+        { "locator": "Simple and List field type sections" },
+        { "locator": "The List field types > The Multilist with Search field type" },
+        { "locator": "The Rich Text field type" }
+      ]
+    },
+    {
+      "sourceId": "sitecore-xp1051.release-notes",
+      "locators": [
+        { "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues" },
+        { "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-27275" },
+        { "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-30095" },
+        { "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues > Content Editor > PDXP-31039" }
+      ]
+    },
+    {
       "sourceId": "wordpress.block-attributes",
       "locators": [
         { "locator": "Attributes > Type validation" },

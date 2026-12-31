@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-18T16:05:59.198Z",
+  "reviewedAt": "2026-12-31T03:47:49.191Z",
   "schemaVersion": 2,
   "sources": [
     {
@@ -2743,6 +2743,156 @@
       },
       "title": "Sitecore XP 10.4 System field types",
       "url": "https://doc.sitecore.com/xp/en/developers/104/sitecore-experience-manager/the-system-field-types.html",
+      "vendor": "Sitecore"
+    },
+    {
+      "applicability": [
+        {
+          "product": "Sitecore Experience Platform",
+          "profileId": "sitecore-on-prem.xp1051-authoring",
+          "surface": "authoring",
+          "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+          "version": {
+            "label": "XP 10.5.1",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "heading",
+        "tokens": [
+          "Checkbox",
+          "Date",
+          "Datetime",
+          "File",
+          "Image",
+          "Integer",
+          "Number",
+          "Password",
+          "Single-Line Text",
+          "Multi-Line Text",
+          "Rich Text",
+          "Multilist with Search",
+          "Treelist with Search",
+          "Checklist",
+          "Droplist",
+          "Grouped Droplink",
+          "Grouped Droplist",
+          "Multilist",
+          "Name Value List",
+          "Treelist",
+          "TreelistEx"
+        ]
+      },
+      "fragmentSha256": "da4a5edc26102b1d04665e8de959aa87d0f014cc68c6fca6b2d06b054b1e5f7c",
+      "identities": [],
+      "locator": "Simple and List field type sections",
+      "normalizedSha256": "6deb199f05c4d1575157154a5a89dc6b47aa3f1cec0723cff8fa7e8c8bfa1ac8",
+      "observedAt": "2026-12-31T03:47:48.085Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "7900aca1afa2c063b389bf50465f1ff2e9d33be3a8afd8e98a62811c5c1079a1",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "Checkbox",
+        "Checklist",
+        "Date",
+        "Datetime",
+        "Droplist",
+        "File",
+        "Grouped Droplink",
+        "Grouped Droplist",
+        "Image",
+        "Integer",
+        "Multi-Line Text",
+        "Multilist",
+        "Multilist with Search",
+        "Name Value List",
+        "Number",
+        "Password",
+        "Rich Text",
+        "Single-Line Text",
+        "Treelist",
+        "Treelist with Search",
+        "TreelistEx"
+      ],
+      "requiredTokenSetSha256": "8dfbb9631ffc0e50ec4aa6a133b84a12d235f00eb37c0ca5a04d56890aced584",
+      "resolvedRevision": "XP 10.5",
+      "reviewedAt": "2026-12-31T03:47:48.085Z",
+      "reviewer": "sitecore-on-prem",
+      "reviewStatus": "reviewed",
+      "sourceId": "sitecore-xp105.simple-field-types",
+      "sourceRole": "enumeration",
+      "sourceVersion": {
+        "mode": "pinned-version",
+        "value": "XP 10.5"
+      },
+      "title": "Sitecore XP 10.5 simple and list field types",
+      "url": "https://doc.sitecore.com/xp/en/developers/105/sitecore-experience-manager/the-simple-field-types.html",
+      "vendor": "Sitecore"
+    },
+    {
+      "applicability": [
+        {
+          "product": "Sitecore Experience Platform",
+          "profileId": "sitecore-on-prem.xp1051-authoring",
+          "surface": "authoring",
+          "transport": "XP 10.5.1 simple and list data template field type names and authoring editors",
+          "version": {
+            "label": "XP 10.5.1",
+            "mode": "pinned"
+          }
+        }
+      ],
+      "completeness": "supplemental",
+      "extraction": {
+        "kind": "table",
+        "tokens": [
+          "PDXP-30095",
+          "XHTML validation for Rich Text fields",
+          "WAI-ARIA attributes",
+          "PDXP-27275",
+          "Rich Text Editor Format Stripper",
+          "Paste from Word",
+          "PDXP-31039",
+          "Multilist with Search fields",
+          "in the language being edited"
+        ]
+      },
+      "fragmentSha256": "5d30469ae2bfc82d1c19f6f8ae4b92825946493e5c15297198bc7e801609c754",
+      "identities": [],
+      "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues",
+      "normalizedSha256": "f5cc55014f68dc4afd9c1d88e5b4afb2ca39f52b20669123aa2a7f720eee90d8",
+      "observedAt": "2026-12-31T03:47:48.105Z",
+      "observedTokens": null,
+      "observedTokenSetSha256": null,
+      "rawSha256": "8f0b049aa8b3b73effdfde2efa6323eee5e7c19da76c3ac9e9a3fa3e36efc18b",
+      "replacementHistory": [],
+      "requiredTokens": [
+        "Multilist with Search fields",
+        "PDXP-27275",
+        "PDXP-30095",
+        "PDXP-31039",
+        "Paste from Word",
+        "Rich Text Editor Format Stripper",
+        "WAI-ARIA attributes",
+        "XHTML validation for Rich Text fields",
+        "in the language being edited"
+      ],
+      "requiredTokenSetSha256": "36bf82adbb3695243272a4ec4bce11bb9d48d04685f6d11bd9b6076c373e6f34",
+      "resolvedRevision": "XP 10.5.1",
+      "reviewedAt": "2026-12-31T03:47:48.105Z",
+      "reviewer": "sitecore-on-prem",
+      "reviewStatus": "reviewed",
+      "sourceId": "sitecore-xp1051.release-notes",
+      "sourceRole": "editor",
+      "sourceVersion": {
+        "mode": "pinned-version",
+        "value": "XP 10.5.1"
+      },
+      "title": "Sitecore XP 10.5.1 release notes",
+      "url": "https://developers.sitecore.com/downloads/Sitecore_Experience_Platform/105/Sitecore_Experience_Platform_105_Update1/Release_Notes",
       "vendor": "Sitecore"
     },
     {

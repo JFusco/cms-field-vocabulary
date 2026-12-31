@@ -774,6 +774,34 @@
       "reviewOwner": "sitecore-on-prem"
     },
     {
+      "id": "sitecore-xp105.simple-field-types",
+      "vendor": "Sitecore",
+      "title": "Sitecore XP 10.5 simple and list field types",
+      "url": "https://doc.sitecore.com/xp/en/developers/105/sitecore-experience-manager/the-simple-field-types.html",
+      "allowedHosts": ["doc.sitecore.com"],
+      "profiles": ["sitecore-on-prem.xp1051-authoring"],
+      "role": "enumeration",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-version", "value": "XP 10.5" },
+      "locator": "Simple and List field type sections",
+      "extract": { "kind": "heading", "tokens": ["Checkbox", "Date", "Datetime", "File", "Image", "Integer", "Number", "Password", "Single-Line Text", "Multi-Line Text", "Rich Text", "Multilist with Search", "Treelist with Search", "Checklist", "Droplist", "Grouped Droplink", "Grouped Droplist", "Multilist", "Name Value List", "Treelist", "TreelistEx"] },
+      "reviewOwner": "sitecore-on-prem"
+    },
+    {
+      "id": "sitecore-xp1051.release-notes",
+      "vendor": "Sitecore",
+      "title": "Sitecore XP 10.5.1 release notes",
+      "url": "https://developers.sitecore.com/downloads/Sitecore_Experience_Platform/105/Sitecore_Experience_Platform_105_Update1/Release_Notes",
+      "allowedHosts": ["developers.sitecore.com"],
+      "profiles": ["sitecore-on-prem.xp1051-authoring"],
+      "role": "editor",
+      "completeness": "supplemental",
+      "version": { "mode": "pinned-version", "value": "XP 10.5.1" },
+      "locator": "Sitecore Experience Platform 10.5.1 rev. 014917 (2026-12-23) > Resolved issues",
+      "extract": { "kind": "table", "tokens": ["PDXP-30095", "XHTML validation for Rich Text fields", "WAI-ARIA attributes", "PDXP-27275", "Rich Text Editor Format Stripper", "Paste from Word", "PDXP-31039", "Multilist with Search fields", "in the language being edited"] },
+      "reviewOwner": "sitecore-on-prem"
+    },
+    {
       "id": "sitecore-xp.headless22-components",
       "vendor": "Sitecore",
       "title": "JSS components for rendering Sitecore fields in Next.js applications",
