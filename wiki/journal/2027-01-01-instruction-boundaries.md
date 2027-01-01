@@ -1,6 +1,8 @@
 ---
 topics: [maintainer-workflow]
 plans: [2027-01-01-trace-field-decisions-to-native-evidence-9102a02ddc.md]
+issue: 'https://github.com/jfusco/cms-field-vocabulary/issues/411'
+issues: ['https://github.com/jfusco/cms-field-vocabulary/issues/411']
 ---
 
 # Trace field decisions to native evidence
