@@ -1,3 +1,25 @@
+# Release 1.21.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **deps:** bump js-yaml to 4.3.3 (`90630ea`)
+
 # Release 1.21.0
 
 ## Summary
