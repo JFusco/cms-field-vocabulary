@@ -133,3 +133,9 @@ GitHub publishes the six shared Graphify files through a checked pull request.
 Keep local previews isolated so ordinary Git operations leave the map clean.
 See the [Graphify skill](../../.agents/skills/graphify/SKILL.md) and the
 [publishing decision](../journal/2026-12-24-graphify-publishing.md).
+
+## Trace field decisions to native evidence
+
+The [root guide](../../AGENTS.md) maps compilation, resolution and projection. The [source guide](../../sources/AGENTS.md) covers authored vendor claims and lock review. A scan cannot approve its own evidence. Keep cohesive operations together and separate independently changing behavior.
+
+[Decision and verification](../journal/2027-01-01-instruction-boundaries.md)

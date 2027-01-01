@@ -9,14 +9,32 @@ claims as `undocumented` and keep consumer policy separate from vendor facts.
 
 ## Code and folder structure
 
-Author native fields in `sources/profiles/` and register evidence in
-`sources/official-sources.json`. Keep agent policy in `profiles/agent/`
-and consumer routing in `profiles/consumers/`. Put runtime code in `src/`,
-build tools in `scripts/` and behavior tests in `tests/`.
+- [Source evidence](sources/AGENTS.md) governs profiles, evidence locators,
+  `sources.lock.json`, scans, reviews, related tests and generated drift.
+- `scripts/lib/catalog.mjs` compiles profiles. `scripts/lib/evidence.mjs`
+  checks claims. Regenerate the catalog and platform docs through
+  `scripts/build-catalog.mjs`. Fix drift at the input.
+- `src/catalog.ts` resolves selected contracts. `src/projection.ts` owns
+  projection to files. Keep public exports in `src/index.ts`, consumer routing
+  in `profiles/consumers/` and agent policy in `profiles/agent/`.
 
-Keep files focused on one responsibility. Follow the surrounding folder
-layout and naming conventions. Split independent behavior into its own file
-and test it at the boundary it changes.
+## Code Review Rules
+
+Trace a native field through the compiler, resolver and consuming adapter.
+Group code by responsibility and functionality. Keep cohesive operations
+together and extract a rule when it changes independently. Flag duplicate
+selection logic in a CLI or projection, policy presented as vendor evidence,
+and changed exports or serialized shapes without compatibility tests.
+Name the affected caller and test a valid selection and a rejected one.
+Use `tests/resolver-contract.test.mjs` and `tests/projection-safety.test.mjs`.
+
+Read the linked guidance before editing or reviewing its area, including
+test-only work and changes to generated output. Follow every affected route
+when scope expands. Use the revision supplied by The Office for the root
+and local files (`git show <revision>:<path>`). Otherwise use the checkout.
+For an unpinned review of new rules, use the accepted base to judge the diff.
+If a scope did not yet exist there, apply the parent. Report a failed read
+before proceeding. Local guidance cannot expand delivery or release authority.
 
 ### Project workflows
 
